@@ -274,6 +274,7 @@ Keep growing. Keep practicing.
 ![15.png](./images/15.png)
 ![16.png](./images/16.png)
 
+See the code [here](./1.ipynb)
 
 Hello, all. Before going ahead in this particular session, let's have a quick recap of what we have done in this project. We did lots of data visualization. We resampled our data on the basis of quarter, on the basis of month, year; lots of stuff we have done on this data, and we basically built this baseline model as well, which is able to give us predictions, and its RMSE is that much. That's what we have done.
 
@@ -334,6 +335,7 @@ Thank you. Have a nice day. Keep learning. Keep growing. Keep practicing.
 
 ![17.png](./images/17.png)
 
+See the code [here](./1.ipynb)
 
 Hello, all. Before going ahead in this particular session, let's have a quick recap of what we have basically done in the previous session. If I talk with respect to the previous session, we basically automated my stationarity test by defining a function, which is my test_stationarity function. That's what we have done in the previous session. And if I talk with respect to the project, we built our model, did some data visualization, some group by operations; a lot of things we have already done on this data.
 
@@ -392,6 +394,8 @@ Keep learning. Keep growing. Keep practicing.
 ![19.png](./images/19.png)
 ![20.png](./images/20.png)
 
+See the code [here](./1.ipynb)
+
 Hello. Before going ahead in this particular session, let's have a quick recap of what we have done in this project: lots of stuff, like stationarity checks, checking whether we have seasonality in our data or not, how to eliminate trend, rolling or moving average; most of this stuff we have already done on this data. So in this session, we basically have to do a forecast using the Prophet model, which is amazing, amazing stuff.
 
 So let's discuss some basic ideas: what exactly is Prophet, and how exactly can we implement Prophet on our data? If I talk with respect to what exactly Prophet is: Prophet is a model that is available in the fbprophet module, the Facebook Prophet library. Facebook Prophet is an amazing library, even for non-technical users, because Facebook Prophet does a very good job even for someone who doesn't have an idea about Python. It's an amazing library built by Facebook.
@@ -440,6 +444,15 @@ And in a while you will get this amazing visualization with respect to trend, wi
 ==============
 
 ![21.png](./images/21.png)
+![22.png](./images/22.png)
+![23.png](./images/23.png)
+![24.png](./images/24.png)
+![25.png](./images/25.png)
+![26.png](./images/26.png)
+![27.png](./images/27.png)
+![28.png](./images/28.png)
+
+See the code [here](./1.ipynb)
 
 Hello. Before going ahead in this particular session, let's go over all of the previous sessions and try to understand what we have done in this project. We did lots of exploratory analysis, feature engineering, stationarity tests on the data, building a baseline model and building a Prophet model as well. That's what we have done in the previous sessions. So in this session, we have to cross validate our Prophet model, because in the previous session we already built a Prophet model.
 
@@ -492,6 +505,12 @@ So that's all about the session and the project as well. If you guys have any do
 1. Lecture 1
 ============
 
+![29.png](./images/29.png)
+![30.png](./images/30.png)
+![31.png](./images/31.png)
+
+See the code [here](./2.ipynb)
+
 Hello, and welcome to this time series analysis and forecasting project, in which our use case is to predict what can be the number of births on the following day. So this is exactly our use case: we have to predict what can be the number of births considering the date as an independent feature, or as our input feature. To predict this, we have to do lots of stuff: we have to do something known as data cleaning,
 
 we have to prepare our data; we have tons of things to do, because whatever data we get, we will always get raw data. In industry, you will always get raw data, and you have to make sure that whenever you are going to build any model, whether it will be machine learning or time series or whatever model it will be, that raw data isn't acceptable as an input to my time series model. That's why we have to convert this raw data into an acceptable format.
@@ -541,6 +560,8 @@ So that's all about the session. In the upcoming session, we are going to perfor
 2. Lecture 2
 ============
 
+See the code [here](./2.ipynb)
+
 Hello. Before we go ahead in this particular session, let's have a quick recap of what we have done until now in this project. In the previous session, we analyzed the distribution, and we came to know we have some kind of outliers available. And then this is exactly the trend that we have. So in this session, we have to use something known as rolling on our data.
 
 But before that, let's perform some basic statistics on our data. For this, very first, I have to access my data frame, and on this I'm going to say I just need a description of the data. So I'm going to just call the describe function. Let me just execute; this is all about my stats of this. And if you need these metrics in transposed form, you can just call .T. So let me just execute it. You will see I have that much count,
@@ -569,6 +590,8 @@ So that's all about the session. And if you guys have any issues or queries rega
 
 3. Lecture 3
 ============
+
+See the code [here](./2.ipynb)
 
 Hello. Before going ahead in this particular session, let's have a quick recap of what we have done in this project. In the previous session, we used the concept known as rolling, and we got this trend once we applied rolling on our data. Whenever we have noise in our data, at that time we have to use something known as rolling and moving average. And this is exactly the trend that is almost close to stationary.
 
@@ -617,6 +640,8 @@ So that's all about the session. Hope you loved the session very much. Thank you
 4. Lecture 4
 ============
 
+See the code [here](./2.ipynb)
+
 Hello, all. Before going ahead in this particular session, let's have a quick recap of what we have done until now in this project. In the previous session, we basically built a baseline model whose error is approx close to nine. And anyhow, I have to improve this error. So this is exactly the main goal in this session: we basically have to apply the ARIMA algorithm on our data, and we have to check what exactly the error rate of my model is.
 
 That's what we have to do. So first, we have to import some stuff that will help us apply the ARIMA algorithm on our data. So I'm going to say from statsmodels, which is a library, .graphics.tsaplots, and from this I have to import something known as plot_acf. If I just press tab there, I'm going to say just press tab, and it is exactly plot_acf.
@@ -657,6 +682,8 @@ using this hyperparameter tuning. So that's all about the session. And if you gu
 
 5. Lecture 5
 ============
+
+See the code [here](./2.ipynb)
 
 Hello. In this particular session, we basically have to perform something known as normalization on our data. But before performing normalization on this data, let's have a quick recap of what we have done in this project. Lots of data operations, and the distribution, which is a part of data visualization; this is what we have done. Then some basic statistics we have done on our data.
 
@@ -715,6 +742,8 @@ That's all about it. Hope you loved the session very much. Thank you. Have a nic
 6. Lecture 6
 ============
 
+See the code [here](./2.ipynb)
+
 Hello. Before going ahead in this particular session, let's have a quick recap of what we have done in this project. We have basically built three models. The very first is my baseline model, the second is my ARIMA model, and the third model that we have built is my ARIMA model with normalization, and we did this normalization using the MinMaxScaler class, which is available inside the scikit-learn module.
 
 So in this particular session, we basically have to perform basic feature engineering on our data. We have to examine each and every feature, and we will try to extract some more features using some basic domain knowledge. So in this session, we have to perform something known as feature engineering, and in this feature engineering we have to do tons of things, but here we will try to extract some features, or you can term it feature extraction.
@@ -761,6 +790,8 @@ Hope you loved the session very much. Thank you. Have a nice day. Keep learning.
 
 7. Lecture 7
 ============
+
+See the code [here](./2.ipynb)
 
 Hello. Before going ahead in this particular session, let's have a quick recap of what we have done until now in this project: building the baseline model and the ARIMA model. In the previous session, we basically performed some basic feature engineering on our data using some basic domain knowledge. That's what we have done in the previous session. So in this session, we basically have to apply the Dickey-Fuller test on the data. But before applying the Dickey-Fuller test,
 
@@ -829,6 +860,8 @@ And if you guys have any doubts regarding the session, in understanding the basi
 8. Lecture 8
 ============
 
+See the code [here](./2.ipynb)
+
 Hello. Before going ahead in this particular session, let's have a quick recap of what we have done until now in this birth prediction project: lots of data manipulation, data analysis, some statistical tests on this data, building the ARIMA model, building the naive model, or you can say baseline model, and the ARIMA model with normalization. In the previous session, we performed the augmented Dickey-Fuller test on the data to detect whether my data has a stationary nature or not.
 
 So that's what we have done in our previous session. So in this session, we basically have to hypertune our time series model, and we have to detect which pair for ARIMA, you can say which pair of p, d, q, will fit best for my ARIMA model. So let's understand all these things. Let me show you one more thing, what we have done in a previous session: we fetched our values of p, d, q over there.
@@ -888,6 +921,9 @@ feel free to ask in the Q&A section of this course. That's all about this projec
 1. Lecture 1
 ============
 
+See the code [here](./3.ipynb)
+
+
 Hello, all. Welcome to the very first session of this time series analysis use case, in which we are going to build a time series model that can predict what exactly can be the prices of different stocks, considering all the data like the timestamp, the opening price, and tons of other features. Considering all this data, we have to build a time series model that can predict what exactly the price of a stock is.
 
 You will find out this is exactly the data set, and the very first assignment is all about collecting our data for the analysis. So let's open my Jupyter notebook IDE, where we are going to code in the Python programming language. Very first, we have to import some basic stuff like pandas, NumPy, some basic data visualization libraries like matplotlib and seaborn, and some advanced visualization libraries like Plotly and Bokeh, and tons of stuff we are going to import over here.
@@ -926,6 +962,8 @@ And if you guys have any doubts regarding the session, feel free to ask your que
 
 2. Lecture 2
 ============
+
+See the code [here](./3.ipynb)
 
 Hello. Before going ahead in this particular session, let's have a quick recap of what we have done until now in this project. In the last session, we basically collected our entire data by writing this basic logic: we basically iterated on this company_list, and we collected the data of Apple, Amazon, IBM and Google. That's what we have done in the previous session. So in this session, what do we have to do?
 
@@ -978,6 +1016,8 @@ I am always ready to give you your solution. So that's all about the session. Ho
 3. Lecture 3
 ============
 
+See the code [here](./3.ipynb)
+
 Hello. Before going ahead in this particular session, let's have a quick review of what we have done until now in this project. In all our previous sessions, we basically collected our data for analysis purposes, and in the last session, we analyzed what exactly the closing price of Apple, Amazon, IBM and Google is. That's what we have done in the previous sessions. So in this session, we have this assignment in which we have two problem statements.
 
 The very first is all about: we have to analyze the total volume of stock being traded each day with respect to Apple, Amazon, IBM and Google. That is exactly the very first problem statement. It means we have to do similar stuff, but this time over here I don't have this closing price; this time I have this volume feature. So I'm just going to copy-paste it here and do some modifications for volume. I'm going to say it is exactly my volume.
@@ -1028,6 +1068,8 @@ And if you guys have any doubts regarding what I have done over here, feel free 
 
 4. Lecture 4
 ============
+
+See the code [here](./3.ipynb)
 
 Hello. Before going ahead in this particular session, let's have a quick recap of what we have done in this project. If I have to start from the very beginning: basically, we collected this entire data for our analysis as well as for time series modeling. That's what we have done in all the previous sessions. We have done some amazing visualizations over here, and from all the visualizations, we have come up with some amazing inferences as well.
 
@@ -1094,6 +1136,8 @@ Have a nice day. Keep learning. Keep growing. Keep practicing.
 5. Lecture 5
 ============
 
+See the code [here](./3.ipynb)
+
 Hello. Before going ahead in this particular session, let's have a quick recap of what we have done in this project. We did lots of data analysis and data preparation in this project. We have done a lot of stuff, doing some amazing visualizations using Plotly with respect to each and every stock, whether Apple, Amazon, Google or IBM; dozens of things we have done in this project. In the previous session,
 
 we performed something known as correlation, and we inferred that Amazon and Google have the highest correlation over there. And we have Amazon and Apple with a correlation of 0.82. That's what we have done in all of our previous sessions. So in this session, the very first problem statement is all about analyzing the correlation of the daily returns of the stocks. But you will figure out we don't have any data frame where we have the feature of daily return with respect to each and every stock, because over here this is exactly the closing price.
@@ -1142,6 +1186,8 @@ Thank you. Have a nice day. Keep learning. Keep growing. Keep practicing.
 
 6. Lecture 6
 ============
+
+See the code [here](./3.ipynb)
 
 Hello. Before going ahead in this particular session, let's have a quick recap of what we have done until now in this time series analysis project: lots of data analysis and data manipulation over here. In the previous session, we analyzed each and every tech company, whether Apple, Google, Amazon or IBM. That's what we have done until now. So in this particular session, you have to perform in-depth analysis on the Amazon data.
 
@@ -1199,6 +1245,8 @@ So that's all about the session. Hope you loved the session very much. And if yo
 
 7. Lecture 7
 ============
+
+See the code [here](./3.ipynb)
 
 Hello. Before going ahead in this particular session, let's have a quick recap of what we learned in the previous session, as well as in all of this project. We did lots of data analysis and lots of data manipulation over here. In the previous session, we used something known as the moving average, in which we used the concept of rolling, and we got to know the trend, or you can say the relationship, between the closing price of Amazon and the moving averages.
 
@@ -1282,6 +1330,8 @@ So that's all about the session. And if you guys have any issues or any doubts r
 
 8. Lecture 8
 ============
+
+See the code [here](./3.ipynb)
 
 Hello. In this particular session, we are going to learn what exactly the Prophet module is and in what type of scenarios you can basically use Prophet. Before understanding this Prophet module, let's understand what we have done in this project until now. We basically collected the entire data for our analysis, and over here we basically analyzed what exactly the closing price with respect to each and every stock is.
 

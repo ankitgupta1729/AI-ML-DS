@@ -255,4 +255,5 @@ dependencies = [
     "stemming>=1.0.1",
     "youtube-dl>=2021.12.17",
     "gymnasium[classic-control]>=1.4.0",
+    "chart_studio",
 ]
