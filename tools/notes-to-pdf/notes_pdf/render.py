@@ -145,7 +145,9 @@ class Renderer:
         inner = ""
         if level == 1:
             num = b.num if b.hkind in ("marker", "numtitle") else b.extra.get("num", f"{self.sec_no:02d}")
-            m = re.match(r"^(\d{1,3})[.)]?\s+(\S.*)$", title) if b.hkind not in ("marker", "numtitle") else None
+            # "02 Installing Anaconda", "09 - Module 3 - GANs": drop the separator with the number
+            m = (re.match(r"^(\d{1,3})[.)]?\s+(?:[-–—:]\s+)?(\S.*)$", title)
+                 if b.hkind not in ("marker", "numtitle") else None)
             if m:  # "02 Installing Anaconda" -> kicker 02, title "Installing Anaconda"
                 num, title = m.group(1), m.group(2)
                 self.toc[-1] = (level, hid, label or f"Section {num}", title)
