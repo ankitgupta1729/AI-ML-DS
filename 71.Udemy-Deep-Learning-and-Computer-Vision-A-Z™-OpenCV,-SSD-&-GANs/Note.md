@@ -1835,13 +1835,10 @@ And I'll see you next time. Until then, enjoy computer vision.
 001 GANs - Step 1_en
 ====================
 
-![296.png](./images/296.png)
-![297.png](./images/297.png)
-
 Run the following code:
 
 ```
-
+uv run python "71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs/Resources/Computer_Vision_A_Z_Template_Folder/Module 3 - GANs/Module 3 - GANs/dcgan_nocomment.py"
 ```
 
 Hello and welcome to the practical applications of Module three, deep convolutional GANs. GANs mean generative adversarial networks, and they are the new big thing in deep learning, that are used today to do some amazing stuff. One of these things is to generate some fake images based on the vision of real images. And that's exactly what we'll do in this module. And it's part of computer vision because the GANs will have eyes through the convolutional layers to watch all these images and then train itself to reproduce some fake images.
@@ -1880,6 +1877,12 @@ So let's do this. And getting back into my repo, data. Oh, and by the way, this 
 
 002 GANs - Step 2_en
 ====================
+
+Run the following code:
+
+```
+uv run python "71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs/Resources/Computer_Vision_A_Z_Template_Folder/Module 3 - GANs/Module 3 - GANs/dcgan_nocomment.py"
+```
 
 Hello and welcome to this tutorial today, we're going to start with the big first step of the implementation of our deep convolutional GANs, that consists of defining the generator. That's the big first step. And the second big step will be to define the discriminator. Then we'll have our brains and then we will train these brains to generate some fake images. But today, we're going to start with this big first step, defining the generator, and we'll do it in two steps.
 
@@ -1944,6 +1947,12 @@ Well, congratulations. You made a neural network that was definitely not a piece
 003 GANs - Step 3_en
 ====================
 
+Run the following code:
+
+```
+uv run python "71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs/Resources/Computer_Vision_A_Z_Template_Folder/Module 3 - GANs/Module 3 - GANs/dcgan_nocomment.py"
+```
+
 Hello and welcome to this Python tutorial we have just defined in the previous tutorial the architecture of the neural network of the generator, and now we need to add a tool to our Class G, which will be the forward function that will forward propagate the signal inside the whole neural network. The good news is that after the storm we had in the previous tutorial, now things are going to get really easy because we will simply use the main object, which, I remind you, is an object of the sequential class that contains all the different modules to forward propagate the signal in just one line of code.
 
 Let's do it. We are going to define a new function, therefore starting with DEF, and then we need to specify the name of this function, which will be forward for the forward propagation. And this function is going to take two arguments: self, our object, which represents nothing else than the neural network itself, the neural network of the generator. And also because, as I've just said, we're going to use the main object to forward propagate the signal.
@@ -1965,6 +1974,12 @@ So let's do that in the next tutorial and until then, enjoy computer vision.
 004 GANs - Step 4_en
 ====================
 
+Run the following code:
+
+```
+uv run python "71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs/Resources/Computer_Vision_A_Z_Template_Folder/Module 3 - GANs/Module 3 - GANs/dcgan_nocomment.py"
+```
+
 Hello and welcome to this new tutorial, previously, we define the generator through our Class G, which contains the architecture of the neural network inside the Init function and the forward function to propagate the signal inside this architecture. And now that we have defined the class, we are ready to create as many objects as we want. That is as many generators as we want, but we only need one, and that's the one we'll create in this tutorial.
 
 So to create an object of the class, we need to choose a name for this object. And the name we'll choose is netG, for, as you might have guessed, the neural network of the generator. netG. And then, to create an object of the class. Well, there is nothing more simple. You take your class and then you add some parentheses. Why do you only need to add some parentheses? It's because in the arguments of the class we only inherited from the module and we didn't input any argument.
@@ -1983,6 +1998,12 @@ Then we'll define the forward function, and then eventually we'll create our dis
 
 005 GANs - Step 5_en
 ====================
+
+Run the following code:
+
+```
+uv run python "71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs/Resources/Computer_Vision_A_Z_Template_Folder/Module 3 - GANs/Module 3 - GANs/dcgan_nocomment.py"
+```
 
 Hello and welcome to this new tutorial, the second big step of this implementation, we have already created one brain, the brain of the generator, and now we are about to create the second brain of our deep convolutional GANs. I'm talking, of course, about the brain of the discriminator. And we're going to proceed exactly the same way as we proceeded for the generator. We're first going to define a class that will define the architecture of the neural network for the discriminator.
 
@@ -2051,6 +2072,12 @@ So congratulations. You are done with the architecture of the second brain you h
 006 GANs - Step 6_en
 ====================
 
+Run the following code:
+
+```
+uv run python "71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs/Resources/Computer_Vision_A_Z_Template_Folder/Module 3 - GANs/Module 3 - GANs/dcgan_nocomment.py"
+```
+
 Hello and welcome to this new tutorial and the previous tutorial, we defined the architecture of our discriminator. So now we have one step left to get our second brain. Before that, we need to make the forward function. We're going to make a new forward function, this time for the brain of the discriminator. This is going to be almost the same as the forward function we made for the generator. But there is going to be a slight difference, a slight trick not to forget to apply.
 
 We'll see that in this tutorial. All right. So let's define a new function that we're going to call again forward. There is no danger to call it again forward. And this forward function is going to take two arguments the same as before self to refer to the object. And because we're going to use the meta module main to forward propagate the signal inside the neural network. And the second argument is going to be the input of the discriminator neural network.
@@ -2074,6 +2101,12 @@ All right. And that's done. We are done with the forward function. So congratula
 007 GANs - Step 7_en
 ====================
 
+Run the following code:
+
+```
+uv run python "71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs/Resources/Computer_Vision_A_Z_Template_Folder/Module 3 - GANs/Module 3 - GANs/dcgan_nocomment.py"
+```
+
 Hello and welcome to this new tutorial and this tutorial, we're going to create the brain of our discriminator now that we have the class. But the thing is, I might break the record for the fastest tutorial in the world because actually we already have everything. There is nothing more easy to create the brain of the discriminator, because basically that's exactly the same as what we did for the brain of the generator. We simply need to choose a new name.
 
 We're going to call it netD. Obviously, we need to create an object of the D class corresponding to the discriminator that contains the architecture of the neural network and the forward function. And then that's the same here. We're going to take our discriminator object and apply the weights_init function that will initialize the weights the proper way. And here we are done with the creation of the brain of the discriminator. So now huge. Congratulations. You created two brains.
@@ -2088,6 +2121,12 @@ And so I'll see you very soon to make our DCGANs the greatest artists of all the
 
 008 GANs - Step 8_en
 ====================
+
+Run the following code:
+
+```
+uv run python "71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs/Resources/Computer_Vision_A_Z_Template_Folder/Module 3 - GANs/Module 3 - GANs/dcgan_nocomment.py"
+```
 
 Hello and welcome to the second big part of this implementation, training the brains, so we have just smashed part one, creating the brains, and now we're going to tackle part two, training the brains. So this training implementation will be broken down into two big steps. First step will be to update the weight of the neural network of the discriminator. And then the second big step will be to update the weight of the neural network of the generator. And then if we want to break down this process into some more steps, well, that's how it goes in the first big step, updating the weights of the discriminator.
 
@@ -2123,6 +2162,12 @@ Then the next tutorial after that will be about the second big step about the up
 
 009 GANs - Step 9_en
 ====================
+
+Run the following code:
+
+```
+uv run python "71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs/Resources/Computer_Vision_A_Z_Template_Folder/Module 3 - GANs/Module 3 - GANs/dcgan_nocomment.py"
+```
 
 Hello and welcome to this new tutorial, so here we are ready for the big first step of the training that is updating the weights of the neural network of the discriminator, this big first step. We're going to tackle it in three steps. The first step is to train the discriminator with a real image of the dataset. The second step is to train the discriminator with this time a fake image generated by the generator and finally will back propagate the total error, which will be the sum of the errors of these two previous trainings.
 
@@ -2199,6 +2244,12 @@ You are done with the two trainings that we had to do with the discriminator. We
 010 GANs - Step 10_en
 =====================
 
+Run the following code:
+
+```
+uv run python "71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs/Resources/Computer_Vision_A_Z_Template_Folder/Module 3 - GANs/Module 3 - GANs/dcgan_nocomment.py"
+```
+
 Hello and welcome to this new tutorial in the previous tutorial, we tackled the first two steps of the training of the discriminator. We trained it on real images and then on fake images. And so now it's almost over. We are ready for the third step, which is to get the total error as the sum of the two, errD_real and errD_fake. So we'll get this sum that will get us the total error and then will back propagate this total error back into the neural network of the discriminator to then update the weights through stochastic gradient descent according to how much they're responsible for the error.
 
 So very easy. Now, let's start by getting the total error. We're going to call it errD. It's the total error of the discriminator. So errD equals, well, errD_real, which I'm copying and pasting, plus errD_fake again, which I'm copying and pasting. And there we go. We have the total error. So now let's back propagate it back into the neural network of the discriminator. And to do this, thanks to PyTorch, it's really simple. We just need to take the error, the total error, errD, and then dot, and then we use the backward function to back propagate it.
@@ -2209,6 +2260,12 @@ And so now. Well done. Good job. You're ready to move on to the second step of t
 
 011 GANs - Step 11_en
 =====================
+
+Run the following code:
+
+```
+uv run python "71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs/Resources/Computer_Vision_A_Z_Template_Folder/Module 3 - GANs/Module 3 - GANs/dcgan_nocomment.py"
+```
 
 Hello and welcome to this new tutorial. All right, so in the previous tutorial, we took care of the first step, to update the weights of the neural network of the discriminator. And now we're going to tackle the second step, updating the weights of the neural network of, this time, the generator. So it's going to be easier than the first big step. We broke down the error between the real error and a fake error to compute the total error. This time, there will only be one error, the error between the prediction of the discriminator, whether or not the image generated by the generator should be accepted, yes or no, and the target, which will be equal to one.
 
@@ -2234,6 +2291,12 @@ So let's do all this fun stuff in the last tutorial of this module. I'm super ex
 
 012 GANs - Step 12_en
 =====================
+
+Run the following code:
+
+```
+uv run python "71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs/Resources/Computer_Vision_A_Z_Template_Folder/Module 3 - GANs/Module 3 - GANs/dcgan_nocomment.py"
+```
 
 Hello and welcome to the final episode of this module, the episode we will get to see the final results. Not only we're going to see the training of our DCGANs, but also we're going to see what they're capable of in terms of art. We're going to see the generated images of our DCGANs in this folder, Results here that so far is empty. As you can see, this folder is empty. It's going to be populated with all the fake images of our DCGANs. We're going to check if it looks like something.
 
@@ -2309,6 +2372,9 @@ And I really hope that you can help us out with that. And on that note, let's ge
 
 001 What is Deep Learning_en
 ============================
+
+![296.png](./images/296.png)
+![297.png](./images/297.png)
 
 Alison should know what is Internet anyway, Internet is that massive computer network, the one that's becoming really big now? What do you mean? That's how does. What do you write to it? Like mail. Now, a lot of people use it and communicate. I guess they can communicate with NBC writers and producers. Alison, can you explain what Internet is? How amazing is that just over 20 years ago, people didn't even know what the Internet was, and today we can't even imagine our lives without it.
 
