@@ -1,5 +1,11 @@
 # Jupyter kernels & virtual environments
 
+> [!NOTE]
+> **Current setup:** the repo now uses **one** environment — the root `.venv` built
+> from `pyproject.toml` / `uv.lock` with `uv sync` — and every notebook uses the
+> **`ai-ml-ds`** kernel (see the README's *Set up the environment*). The per-module
+> venv workaround below is kept for reference only.
+
 This repo is one VS Code workspace holding ~60 module folders (grouped into
 category folders such as `deep-learning/`), several of which
 have their own `uv`-managed `.venv`. That layout breaks the usual kernel

@@ -66,7 +66,7 @@ AI-ML-DS/
 ├── resources/              Reference books and links
 ├── docs/                   Repository-level guides (Jupyter kernels, GPU setup)
 ├── tools/                  Repository tooling (revision-PDF builder, spelling fixes, layout migration)
-├── pyproject.toml · uv.lock · requirements.txt · Pipfile
+├── pyproject.toml · uv.lock · .python-version   one environment for the whole repo
 └── README.md · CONTRIBUTING.md · AGENTS.md
 ```
 
@@ -362,7 +362,7 @@ numbers, part dividers and bookmarks. Built with
 
 ### Prerequisites
 
-- **Python 3.12** (pinned in `.python-version` / `pyproject.toml`; the legacy `Pipfile` targets 3.11)
+- **Python 3.12** (pinned in `.python-version` / `pyproject.toml`)
 - **Git**
 - Optional, per module: [Docker](https://docs.docker.com/get-docker/), [Go](https://go.dev/dl/), [uv](https://docs.astral.sh/uv/), a Java runtime for PySpark
 
@@ -383,64 +383,34 @@ cd AI-ML-DS
 > bash tools/migrate-local-layout.sh --apply  # move the files
 > ```
 >
-> Then recreate module virtual environments (`uv sync`), since venvs store absolute paths.
+> Then recreate the root environment (`uv sync`), since venvs store absolute paths.
 
-### Set up the base environment
+### Set up the environment
 
-<table>
-<tr><th>Using <code>uv</code> (recommended)</th><th>Using <code>pip</code></th><th>Using <code>pipenv</code></th></tr>
-<tr valign="top">
-<td>
+The whole repository uses **one** virtual environment, defined by [`pyproject.toml`](pyproject.toml)
+and pinned by [`uv.lock`](uv.lock) (Python version in [`.python-version`](.python-version)):
 
 ```bash
 brew install uv
-uv sync
+uv sync                                   # creates/updates .venv/ from pyproject.toml + uv.lock
+uv run python -m ipykernel install --user --name ai-ml-ds --display-name ai-ml-ds
 ```
 
-</td>
-<td>
+- `.venv/` is git-ignored. Only `pyproject.toml`, `uv.lock` and `.python-version` are tracked.
+- The Jupyter kernel is **`ai-ml-ds`**, and every notebook in the repo names it in its metadata.
+  `.vscode/settings.json` makes `.venv` the default interpreter in VS Code.
+- To add a package, run `uv add <package>` at the repo root. Don't create per-folder venvs.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-# Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-</td>
-<td>
-
-```bash
-pip install pipenv
-pipenv install
-pipenv shell
-```
-
-</td>
-</tr>
-</table>
-
-All base dependencies are pinned in [`pyproject.toml`](pyproject.toml) and locked in `uv.lock` (mirrored in `requirements.txt` for the `pip`/`pipenv` paths).
-
-#### Optional: auto-activate the environment with `direnv`
-
-Install [direnv](https://direnv.net/), hook it into your shell (`eval "$(direnv hook zsh)"`), then create a local `.envrc` in the repo root:
-
-```bash
-echo 'source .venv/bin/activate' > .envrc
-direnv allow .
-```
-
-From then on, every `cd` into the repo (or a subfolder) activates the environment automatically.
+> [!NOTE]
+> Some course folders include their own `Pipfile` / `requirements.txt` / `pyproject.toml`
+> (e.g. `dev-tools/15.uv_demo`, `dev-tools/21.pipenv-course`, `generative-ai/24.LangChain2`). They are part of the course material,
+> not separate environments. Run everything with the root `.venv`.
 
 ### Launch the notebooks
 
 ```bash
-jupyter lab      # or: jupyter notebook
+uv run jupyter lab      # or open any .ipynb in VS Code and pick the "ai-ml-ds" kernel
 ```
-
-> [!TIP]
-> Several modules ship their **own** `Pipfile`, `requirements.txt`, or `pyproject.toml` (e.g. `generative-ai/20.LlamaIndex`, `generative-ai/23.LangChain`, `dev-tools/15.uv_demo`). Prefer the module-local environment when working inside one. For registering those environments as Jupyter kernels, see [`docs/JUPYTER-KERNELS.md`](docs/JUPYTER-KERNELS.md).
 
 ### Configure secrets
 
@@ -458,7 +428,7 @@ EOF
 ## 🧭 Conventions
 
 - **Domain folders, numbered modules** — the number reflects the order a module was added, not difficulty.
-- **Self-contained modules** — each folder holds its own notes, notebooks, data and (where needed) environment files.
+- **Self-contained modules** — each folder holds its own notes, notebooks and data; everything runs in the one root environment (`ai-ml-ds` kernel).
 - **Notes are the source of truth** — `pdf/` folders are generated from them; rebuild instead of editing PDFs.
 - **Notebooks first** — exploration and teaching happen in `.ipynb`; reusable logic graduates into `.py`.
 - **Editor settings** — [`.editorconfig`](.editorconfig) keeps whitespace consistent across editors.

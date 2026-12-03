@@ -11,8 +11,8 @@
 #     bash tools/migrate-local-layout.sh --apply  # actually move the files
 #
 # Files that already exist at the destination are never overwritten. Old
-# folders are removed only once they are empty. Re-create virtual environments
-# afterwards (`uv sync` / `pipenv install`): venvs store absolute paths.
+# folders are removed only once they are empty. Re-create the root environment
+# afterwards (`uv sync`): venvs store absolute paths.
 set -euo pipefail
 
 APPLY=0
@@ -52,6 +52,10 @@ LAYOUT='
 65.The-Ultimate-Beginners-Guide-to-Natural-Language-Processing|nlp
 66.Coursera-Natural-Language-Processing-Specialization|nlp
 67.Linkedin-TensorFlow-Working-with-NLP|nlp
+68.Mastering-Time-Series-Forecasting-using-Python-in-3-Weeks|machine-learning
+69.Udemy-Time-Series-Analysis-Real-world-use-cases-in-python|machine-learning
+70.Udemy-Python-for-Time-Series-Data-Analysis-and-Forecasting|machine-learning
+71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs|deep-learning
 05.Code|generative-ai
 17.OpenCode|generative-ai
 20.LlamaIndex|generative-ai

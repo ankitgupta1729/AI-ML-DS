@@ -7,8 +7,8 @@ This repository is a comprehensive collection of course notes, tutorials, practi
 Material is grouped into domain folders; each holds numbered, self-contained modules (`<category>/<NN>.<Module-Name>/`):
 - **`foundations/`**: `01.Python`, `03.SQL`, `04.Theory`, `13.Decorators`, `45.Python-for-Everybody-…`
 - **`data-engineering/`**: `02.PySpark`, `14.Databricks`
-- **`machine-learning/`**: `33.AI-Nano-Degree`, `47`–`49` (Andrew Ng ML Specialization), `50.Andrew-Ng-Course-Material` (third-party repos), `68.Mastering-Time-Series-Forecasting-…`
-- **`deep-learning/`**: `51`–`59` (TensorFlow, PyTorch, CNNs, GANs, computer vision)
+- **`machine-learning/`**: `33.AI-Nano-Degree`, `47`–`49` (Andrew Ng ML Specialization), `50.Andrew-Ng-Course-Material` (third-party repos), `68`–`70` (time series forecasting)
+- **`deep-learning/`**: `51`–`59`, `71` (TensorFlow, PyTorch, CNNs, GANs, computer vision with OpenCV and SSD)
 - **`nlp/`**: `60`–`67` (classic NLP, deep learning for NLP, transformers, summarization, the NLP Specialization)
 - **`generative-ai/`**: `05.Code`, `17.OpenCode`, `20.LlamaIndex`, `22`–`30`, `32`, `40`, `46` (LLMs, RAG, LangChain, LangGraph, agents, `25.Claude-Code-Deep-Dive`)
 - **`mlops/`**: `31`, `34`–`36`, `39`, `43`, `44` (ML in production, MLflow, CI/CD, GCP)
@@ -22,15 +22,15 @@ Material is grouped into domain folders; each holds numbered, self-contained mod
 Inside a course module: `Note.md` (source notes), `images/` (screenshots), `pdf/` (generated revision PDFs), plus notebooks and code.
 
 ## Build, Test, and Development Commands
-The repository uses multiple dependency management systems depending on the module.
 
-### Main Python Environment
-- **Install dependencies**: `uv sync`, `pipenv install` or `pip install -r requirements.txt`
-- **Python version**: 3.12 (`.python-version`, `pyproject.toml`); the legacy `Pipfile` targets 3.11
+### Python Environment (one for the whole repo)
+- **Single venv**: the root `.venv/`, defined by `pyproject.toml` and pinned by `uv.lock`. Python version is in `.python-version` (3.12).
+- **Install / update**: `uv sync` at the repo root. **Add a package**: `uv add <pkg>` at the root.
+- **Jupyter kernel**: `ai-ml-ds` (→ `.venv/bin/python`). Every notebook's `metadata.kernelspec.name` must be `ai-ml-ds`, including new ones.
+- **Do not** create per-folder venvs, Pipfiles or requirements files for running code. The `Pipfile` / `requirements.txt` / `pyproject.toml` files inside course folders (e.g. `dev-tools/15.uv_demo`, `dev-tools/21.pipenv-course`, `generative-ai/24.LangChain2`) are course material only.
+- Some course notebooks use CRLF line endings, so keep them unchanged when editing notebook JSON.
 
-### Sub-module Environments
-- **uv (`dev-tools/15.uv_demo`)**: Uses `uv` for fast environment management.
-- **Pipenv**: Several modules (e.g. `generative-ai/20.LlamaIndex`, `generative-ai/23.LangChain`) have their own `Pipfile`.
+### Other languages
 - **Go (`programming-languages/19.Go`)**: Standard Go commands like `go run <file>.go`.
 
 ### Revision PDFs

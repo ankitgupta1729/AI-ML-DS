@@ -65,8 +65,9 @@ Add a row there rather than editing a transcript by hand, so the fix is reviewed
 - **Secrets** — keep API keys in a local `.env` (git-ignored); never commit them.
 - **Large files** — GitHub rejects files over 100 MB. Datasets that notebooks
   download again belong in `.gitignore`, not in the repo.
-- **Environments** — prefer a module-local `pyproject.toml`/`Pipfile` when a
-  module needs its own dependencies.
+- **Environments** — the whole repo uses one environment: add packages to the
+  root `pyproject.toml` with `uv add <pkg>`, and give every notebook the
+  `ai-ml-ds` kernel. Don't create per-folder venvs, Pipfiles or requirements files.
 
 ## Checks
 
