@@ -38,7 +38,7 @@ def font_css() -> str:
 JUNK = [
     re.compile(r"-*\s*\[\s*FreeCourseWeb\.com\s*\]\s*-*", re.I),
     re.compile(r"GetFreeCourses\.Co[-\s]*", re.I),
-    re.compile(r"\.en\s*$"),
+    re.compile(r"[._]en\s*$"),  # subtitle-file language tag: "….en", "…_en"
     re.compile(r"^\d{3}\.?\s+"),  # "001 Introduction", "001. Why TensorFlow" (video file numbering)
     re.compile(r"\s+English\s*$"),  # Udemy subtitle-language suffix
     re.compile(r"^\[(?:slides|\d+)\]\s*-\s*", re.I),  # "[Slides] - …", "[1] - …"

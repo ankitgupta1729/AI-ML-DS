@@ -21,7 +21,7 @@ Course notes, revision PDFs, notebooks, hands-on projects, production-grade pipe
   <a href="https://github.com/ankitgupta1729/AI-ML-DS/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/ankitgupta1729/AI-ML-DS?style=flat-square&color=f5c518"></a>
   <a href="https://github.com/ankitgupta1729/AI-ML-DS/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/ankitgupta1729/AI-ML-DS?style=flat-square&color=blue"></a>
   <a href="https://github.com/ankitgupta1729/AI-ML-DS"><img alt="Repo size" src="https://img.shields.io/github/repo-size/ankitgupta1729/AI-ML-DS?style=flat-square&color=success"></a>
-  <a href="#-revision-pdfs"><img alt="Revision PDFs" src="https://img.shields.io/badge/revision%20PDFs-56%20courses-purple?style=flat-square"></a>
+  <a href="#-revision-pdfs"><img alt="Revision PDFs" src="https://img.shields.io/badge/revision%20PDFs-59%20courses-purple?style=flat-square"></a>
 </p>
 
 </div>
@@ -55,7 +55,7 @@ AI-ML-DS/
 ├── foundations/            Python, SQL, theory notes
 ├── data-engineering/       PySpark, Databricks
 ├── machine-learning/       Andrew Ng ML Specialization, AI Nanodegree, time series forecasting
-├── deep-learning/          TensorFlow & PyTorch courses, CNNs, GANs, computer vision
+├── deep-learning/          TensorFlow & PyTorch courses, CNNs, GANs, computer vision (OpenCV, SSD)
 ├── nlp/                    NLP and transformers
 ├── generative-ai/          LLMs, RAG, LangChain, LangGraph, agents, Claude Code
 ├── mlops/                  ML in production, MLflow, CI/CD, Google Cloud
@@ -106,7 +106,7 @@ Every course module follows the same shape:
 <details open>
 <summary><b>🎓 Machine Learning</b> — <code>machine-learning/</code></summary>
 
-Full lecture notes with figures for all three courses of the DeepLearning.AI / Stanford specialization, plus time series forecasting.
+Full lecture notes with figures for all three courses of the DeepLearning.AI / Stanford specialization, plus three time series forecasting courses.
 
 | Module | What's inside |
 | --- | --- |
@@ -116,6 +116,8 @@ Full lecture notes with figures for all three courses of the DeepLearning.AI / S
 | [`50.Andrew-Ng-Course-Material`](machine-learning/50.Andrew-Ng-Course-Material) | 17 community repos of labs, solutions and notes for the Andrew Ng courses (third-party, kept for study) |
 | [`33.AI-Nano-Degree`](machine-learning/33.AI-Nano-Degree) | Nanodegree notes — search, heuristics, classical AI |
 | [`68.Mastering-Time-Series-Forecasting-using-Python-in-3-Weeks`](machine-learning/68.Mastering-Time-Series-Forecasting-using-Python-in-3-Weeks) | Time series forecasting — components, regression, decomposition, autoregression, smoothing, ARIMA/SARIMA |
+| [`69.Udemy-Time-Series-Analysis-Real-world-use-cases-in-python`](machine-learning/69.Udemy-Time-Series-Analysis-Real-world-use-cases-in-python) | Time series projects — Bitcoin prices, births and the S&P 500 |
+| [`70.Udemy-Python-for-Time-Series-Data-Analysis-and-Forecasting`](machine-learning/70.Udemy-Python-for-Time-Series-Data-Analysis-and-Forecasting) | Statistics and pandas refreshers, stationarity and seasonality, ARIMA, gold-price forecasting |
 
 </details>
 
@@ -135,6 +137,7 @@ Convolutional architectures, transfer learning, GANs, and the TensorBoard workfl
 | [`57.Convolutional-Neural-Networks-with-Pytorch`](deep-learning/57.Convolutional-Neural-Networks-with-Pytorch) | Deep-learning fundamentals and CNNs in PyTorch |
 | [`58.Udemy-PyTorch-Tutorial-…`](deep-learning/58.Udemy-PyTorch-Tutorial-Neural-Networks-&-Deep-Learning-in-Python) | The Python data stack, tensors, ANNs, CNNs and transfer learning |
 | [`59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch`](deep-learning/59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch) | Modern CNN architectures, detection and segmentation |
+| [`71.Udemy-Deep-Learning-and-Computer-Vision-A-Z…`](deep-learning/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV,-SSD-%26-GANs) | Face detection with OpenCV, object detection with SSD, GANs |
 
 > [!TIP]
 > Modules 51 and 53 ship their TensorBoard run logs. Point TensorBoard at them to replay the
@@ -271,6 +274,8 @@ screenshot placed **right next to the sentence it illustrates**.
 | Advanced Learning Algorithms | Coursera · DeepLearning.AI & Stanford Online · Andrew Ng | [Vol. 1](machine-learning/48.Coursera-Andrew-Ng-Advanced-Machine-Learning/pdf/Advanced-Learning-Algorithms-Andrew-Ng-Notes-Vol1.pdf) · [Vol. 2](machine-learning/48.Coursera-Andrew-Ng-Advanced-Machine-Learning/pdf/Advanced-Learning-Algorithms-Andrew-Ng-Notes-Vol2.pdf) | 558 |
 | Unsupervised Learning, Recommenders, Reinforcement Learning | Coursera · DeepLearning.AI & Stanford Online · Andrew Ng | [PDF](machine-learning/49.Coursera-Andrew-Ng-unsupervised-learning-recommenders-reinforcement-learning/pdf/Unsupervised-Learning-Recommenders-RL-Andrew-Ng-Notes.pdf) | 443 |
 | Mastering Time Series Forecasting using Python | Udemy · Data Science Anywhere | [PDF](machine-learning/68.Mastering-Time-Series-Forecasting-using-Python-in-3-Weeks/pdf/Time-Series-Forecasting-Notes.pdf) | 263 |
+| Time Series Analysis: Real-World Use Cases in Python | Udemy | [PDF](machine-learning/69.Udemy-Time-Series-Analysis-Real-world-use-cases-in-python/pdf/Time-Series-Analysis-Use-Cases-Notes.pdf) | 98 |
+| Python for Time Series Data Analysis and Forecasting | Udemy | [PDF](machine-learning/70.Udemy-Python-for-Time-Series-Data-Analysis-and-Forecasting/pdf/Python-for-Time-Series-Notes.pdf) | 106 |
 
 #### Deep Learning
 
@@ -285,6 +290,7 @@ screenshot placed **right next to the sentence it illustrates**.
 | Convolutional Neural Networks with PyTorch | Udemy | [PDF](deep-learning/57.Convolutional-Neural-Networks-with-Pytorch/pdf/CNNs-with-PyTorch-Notes.pdf) | 129 |
 | PyTorch: Neural Networks & Deep Learning in Python | Udemy | [PDF](deep-learning/58.Udemy-PyTorch-Tutorial-Neural-Networks-%26-Deep-Learning-in-Python/pdf/PyTorch-Neural-Networks-and-Deep-Learning-Notes.pdf) | 274 |
 | Modern Deep Convolutional Neural Networks with PyTorch | Udemy | [PDF](deep-learning/59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch/pdf/Modern-Deep-CNNs-with-PyTorch-Notes.pdf) | 154 |
+| Deep Learning and Computer Vision A-Z: OpenCV, SSD & GANs | Udemy · SuperDataScience · Kirill Eremenko & Hadelin de Ponteves | [PDF](deep-learning/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV%2C-SSD-%26-GANs/pdf/Deep-Learning-and-Computer-Vision-A-Z-Notes.pdf) | 396 |
 
 #### Natural Language Processing
 
