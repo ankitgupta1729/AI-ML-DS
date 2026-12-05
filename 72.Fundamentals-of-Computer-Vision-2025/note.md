@@ -504,7 +504,9 @@ You can try doing the other methods. Replicate and also there was one more pad a
 ![131.png](./images/131.png)
 ![132.png](./images/132.png)
 ![133.png](./images/133.png)
-![13
+![134.png](./images/134.png)
+![135.png](./images/135.png)
+![136.png](./images/136.png)
 
 Alright, welcome back to this lecture. We will be discussing non-linear filters. We are done with the linear filters. So far we have discussed average filter, Gaussian filter, box filter. Those are all used for blurring an image. So you can see smoothing, generally we use low pass filtering and for sharpening we do use high pass filtering or laplacian is generally used for high like to highlight the image for sharpening or high boosting the image. So we'll be discussing laplacian or second order differentiation filter.
 
