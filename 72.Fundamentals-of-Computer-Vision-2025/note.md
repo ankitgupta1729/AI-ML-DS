@@ -279,11 +279,16 @@ There is a clear difference between adaptive histogram equalization and normally
 1 -Convolution
 ==============
 
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/7.m')"`
+
 ![69.png](./images/69.png)
 ![70.png](./images/70.png)
 ![71.png](./images/71.png)
 ![72.png](./images/72.png)
 ![73.png](./images/73.png)
+![74.png](./images/74.png)
 
 Hello, everybody, and welcome to this lecture. We'll be learning about linear filters, actually, we have two types of filters under spatial filters. One is linear filters, linear spatial filters, and the second one is non-linear spatial filters. You'll be starting off with the linear spatial filters. Under this, we'll be discussing, first of all, we'll be discussing about convolution, and then we'll discuss this average filter, and then we'll be going forward with the next filter, that is Gaussian filter.
 
@@ -312,6 +317,22 @@ I'm sorry, we are not yet into the different types of padding. These are just di
 2 -Box filter or Average Filter
 ===============================
 
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/8.m')"`
+
+![75.png](./images/75.png)
+![76.png](./images/76.png)
+![77.png](./images/77.png)
+![78.png](./images/78.png)
+![79.png](./images/79.png)
+![80.png](./images/80.png)
+![81.png](./images/81.png)
+![82.png](./images/82.png)
+![83.png](./images/83.png)
+![84.png](./images/84.png)
+![85.png](./images/85.png)
+
 Let's get started with Average Filter. So, a filter that computes the average or integration of the neighborhood of pixels in the image blurs it, okay? And conversely, a filter that computes the local derivative of an image sharpens the image. So, if you do the derivative, then it sharpens the image and if you do integration or average of the image, then it blurs it, alright? Remember that. And this one we have already seen that convolution reduces the image size if no padding is used because the kernel cannot be centered on edge pixels.
 
 As we have seen already in the examples in the MATLAB workspace, I have already shown you all of these methods and also the pad array methods using different padding, circular, symmetric, replicate. Alright, so the function that you will use to do, the convolution is, conv2, the first argument is to add image, is to input an image, and the second argument is to input the kernel, and the third argument is to input the padding shape, nothing but full, same, or valid methods.
@@ -324,6 +345,11 @@ This one is the box kernel and box filter and this is used for blurring the imag
 
 3 -Gaussian Filter - 1
 ======================
+
+![86.png](./images/86.png)
+![87.png](./images/87.png)
+![88.png](./images/88.png)
+![89.png](./images/89.png)
 
 Welcome to this lecture. This lecture will be discussing about Gaussian filter. If you remember, we have discussed box filter or averaging filter in the previous lecture. Now, we will see some differences between the Gaussian filter and the box filter and then we will implement it. So Gaussian Filter is represented by g of r is equals to k e power minus r square by 2 sigma square. This is, sigma square is standard deviation and you have to specify the values for k and r if you are implementing Gaussian Filter using this formula.
 
@@ -338,6 +364,14 @@ Computational cost slightly higher due to exponential calculation. Very fast, it
 4 -Gaussian Filter  - 2
 =======================
 
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/9.m')"`
+
+![90.png](./images/90.png)
+![91.png](./images/91.png)
+![92.png](./images/92.png)
+
 Let's implement Gaussian filter using MATLAB. To implement Gaussian filter using MATLAB, use two functions. One is fspecial and the other one is imfilter. If you go and take a look at fspecial, you will see that there are bunch of things that you can implement fspecial using fspecial. So one of them is you can do Gaussian filter as well. So for that you have to specify as Gaussian as an argument in the first input. First argument as a Gaussian and then H size.
 
 Nothing but the kernel size I guess. And then the sigma value. Alright, let's go ahead and implement it. H is equals to fspecial Gaussian and then 21 by 21. That's the Gaussian filter kernel size. Now, I'll be specifying the Sigma value. Let's say it is 3. Now, I'll have to do imfilter. Let's see what it shows for imfilter. So, as you can see, we can use different type of padding when we're doing the filtering using imfilter. You can also see the list over here, the padding options for imfilter, Symmetric, Replicate, Circular, as you have seen before.
@@ -348,6 +382,17 @@ It's just blurring properly. It limits the human blurring and it's mostly used f
 
 5 -Linear Filters-LHBB
 ======================
+
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/10.m')"`
+
+![93.png](./images/93.png)
+![94.png](./images/94.png)
+![95.png](./images/95.png)
+![96.png](./images/96.png)
+![97.png](./images/97.png)
+![98.png](./images/98.png)
 
 I hope you have understood the Gaussian filter that you have discussed in the previous lecture. Now, we will be using Gaussian filter to make the high pass, high pass filter, band pass, band reject filters. We are going to implement all of this. So, let's get started. So, I have a plate, I have an image already that's available here. I've created this image using MATLAB coding itself. So you don't need to worry about this, how I'm creating this specific image to plate.
 
@@ -367,6 +412,31 @@ LowPassFilter, HighPassFilter, BandPassFilter, RejectFilter, you can see these a
 
 6 -Types of Padding-1
 =====================
+
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/11.m')"`
+
+![99.png](./images/99.png)
+![100.png](./images/100.png)
+![101.png](./images/101.png)
+![102.png](./images/102.png)
+![103.png](./images/103.png)
+![104.png](./images/104.png)
+![105.png](./images/105.png)
+![106.png](./images/106.png)
+![107.png](./images/107.png)
+![108.png](./images/108.png)
+![109.png](./images/109.png)
+![110.png](./images/110.png)
+![111.png](./images/111.png)
+![112.png](./images/112.png)
+![113.png](./images/113.png)
+![114.png](./images/114.png)
+![115.png](./images/115.png)
+![116.png](./images/116.png)
+![117.png](./images/117.png)
+![118.png](./images/118.png)
 
 Hello, everybody. Welcome to this lecture. In this lecture, we'll see different types of padding. Let's go ahead and explore it. I hope you have understood convolution. If you have any doubts related to convolution, please let me know. And also, we are yet to explore, yet to see some more details, doing actual convolution on an image, on a proper image, instead of just taking some pixel values. After doing that, we'll go ahead with types of Padding. As we have seen here, there are different types of Padding, No Padding, Zero Padding, Full Padding, Mirror Padding, Replicate Padding, and Circular Padding.
 
@@ -395,6 +465,21 @@ And specify our image, i_pad, and then our kernel, let's say we're using the sam
 7 -Types of Padding - 2
 =======================
 
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/11.m')"`
+
+![119.png](./images/119.png)
+![120.png](./images/120.png)
+![121.png](./images/121.png)
+![122.png](./images/122.png)
+![123.png](./images/123.png)
+![124.png](./images/124.png)
+![125.png](./images/125.png)
+![126.png](./images/126.png)
+![127.png](./images/127.png)
+![128.png](./images/128.png)
+
 Alright guys, let me demonstrate further that what we have seen before is that we have taken circular padding and we have done convolution using full zero padding, full convolution and we did full convolution. After that we have done imshow pair to see the results and I have observed that there are dark border lines added at the edges at the final boundary of the image but if you do same, if you use the method same for convolution which gives the padding same, it won't change, it won't add any zero padding then you will see that there are no black borders added.
 
 Let me show you that. So, we'll do both of these methods again. So, let's call it as iPadConful and let's do one more and say, let's call it as same 12I_PadW. Okay, even before this, let me change my kernel, my bad, my kernel should be once, 3 by, instead of 3 by 3, let's take 11 by 11, and sum off, this is my kernel now, I'm using box kernel, I'll explain more about box kernels in the upcoming lectures, but as of now, simply, I'm using box kernel, this is my box kernel, and its matrix looks like this, this is, if I'm just using once, This is my 11.11.
@@ -413,6 +498,13 @@ You can try doing the other methods. Replicate and also there was one more pad a
 
 1 -Laplacian Filter
 ===================
+
+![129.png](./images/129.png)
+![130.png](./images/130.png)
+![131.png](./images/131.png)
+![132.png](./images/132.png)
+![133.png](./images/133.png)
+![13
 
 Alright, welcome back to this lecture. We will be discussing non-linear filters. We are done with the linear filters. So far we have discussed average filter, Gaussian filter, box filter. Those are all used for blurring an image. So you can see smoothing, generally we use low pass filtering and for sharpening we do use high pass filtering or laplacian is generally used for high like to highlight the image for sharpening or high boosting the image. So we'll be discussing laplacian or second order differentiation filter.
 
