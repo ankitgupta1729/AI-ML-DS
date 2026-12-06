@@ -499,6 +499,10 @@ You can try doing the other methods. Replicate and also there was one more pad a
 1 -Laplacian Filter
 ===================
 
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/12.m')"`
+
 ![129.png](./images/129.png)
 ![130.png](./images/130.png)
 ![131.png](./images/131.png)
@@ -506,7 +510,6 @@ You can try doing the other methods. Replicate and also there was one more pad a
 ![133.png](./images/133.png)
 ![134.png](./images/134.png)
 ![135.png](./images/135.png)
-![136.png](./images/136.png)
 
 Alright, welcome back to this lecture. We will be discussing non-linear filters. We are done with the linear filters. So far we have discussed average filter, Gaussian filter, box filter. Those are all used for blurring an image. So you can see smoothing, generally we use low pass filtering and for sharpening we do use high pass filtering or laplacian is generally used for high like to highlight the image for sharpening or high boosting the image. So we'll be discussing laplacian or second order differentiation filter.
 
@@ -522,6 +525,17 @@ We can also try having 8 connectivity. The central value is simply the sum of al
 
 2 -Unsharp masking and High boosting
 ====================================
+
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/13.m')"`
+
+![136.png](./images/136.png)
+![137.png](./images/137.png)
+![138.png](./images/138.png)
+![139.png](./images/139.png)
+![140.png](./images/140.png)
+![141.png](./images/141.png)
 
 There is something called unsharp masking and high boost filtering. For that, you have to blur an image and then subtract the blurred image from the original image to get the mask and then add the mask to the original image. So if I say just like this, you won't be able to understand. For that, I've just, as you can see, this represents the graph, the intensity plot for the original signal, frequency plot for the original signal. Then this is the blurred signal.
 
@@ -540,6 +554,21 @@ So this is K is equal to 4.5 is not a better value for this one. All right. So r
 3 -Median Filter
 ================
 
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/14.m')"`
+
+![142.png](./images/142.png)
+![143.png](./images/143.png)
+![144.png](./images/144.png)
+![145.png](./images/145.png)
+![146.png](./images/146.png)
+![147.png](./images/147.png)
+![148.png](./images/148.png)
+![149.png](./images/149.png)
+![150.png](./images/150.png)
+![151.png](./images/151.png)
+
 Hello everybody. Welcome back in this lecture. As we have been discussing the nonlinear filters, there are a few more nonlinear filters that we will be discussing right now. Let's go ahead and start it. Alright, as we have been discussing nonlinear filters, I will be discussing some of them right now. There are a few of them left, that is, median filter, standard deviation filter, range filter, and then there is one more called entropy filter. Alright, there are lots of them, but we will discuss these only.
 
 Alright, let's go ahead and open. Now, first of all, let me explain you what is a median filter. It's useful for removing salt and pepper noise reduction and it preserves edges better than a mean filter. So, that's why we go for median filters whenever we need to preserve edges, whenever we need to remove the salt and pepper noise. All right. Now, let's see in action in MATLAB. I'll take an image. Let me save this file. We'll be doing median filter right now.
@@ -552,6 +581,18 @@ And we can increase the noise. So let's say 80. All right. I hope you understood
 
 4 -Standard Deviation Filter
 ============================
+
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/15.m')"`
+
+![152.png](./images/152.png)
+![153.png](./images/153.png)
+![154.png](./images/154.png)
+![155.png](./images/155.png)
+![156.png](./images/156.png)
+![157.png](./images/157.png)
+![158.png](./images/158.png)
 
 Hello everybody. Welcome back in this lecture. As we are discussing, as we have been discussing the nonlinear filters, there are a few more nonlinear filters that we will be discussing right now. Let's go ahead and start it. There's the next filter called Standard Deviation Filter. As you can see Standard Deviation Filter simply calculates the standard deviation of the all the neighborhood pixels. 235, 237, 462, 44, 10, 12, and 253. As you can see these are all on the neighborhood of this image of this pixel value 6.
 
@@ -567,6 +608,22 @@ Alright, let's go ahead and learn about the next filter.
 
 5 -Range and Entropy filters
 ============================
+
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/16.m')"`
+
+![159.png](./images/159.png)
+![160.png](./images/160.png)
+![161.png](./images/161.png)
+![162.png](./images/162.png)
+![163.png](./images/163.png)
+![164.png](./images/164.png)
+![165.png](./images/165.png)
+![166.png](./images/166.png)
+![167.png](./images/167.png)
+![168.png](./images/168.png)
+![169.png](./images/169.png)
 
 Hello everybody, welcome back in this lecture. As we have been discussing the non-linear filters, there are a few more non-linear filters that we will be discussing right now. Let's go ahead and start it. Range filter. As you can see, range filter simply takes the difference between the highest value or maximum value within the neighborhood of the pixel and then subtracts it from the minimum value in the neighborhood. So as you can see, the maximum value in this neighborhood for this pixel value 6 is 253 and the minimum value for this pixel value 6 neighborhood is 4 so it will be 253 minus 4 and it will write it as 249 that's how it will calculate for all the pixel values for all the pixels.
 
@@ -587,6 +644,12 @@ The image that we have used just now is a good example for doing texture segment
 1 -Color Spaces Intro
 =====================
 
+![170.png](./images/170.png)
+![171.png](./images/171.png)
+![172.png](./images/172.png)
+![173.png](./images/173.png)
+![174.png](./images/174.png)
+
 Hello everybody, welcome, welcome back to this lecture on color segmentation. As you can see, we have different color channels or different color spaces. First row is RGB color space, second row is HSV color space and the third row is LAB color space. The first row has RGB color channels. So, if you have a dark red color apple, then it will have a higher value in red channel. Similarly, if you have something of a dark green color, then it will have a higher green channel value.
 
 Similarly, for the blue as well. I hope you understood the RGB Color Space. It's very simple. It's no rocket science. It's very simple. Let's move forward to LAB Color Space, the third row. Lightness in the L Color Channel is nothing but brightness values from gray to white, okay. And A Color Channel in the LAB Color Space is nothing but It has a hue value from, it ranges from green to red. So the negative values represent green and the positive values represent red.
@@ -601,6 +664,20 @@ That means it won't have any white component in it, won't have any shades, right
 
 2 -Color Thresholding using RGB
 ===============================
+
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/17.m')"`
+
+![175.png](./images/175.png)
+![176.png](./images/176.png)
+![177.png](./images/177.png)
+![178.png](./images/178.png)
+![179.png](./images/179.png)
+![180.png](./images/180.png)
+![181.png](./images/181.png)
+![182.png](./images/182.png)
+![183.png](./images/183.png)
 
 Hello everybody and welcome to this lecture. We'll be discussing color thresholding in this one. We'll start off with taking by reading an image. I is equals to imread. This mandrill image is a built-in MATLAB image and you can also try to use it. This is a better example to explain color thresholding. If you want, you can, if you have any other image that you want to use for this one, you can use your But you should have at least red, green and blue colors or any other colors.
 
@@ -627,6 +704,23 @@ You can also use this image and try to segment this blue color out of this. You 
 3 -Color Thresholding-2
 =======================
 
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/18.m')"`
+
+![184.png](./images/184.png)
+![185.png](./images/185.png)
+![186.png](./images/186.png)
+![187.png](./images/187.png)
+![188.png](./images/188.png)
+![189.png](./images/189.png)
+![190.png](./images/190.png)
+![191.png](./images/191.png)
+![192.png](./images/192.png)
+![193.png](./images/193.png)
+![194.png](./images/194.png)
+
+
 Hello everybody, welcome back to this lecture. As we have been discussing before about color thresholding, we will be using LAB color space now instead of RGB color space. We are done with RGB color space and also you can practice different colors like green and blue color segmentation by using RGB. But let's go ahead and try LAB for the same image. So I'll be extracting L channel. We'll be using the same image and the same file. So the first color channel is the L channel.
 
 Then A channel is equals to channel 2. Alright. Now let's use montage, I and all the different color spaces. Different color channels. Calling this as figure 1. Calling this as figure 2. Let's run this. Now you can see the LAB color space. The figure 2 shows the actual image, the original image. The image just beside the original image on the right side is L color channel and then B color channel, A color channel on the left and then the B color channel on the right.
@@ -648,6 +742,16 @@ Alright, I'll leave that up to you and you can try that. I'll see you in the nex
 4 -Color Thresholding-3
 =======================
 
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/19.m')"`
+
+
+![195.png](./images/195.png)
+![196.png](./images/196.png)
+![197.png](./images/197.png)
+![198.png](./images/198.png)
+
 Hello everybody and welcome back to this lecture on color thresholding. In the last lecture we have seen color thresholding using RGB color space and also the LAB color space but the more powerful color space for color thresholding is HSV. Alright let's try to do color thresholding, red color thresholding using HSV. Let's go ahead and do it. So as usual, we'll convert our image from RGB to, from LAB to, sorry, RGB to HSV. So we'll call our image as I underscore HSV is equals to RGB to HSV, the line.
 
 You can also convert from LAB to HSV as well by taking your LAB image as an input image. But I'm taking the original image, which is an RGB color space, and I'm converting it into HSV color space. Right. Now I'll be extracting HSV color channels separately. So, HChannel is equals to I underscore HSV, S underscore channel, I underscore HSV, my bad, this should be S underscore channel, I underscore HSV, as usual. Let's view our output of these channels using Montage.
@@ -668,6 +772,14 @@ We will be discussing more about HSV in the upcoming lectures, but as of now, th
 
 5 -Color Thresholder
 ====================
+
+![199.png](./images/199.png)
+![200.png](./images/200.png)
+![201.png](./images/201.png)
+![202.png](./images/202.png)
+![203.png](./images/203.png)
+![204.png](./images/204.png)
+![205.png](./images/205.png)
 
 Hello everybody welcome back to this lecture. In this lecture we will be discussing about MATLAB's Color Thresholder app. As you have seen, for all the colors, for using all the color spaces and all the colors you won't be able to do it easily. You have to play around with the values and for some of the colors you won't even be able to do it by using certain color spaces, for example RGB. It's quite difficult. So, MATLAB has introduced Color Thresholder app and if you are using MATLAB, you can go ahead and use it or else there are other methods if you're using just OpenCV for Color Thresholder.
 
@@ -696,6 +808,28 @@ This is it. As per this lecture, and we'll be able to see some more ways of doin
 1 -Edge detection Part-1
 ========================
 
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/20.m')"`
+
+![206.png](./images/206.png)
+![207.png](./images/207.png)
+![208.png](./images/208.png)
+![209.png](./images/209.png)
+![210.png](./images/210.png)
+![211.png](./images/211.png)
+![212.png](./images/212.png)
+![213.png](./images/213.png)
+![214.png](./images/214.png)
+![215.png](./images/215.png)
+![216.png](./images/216.png)
+![217.png](./images/217.png)
+![218.png](./images/218.png)
+![219.png](./images/219.png)
+![220.png](./images/220.png)
+![221.png](./images/221.png)
+![222.png](./images/222.png)
+
 Hello everybody. This lecture will be learning about edge detection using different inbuilt functions in the MATLAB. So let's go ahead. So first of all, I have taken this image img and I'll be running this file in full R. Now, we'll be doing rest of the process in the rest of the explanation in the command window, right? So the name of our image is IMG. It's a grayscale image. Now, do the edge detection. We call it edge and IMG. Let's go ahead and view it. So we'll first view our original image.
 
 This is our original image. And let's see our image. This is the edge detection. Now, there are different types of edge detection algorithms. There are lots of them. But we'll be using a few of them right now. That is Sobel and Canny edge detection. So let's go ahead and do Sobel edge detection. So if we are not mentioning any algorithm name over here, I will simply do default. But if you are mentioning a specific method like Sobel, you can do edge detection using Sobel.
@@ -708,6 +842,17 @@ Let's try Log method now, use this method, Log. Almost the same, Prewitt is same
 
 2 -Edge detection Part-2
 ========================
+
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/21.m')"`
+
+![223.png](./images/223.png)
+![224.png](./images/224.png)
+![225.png](./images/225.png)
+![226.png](./images/226.png)
+![227.png](./images/227.png)
+![228.png](./images/228.png)
 
 Hello everybody, welcome back on this lecture. I will be further learning about how to deal with edge detection. We have seen last time Sobel, Canny, LoG, Prewitt and Roberts methods. I'll be trying to explain a little bit more on this topic. So what we haven't seen last time is that we can also extract the threshold value based on which it's finding the edges. For example, when we are doing this, we can also have the threshold value. Go ahead and run it.
 
@@ -727,6 +872,25 @@ My guess was 1.5. You can also try 1.4, 1.3 or 1.4, 1.5 or any other values that
 
 1 -Morphological operations part-1
 ==================================
+
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/22.m')"`
+
+![229.png](./images/229.png)
+![230.png](./images/230.png)
+![231.png](./images/231.png)
+![232.png](./images/232.png)
+![233.png](./images/233.png)
+![234.png](./images/234.png)
+![235.png](./images/235.png)
+![236.png](./images/236.png)
+![237.png](./images/237.png)
+![238.png](./images/238.png)
+![239.png](./images/239.png)
+![240.png](./images/240.png)
+![241.png](./images/241.png)
+![242.png](./images/242.png)
 
 Now everybody in this lecture will be discussing about how to do morphological operations such as erosion, dilation, opening and closing. For that I have created a synthetic image. If you want to take a look on that image, this is how it is. This is our synthetic image. It has a black spot in the middle of this white square and there is a separate white square here. The next thing that we will be doing is to make a structuring element. strel. It starts with the keyword S-T-R-E-L and then you say what kind of structuring element do you want.
 
@@ -753,6 +917,20 @@ Now you can see that we were able to identify almost all of the cracks, right? I
 2 -Morphological Operations Part-2
 ==================================
 
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/23.m')"`
+
+![243.png](./images/243.png)
+![244.png](./images/244.png)
+![245.png](./images/245.png)
+![246.png](./images/246.png)
+![247.png](./images/247.png)
+![248.png](./images/248.png)
+![249.png](./images/249.png)
+![250.png](./images/250.png)
+![251.png](./images/251.png)
+
 Hello everybody. Welcome to this lecture again. Welcome back. So, this lecture will be time to understand further in this specific topic. I will be using different kinds of structural element instead of simply using this type of structural element. So this time let's try to use rectangular, say 5 by 5. Now I'll do morphological opening and closing, but I'll be going forward with morphological erosion. Let's take quicker one, quicker two, gone, showing erosion.
 
 There is a difference. You really try to compare what we have obtained when we did it using disk structuring element. Now, so you can go ahead and try this sort of morphological operation using a rectangular structuring element and see how the results change. You can do a morphological dilation, morphological opening, and morphological closing, but I'll be just showing morphological erosion because I'm trying to show different type of structuring element.
@@ -775,6 +953,34 @@ Now you can see that we were able to identify almost all of the cracks. Right? I
 
 1 -Working with Regionprops Part-1
 ==================================
+
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/24.m')"`
+
+![252.png](./images/252.png)
+![253.png](./images/253.png)
+![254.png](./images/254.png)
+![255.png](./images/255.png)
+![256.png](./images/256.png)
+![257.png](./images/257.png)
+![258.png](./images/258.png)
+![259.png](./images/259.png)
+![260.png](./images/260.png)
+![261.png](./images/261.png)
+![262.png](./images/262.png)
+![263.png](./images/263.png)
+![264.png](./images/264.png)
+![265.png](./images/265.png)
+![266.png](./images/266.png)
+![267.png](./images/267.png)
+![268.png](./images/268.png)
+![269.png](./images/269.png)
+![270.png](./images/270.png)
+![271.png](./images/271.png)
+![272.png](./images/272.png)
+![273.png](./images/273.png)
+![274.png](./images/274.png)
 
 Hello everybody and welcome back to this lecture and this lecture we'll be learning about regionprops there is a inbuilt function in MATLAB called regionprops based on that by using that function we'll be able to find out areas of the different regions within the image and also there are a bunch of other interesting things that we can do I hope you will be enjoying this lecture so bear with me until we complete this so let's take an image Let's take an image, downloads, and then I have this image.
 
@@ -799,6 +1005,10 @@ It provides the... binary image BW
 2 -Working with Regionprops Part-2
 ==================================
 
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/24.m')"`
+
 Hello. Welcome back, guys. I was trying to explain bwareaopen, but before that, I want to show you a few more steps so that you apply bwareaopen properly. All right. So first of all, I want to show you what does bwareaopen does. OK. And let's go to documentation. Over here, it says that bwareaopen removes all connected components or all objects that have fewer pixels than bwareaopen. Okay. That means if I specify bwareaopen, my first input would be the binary image and the second input would be my number of pixels.
 
 Let's say 50 pixels. Then it will remove all the pixel values on all the areas less than 50 pixels. It will remove all the connected components less than 50 pixels. All right. This operation is known as area opening. That's why there is a built in function in MATLAB called bwareaopen. Okay, so how do we know that which what should be the value of p if we don't know what are the areas of the connected components? To get the areas of the connected components as we have seen before if you see reg.area we have all this we have all these areas listed randomly it's not it's not in in any specific order so let's write this rewrite this and I'll rewrite this in descending order.
@@ -818,6 +1028,18 @@ Thank you.
 1 -Log transformation
 =====================
 
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/25.m')"`
+
+![275.png](./images/275.png)
+![276.png](./images/276.png)
+![277.png](./images/277.png)
+![278.png](./images/278.png)
+![279.png](./images/279.png)
+![280.png](./images/280.png)
+![281.png](./images/281.png)
+
 Hello, everybody. As we have discussed in the theoretical part, I hope you have understood that we can implement the log transformation using s is equal to c into log of 1 plus r. And r is our digital image. So I have already read my digital image and I'm converting my digital image, RGB digital image into a grayscale image using im2gray. Now what I'll be doing is, I'll be calculating, I'll be converting this to double, because in order to process these images, it gets very easier and really friendly for digital image processing to convert the image to double, of type double.
 
 Alright so let's calculate c value so l minus 1 that is 2 power 8 minus 1 is 255 divided by log of 1 plus maximum intensity of the image i that is 1. Alright now log transformation is s is equal to t into log of 1 plus the digital image itself. Now, imshowpair. Go ahead and run it. As you can see, we have this, we have a difference in this image on the left side. That is the original image. On the right side, there is this log transformed image. There is a difference in it.
@@ -832,6 +1054,21 @@ I hope you have understood this lecture. I will see you in the next one. Thank y
 
 2 -Gamma Transformation
 =======================
+
+Run the code:
+
+`octave --no-gui --no-history --quiet --eval "run('72.Fundamentals-of-Computer-Vision-2025/code/26.m')"`
+
+![282.png](./images/282.png)
+![283.png](./images/283.png)
+![284.png](./images/284.png)
+![285.png](./images/285.png)
+![286.png](./images/286.png)
+![287.png](./images/287.png)
+![288.png](./images/288.png)
+![289.png](./images/289.png)
+![290.png](./images/290.png)
+![291.png](./images/291.png)
 
 Hello, everybody. In this lecture, we'll be discussing about power law or gamma transformation, or else it's also called gamma correction. The basic formula that we'll be using for gamma correction is S is equal to C into R power gamma. Here, this R represents the digital image. C is the multiplier, and gamma is the actual value that we'll use to change the brightness within the image to do the actual gamma transformation, right? Now let's see some use cases of our gamma value, its effects and its use cases.
 
