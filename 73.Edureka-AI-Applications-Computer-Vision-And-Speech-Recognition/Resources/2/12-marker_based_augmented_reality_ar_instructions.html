@@ -1,0 +1,227 @@
+<meta charset="utf-8"/>
+<co-content>
+ <p>
+  <strong>
+   Marker-based AR
+  </strong>
+  uses predefined visual markers, such as QR codes, barcodes, or distinct patterns, that are recognized by the camera to overlay virtual content onto the real-world environment. These markers serve as anchors for the AR system to position and align virtual objects. The system scans the visual marker, identifies its unique characteristics, and projects virtual objects accurately in relation to the marker's position and orientation.
+ </p>
+ <h2 level="2" variant="h2semibold">
+  <strong>
+   How It Operates:
+  </strong>
+ </h2>
+ <ul bullettype="bullets">
+  <li>
+   <p variant="body1">
+    <strong>
+     Marker Recognition:
+    </strong>
+   </p>
+  </li>
+ </ul>
+ <p variant="body1">
+  The camera records the video feed and looks for a specified marker pattern, like a QR code or a distinctive black-and-white square design.
+ </p>
+ <ul bullettype="bullets">
+  <li>
+   <p variant="body1">
+    <strong>
+     Marker Identification:
+    </strong>
+   </p>
+  </li>
+ </ul>
+ <p variant="body1">
+  The system compares the identified marker with a database of recognized patterns to determine its identity.
+ </p>
+ <ul bullettype="bullets">
+  <li>
+   <p variant="body1">
+    <strong>
+     Alignment and Enhancement:
+    </strong>
+   </p>
+  </li>
+ </ul>
+ <p variant="body1">
+  Following identification, we determine the marker's position, orientation, and scale. We then position and display virtual objects in relation to the marker's position within the physical surroundings.
+ </p>
+ <h2 level="2" variant="h2semibold">
+  <strong>
+   Role in Video Processing
+  </strong>
+ </h2>
+ <p variant="body1">
+  Marker-based AR significantly depends on video processing for these essential functions—identifying and monitoring the marker Instantaneously:
+ </p>
+ <ul bullettype="bullets">
+  <li>
+   <p variant="body1">
+    The system analyzes the video stream one frame at a time to detect the existence of markers.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    Effective algorithms like contour detection and pattern recognition are employed to identify the marker.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    The position of the marker is monitored throughout frames to guarantee the smooth and stable display of virtual objects.
+   </p>
+  </li>
+ </ul>
+ <h2 level="2" variant="h2semibold">
+  <strong>
+   Aligning and Displaying Virtual Objects:
+  </strong>
+ </h2>
+ <ul bullettype="bullets">
+  <li>
+   <p variant="body1">
+    Once the marker is identified, its orientation (e.g., tilt and rotation) and size are measured.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    This data helps to precisely position the virtual object on the marker, making it seem as though it is a natural component of the real environment.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    The alignment should consider variations in camera angle, distance, and lighting conditions to ensure a smooth user experience.
+   </p>
+  </li>
+ </ul>
+ <h2 level="2" variant="h2semibold">
+  <strong>
+   Uses of Marker-Based AR
+  </strong>
+ </h2>
+ <p variant="body1">
+  <strong>
+   AR Games:
+  </strong>
+ </p>
+ <ul bullettype="bullets">
+  <li>
+   <p variant="body1">
+    Marker-based AR is commonly utilized in games to produce captivating, interactive experiences.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    Pokémon GO employs markers to superimpose Pokémon figures onto actual environments, enabling users to engage with them as though they were integrated into the real world.
+   </p>
+  </li>
+ </ul>
+ <p variant="body1">
+  <strong>
+   Learning Instruments:
+  </strong>
+ </p>
+ <ul bullettype="bullets">
+  <li>
+   <p variant="body1">
+    Students can scan interactive textbooks or flashcards with markers to display 3D models, animations, or additional information.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    A biology book could utilize markers to show a three-dimensional representation of the human heart, allowing students to engage with its anatomy in an interactive way.
+   </p>
+  </li>
+ </ul>
+ <h2 level="2" variant="h2semibold">
+  <strong>
+   Advantages of Marker-Based AR
+  </strong>
+ </h2>
+ <ul bullettype="bullets">
+  <li>
+   <p variant="body1">
+    Ease of Implementation: Predefined markers are simple to design and implement.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    Accuracy: The marker's position precisely aligns virtual objects.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    Cost-Effective: Does not require advanced sensors or complex hardware.
+   </p>
+  </li>
+ </ul>
+ <h2 level="2" variant="h2semibold">
+  <strong>
+   Limitations of Marker-Based AR
+  </strong>
+ </h2>
+ <ul bullettype="bullets">
+  <li>
+   <p variant="body1">
+    Marker Dependency: The system relies entirely on the presence and visibility of the marker. If the marker is obscured or poorly lit, the AR experience fails.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    Limited User Experience: The interaction is confined to the physical location and orientation of the marker, reducing flexibility compared to markerless AR.
+   </p>
+  </li>
+ </ul>
+ <p>
+ </p>
+ <p>
+ </p>
+</co-content>
+<style>
+ body {
+    padding: 50px 85px 50px 85px;
+}
+
+table th, table td {
+    border: 1px solid #e0e0e0;
+    padding: 5px 20px;
+    text-align: left;
+}
+input {
+    margin: 10px;
+}
+}
+th {
+    font-weight: bold;
+}
+td, th {
+    display: table-cell;
+    vertical-align: inherit;
+}
+img {
+    height: auto;
+    max-width: 100%;
+}
+pre {
+    display: block;
+    margin: 20px;
+    background: #424242;
+    color: #fff;
+    font-size: 13px;
+    white-space: pre-wrap;
+    padding: 9.5px;
+    margin: 0 0 10px;
+    border: 1px solid #ccc;
+}
+</style>
+<script async="" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript">
+</script>
+<script type="text/x-mathjax-config">
+ MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$$','$$'], ['$','$'] ],
+      displayMath: [ ["\\[","\\]"] ],
+      processEscapes: true
+    }
+  });
+</script>
