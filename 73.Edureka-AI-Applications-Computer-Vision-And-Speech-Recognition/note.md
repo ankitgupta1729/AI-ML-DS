@@ -1065,21 +1065,12 @@ So see you in the next video. Thank you.
 01-haar_cascade
 ===============
 
+See the code [here](./4.ipynb)
+
 ![164.png](./images/164.png)
 ![165.png](./images/165.png)
 ![166.png](./images/166.png)
 ![167.png](./images/167.png)
-![168.png](./images/168.png)
-![169.png](./images/169.png)
-![170.png](./images/170.png)
-![171.png](./images/171.png)
-![172.png](./images/172.png)
-![173.png](./images/173.png)
-![174.png](./images/174.png)
-![175.png](./images/175.png)
-![176.png](./images/176.png)
-![177.png](./images/177.png)
-![178.png](./images/178.png)
 
 Hello friends. Welcome to this lesson on HaarCascade. Remember we talked about the video processing part 2. We will be talking about more in-depth functionalities and procedures available for video processing. Now here we are going to talk about HaarCascade. Now in this lesson we will talk about what is HaarCascade, what is HaarCascade algorithm, its application and its limitation. First of all we need to understand what is this term HaarCascade and its relation to face recognition.
 
@@ -1089,6 +1080,11 @@ HaarCascade is real time [unclear]. Now let's dive into the HaarCascade. Thank y
 
 02-haar_cascade_algorithm_overview
 ==================================
+
+See the code [here](./4.ipynb)
+
+![168.png](./images/168.png)
+![169.png](./images/169.png)
 
 Hello friends. Now we will talk about haar_cascade algorithm. The haar_cascade algorithm operates in four stages. First is haar features calculation. So haar features are simple rectangular patterns of black and white regions that measure differences in the pixel intensities. And these features help to identify edges, lines and other patterns indicative of objects. Now the second thing is the integral image creation. Now what is this thing? Now this integral image speeds up the calculation of haar features by pre-computing pixel sums.
 
@@ -1113,6 +1109,13 @@ Thank you.
 03-haar_cascade_application_and_limitation
 ==========================================
 
+See the code [here](./4.ipynb)
+
+![170.png](./images/170.png)
+![171.png](./images/171.png)
+![172.png](./images/172.png)
+![173.png](./images/173.png)
+
 Hello friends. Let's talk about haar_cascades applications. First one is facial recognition. Widely used in applications such as smartphone, facial unlock and surveillance system. Robotics. Assist robots in object detection and navigation. Autonomous vehicle. It helps detect pedestrian, road signs and obstacle in real time. Image search and object recognition. It powers search engines. Photo categorization by identifying objects in images. The last one is industrial use.
 
 It is very much used in quality control for detecting defects in manufacturing lines. Now let's also talk some of the limitations of haar_cascades. Limited angle detection. Haar_cascades struggles with detecting objects from unconventional angles leading to the incomplete results. High false positives. They often detect non-relevant areas as objects reducing accuracy. Training complexity. It requires training large datasets and significant computational resources.
@@ -1123,6 +1126,11 @@ While they excel in scenarios requiring real-time detection, their limitations i
 
 04-demonstration_implementation_of_haar_cascade_algorithm
 =========================================================
+
+See the code [here](./4.ipynb)
+
+![174.png](./images/174.png)
+![175.png](./images/175.png)
 
 Hello friends. So let's understand the Python implementation for HAAR cascade algorithm. Now in HAAR cascade filter and classifier, we need to first of all understand some of its important components and how it processes the pixel in the image or a frame of a video. For this, I would like to show an image so that you can assume how this particular classifier and filter is working at its granular level. So as you can see in this image, this A, B, C, D, E are just HAAR filters or the kernels that we talked earlier also in the beginning of OpenCV.
 
@@ -1149,6 +1157,13 @@ There is number of filters applied on the images in order to detect a vertical e
 05-demonstration_face_detection_code_for_static_image
 =====================================================
 
+See the code [here](./4.ipynb)
+
+![176.png](./images/176.png)
+![177.png](./images/177.png)
+![178.png](./images/178.png)
+![179.png](./images/179.png)
+
 Hello friends. Now let's just perform this particular algorithm on a sample image. Okay. For sample image, we have already have the LENA test image with us and we will be utilizing the same. Okay. So we will be simply importing the libraries, obviously importing the CV2. We will be also importing from google.colab.patches import cv2_imshow, because cv2.imshow works on the desktop version; for our Google Colab We can use this one.
 
 Okay. After that, we will be simply importing the image. For this, we will be simply creating an image path. Okay. An image path is something that we can copy from here. Yes. Copy the path. That's it. Okay. And after that, we simply need to read this. So we need to read this. So image is going to be cv2.imread(image_path). Okay. Simply putting a guardrail so that everything is captured in case of error. Okay. So we'll be providing a grayscale image.
@@ -1165,6 +1180,8 @@ And it is the function that actually performs the face detection in the image. I
 
 06-demonstration_implementing_boundary_box_for_face_detection
 =============================================================
+
+See the code [here](./4.ipynb)
 
 Hello friends. Okay. So I will show you how this particular returns, but let me just try to draw and explain you. So let's suppose there is a picture that I provided. And in there, there is a face. Okay. Some rough depiction. Now, after applying this Haar cascade, this will return a rectangular bounding box. Okay. I'm showing it with a different color, something like this. Okay. Although it will be not visible directly, but it will tell us the coordinates of this particular rectangle under which the face has been detected.
 
@@ -1187,6 +1204,8 @@ It will generate those rectangular bounding boxes for those number of faces. So 
 07-demonstration_applying_face_detection_on_images
 ==================================================
 
+See the code [here](./4.ipynb)
+
 Hello, friends. So in our case of Lena image Lena test, there is only one face. So this loop will only runs once. Okay. And once we have those rectangular bounding box information, we can use that information, create a rectangle or the face so that we can know that. Hey, here is the face. Okay. So let's understand this line also. So cv2.rectangle, it's a simple function from OpenCV that actually used to create a kind of a drawing or a rectangle or shape.
 
 That's something we have talked about earlier. Also, you know, our models that we will see that how we can simply create some objects or drawings on the images. So this is one of that. And it will draw on the image that we have already passed. So that's here. And obviously the coordinates of this rectangle. So you can see that X and Y represents the top-left coordinates in the image where the rectangle is to be started from. Okay. And Y is the vertical position.
@@ -1208,6 +1227,13 @@ Okay. So although we have already talked, there are better state of the art mode
 08-introduction_to_face_recognition
 ===================================
 
+See the code [here](./4.ipynb)
+
+![180.png](./images/180.png)
+![181.png](./images/181.png)
+![182.png](./images/182.png)
+![183.png](./images/183.png)
+
 Hello friends. As we are here in the part of video processing, so we must not forget the facial recognition. So here we are going to implement the face recognition capability in videos. But on top of it, we will be also be familiarized with other Python libraries that support face recognition. And we should not only be talking about OpenCV, that's why we are going to talk about another video processing module which is DLib. Okay. And it also provides something which we call facial landmarks, to which in detail we will go in the further section of our lesson.
 
 Now, this particular part will be divided into two Python implementations. But before directly going into the Google Colab for Python implementation, we must know what we are going to learn in the code. First, we will be familiarized with face recognition Python module. So this particular module is built on top of DLib library and it uses some of the facial recognition capabilities that we have earlier seen. But it uses deep learning techniques to enhance and accurately measure them.
@@ -1227,6 +1253,12 @@ Facial landmarks are used for localizing and representing the salient features o
 09-demonstration_setting_up_pre_requisite_libraries_and_loading_the_image
 =========================================================================
 
+See the code [here](./4.ipynb)
+
+![184.png](./images/184.png)
+![185.png](./images/185.png)
+![186.png](./images/186.png)
+
 Hello friends! Now here in Google Colab, first we have to do some prerequisites. Now the first prerequisite is to do this pip install face_recognition, and this will take some time to install and it might be possible that it gives error so you can install with pip install dlib, because it's the library on top of it. So if still there is an error so you can implement this part of the code which is simply going to install the latest version of CUDA which is also a dependency.
 
 So after doing this you should be able to simply implement this. Let me just copy it. Paste this. Here you can see that the dependency that I was talking about CUDA toolkit is a dependency for installing face_recognition or dlib. Once it is done we are ready to start our import of basic libraries and this is the face recognition library that we were talking about in the first part. Now once the import is successful everything is there with us. Now we should be able to test this particular library by simply having a image the Lena image that we talked about.
@@ -1237,6 +1269,8 @@ Thank you for joining the session. See you in the next one.
 
 10-demonstration_face_recognition_and_detection
 ===============================================
+
+See the code [here](./4.ipynb)
 
 Hello friends. Now into the next part we are going to detect the face with the same thing that we did in the earlier section by drawing a rectangular shape in front of the face. Now in order to do that we need to first of all get the face locations. So in order to get the face location we need to use the face recognition object which we have already got and there is a particular function called face_locations, and we need to give the image. We have the image.
 
@@ -1252,6 +1286,8 @@ So everything remains the same. We need to just change the image. so I'm just go
 
 11-demonstration_facial_landmark_detection_with_file_loading_and_library_setup
 ==============================================================================
+
+See the code [here](./4.ipynb)
 
 Hello everyone. Now we should understand how facial landmark detector works. Now it is simply a pre-trained model inside dlib library of Python. And here there is an estimation generated for a particular image in terms of 68 coordinates, which we can say XY coordinates to map the facial features. As you can see clearly in the image that we have some points or coordinates which are the numbers representing the different points. Okay. The 68 points are there and each of the point is responsible for measuring or gauging the coordinate position of the facial features like eyes, eyebrows, nose, jawline, etc.
 
@@ -1274,12 +1310,16 @@ I will run it so that my cap object for video capture is already there. And this
 12-demonstration_adjusting_video_details_through_opencv
 =======================================================
 
+See the code [here](./4.ipynb)
+
 Hello everyone. I will be getting the video details ready with the help of video writer function. Okay. So video writer function from OpenCV actually help us to get the details or the parameters that are required for our final output generation. Remember the final output that we want is a video. Video file. So video file needs to have some parameters ready. So one of them is called fourcc codec. Okay. We can call this fourcc. Now cv2.VideoWriter is the object, and the kind of codec we want is xvid.
 
 Okay. So codec is nothing but simple video processing extension or a compression required. Okay. It is a kind of information that video processing is required. This is all required for storing the file. After that, will be simply creating out object this out object is nothing but having some parameters that I will explain one by one now here the video writer it's the first argument is the output file name so you can see that the output file name I want is output_face_detection dot avi; we can also get the mp4 also but here we can try with the avi now this is the 4cc which is the codec information the codec information is already there in the one step above and after that this 20.0 is the frame per second that we want in the output video the initial video that I shown is also having the similar frames now this is interesting what is this particular argument now this argument is nothing but the width and the height of the input video frame so the integer cap dot get 3 will get me the width and integer cap dot get 4 will get me the height so this integer function is simply just converting the output that is getting from the get 4 into an integer because integer output is required by the video writer function okay so let's just recap so output file name the codec information which is required for making a video the frame per second third information and the fourth information is the width and the height which is the frame size we want in the output one okay we want the same output frame height and width just like the input so we'll be simply running this and after that we will be doing something called frame count okay I should write the same thing here in itself initialize to frame count as 0 and then while cap dot is open which is our capture object for video processing we are just checking if the captured frame is open okay so this particular first argument, which is ret, it's an indicator whether the frame has been loaded successfully or not and we are storing the actual frame into the object frame with the help of cap dot read function okay if there is an error or the boolean flag is not generated with the name ret then it will break the loop okay after that we need to convert each of the frame into a grayscale okay so what this we will be using CV2 color and we'll be simply giving the frame that we have got and we will be simply using the CV2 color conversion yeah BGR2 gray which is like or blue green red to grayscale okay after that we will be simply passing this grayscale into the detector detector is nothing but our pre-trained model object just like any machine learning algorithm where we create a object of the algorithm and then we pass on the data here we are passing the grayscale image okay after that once the frame is captured we need to do this operation where we wanted to check the faces okay so we need to know how many faces are there so for face in faces is actually going to get the faces after that once the faces are there or detected we need to draw the shape of a rectangle or a square but in order to get that we need to first of all get the coordinates where the face is detected to create a rectangular bounding box so something is already there from Gemini, so x comma y, and width and height okay so this is something the coordinates okay so code is there here we want the left of the face this particular face is nothing but the first face is coordinates so the left part which is the top left corner it will give us the x coordinate okay and this is the top coordinate and this will give us the y okay so we are getting the top left frame started from where the face is being detected okay after that we can also fetch the width and the height of the arguments and this will simply help you help the rectangular to be formed okay we want the rectangle to be made on this frame where my initial initial parameters or the xy coordinate is this one and I want the length and the width something like this and I want green color shape of rectangle and the width is 2 I can make it 3 also and after that I wanted to simply out the frame so out dot write frame okay so this is the frame that I will get thank you
 
 13-demonstration_face_recognition
 =================================
+
+See the code [here](./4.ipynb)
 
 Hello, everyone. After doing the conversion or after doing the overlaying the shape on this frame, once it is there, I wanted to save and display the frame, but I don't want every frame to be displayed. To do this, I'm selecting a particular frame location or frame count. Let's say for every 40 frame I wanted to show. So in order to do that, I will be simply doing a 40 frame threshold. Now, what does this mean? As we know that videos are nothing but frames and there are number of frames per second, I want only the 40 frame to be displayed into the output of the cell, where the overlay has already happened, the overlay of the rectangular shape.
 
@@ -1293,6 +1333,8 @@ Thank you.
 
 14-demonstration_encoding_facial_landmarks
 ==========================================
+
+See the code [here](./4.ipynb)
 
 Hello friends. So in this part, we will be implementing the face contour using the dlib library. We are going to have these landmarks on an image first. So let's just start with the Google Colab and do this implementation. So we already have the prerequisites and I'm working on the same Jupyter notebook. So you must also run all the prerequisites just like we told. Running this prerequisite, and I will have my the same image path which we have already taken. We will be implementing Lena test image, copying the path and the image that we are going to read is cv2.imread.
 
@@ -1311,6 +1353,8 @@ And after that we need to find the X position which is the XY coordinate of each
 15-demonstration_implementing_facial_landmarks_on_images
 ========================================================
 
+See the code [here](./4.ipynb)
+
 Hello friends. The argument that you are seeing that there is a function called part. Now this function simply actually help us to get the location of each point in the face. So at this point the face is detected and this loop is working for one of the faces. But we have already one face in the image so this is for the one face. Now I will explain the entire line by line with the function usage also. First of all we will start with this line. Now inside the loop, this line uses the predictor which is a pre-trained facial landmark model to locate 68 specific points which we call as landmarks on the current face.
 
 Within the grayscale image, the result which is the coordinates of those landmarks are stored in the landmarks variable. This one. Now we will be talking about this loop. This loop initiates another loop. So it's a nested loop within the faces. There is another loop. This will also go for 68 times. And for each iteration, there is a line x equal to landmarks dot part bracket n dot x. Now this line gets the x coordinate of the current landmark which is the n because this loop is running 68 times.
@@ -1327,6 +1371,8 @@ Okay, you can see that. This is how it has detected the position of eyes, the ja
 
 16-demonstration_implementing_facial_landmarks_on_videos
 ========================================================
+
+See the code [here](./4.ipynb)
 
 Hello friends. So with this, let's move to the next part where we will be doing the same operation but for video. Okay. We have done only for the image. Let's do it for video. Now in order to implement this, I will use the same code that we used earlier where we simply made the bounding box around the face. So this is the same code and I wouldn't be doing anything else. I will be just adding another function that we have just used. Now, which is this predictor. Predictor is for getting the facial landmarks.
 
@@ -1379,6 +1425,8 @@ I hope you feel inspired to explore further and create impactful solutions using
 
 01-introduction_to_speech_audio_data
 ====================================
+
+![187.png](./images/187.png)
 
 Hello friends. Welcome to this lesson on speech recognition. Today we will understand what is speech and we will unravel the fascinating world of speech, exploring how it is different from other forms of the data, its unique aspects, and the transformative role it plays into the human and computer interaction. By the end of this lesson, you will be able to define the term speech, analyze the impact of speech recognition technology on
 
