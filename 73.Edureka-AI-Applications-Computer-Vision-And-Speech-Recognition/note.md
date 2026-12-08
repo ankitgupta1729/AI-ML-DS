@@ -815,6 +815,8 @@ So stay tuned and let's continue building your AI expertise. Thank you. Thank yo
 
 ![136.png](./images/136.png)
 ![137.png](./images/137.png)
+![138.png](./images/138.png)
+![139.png](./images/139.png)
 
 Hello friends. Welcome to Video Processing. So after we have done so much in the image processing, we can now venture into the video processing. And here we will see OpenCV's functionalities in a more detailed manner. So we have a part one, which is the video processing. It is also having some topics inside. So in this sub-module, we will learn about those image and video processing techniques, where we can see some playing videos, extracting frames, combine them to a new sequence.
 
@@ -830,6 +832,8 @@ Thank you!
 
 02-demonstration_implementing_frame_by_frame_video_processing
 =============================================================
+
+See the code [here](./4.ipynb)
 
 Hello friends. So we are here at our Google Colab. Now the first thing that we need to do is upload the files that we are going to work upon today. So I will be simply going to my file section. I will be uploading a video and this will take some time. Yes, you can see that I have a video that I will be showing you. So this is the video and I've already opened it. So let me just show you. What this video is all about. It's a simple video. You can see that. And it's a hyperlapse video where you can see that there is some traffic going on.
 
@@ -848,6 +852,8 @@ Or even I might need to stop. [unclear] Thank you.
 03-demonstration_exiting_the_processing_operation
 =================================================
 
+See the code [here](./4.ipynb)
+
 Hello friends. So we can see that our code, whatever so far we have written, it's running fine. So let's just complete it by adding some of the security checks or I would say that more like a guardrails. So as you can see that we need to stop the processing of the frames because it might be possible that you are loading a very larger file. So in that case, it will take a lot time to show you that thing. So we need a mechanism to stop the processing or loading of the frames.
 
 So in that case, we will be simply writing the suggested code here. It's fine. We need to exit the processing. So for this, we will be writing a condition. If cv2.waitKey, or I need a quit button, that is our keyboard quit. And if this is pressed, then it should break. Okay. Else should break. Even in that case. So this second else is going to break the loop. So I will simply write break the loop. And these specific part of the code or syntax actually help you to put the guardrails in your code.
@@ -860,6 +866,8 @@ You can see that the activity of there are three people over there in the next f
 
 04-demonstration_initializing_the_video_frames
 ==============================================
+
+See the code [here](./4.ipynb)
 
 Hello friends. Now it's time to go towards the code 2, which is extracting frames from a video. So let's just jump into the Google Colab and start coding. Now in order to make this kind of code, we need to break it down into some steps. Okay. So the first thing will be to get a path of the file or video. After that, we need some sort of mechanism to handle errors. Okay. So we will be writing some guardrails code so that our error is handled. Okay. And after that, we want a count mechanism to check how many frames are loaded.
 
@@ -879,6 +887,8 @@ Yeah. So it means the function that we have made. It's fine syntax wise. Now we 
 
 05-demonstration_saving_the_frames
 ==================================
+
+See the code [here](./4.ipynb)
 
 Hello, friends. So we'll continue to process and make our code more robust, the objective we want. Now we have set the path of the file, some sort of mechanism to handle the error that is there. Count mechanism is also established. You can see that the count is there, but if we have not incrementing it, that will be the next part of it. And after saving them into the destination is also going to be our objective. So let's develop a code for saving the file or saving the frame to a file.
 
@@ -905,6 +915,8 @@ If I run this again, yeah, my frames testing is also now being populated with th
 06-demonstration_loading_the_data
 =================================
 
+See the code [here](./4.ipynb)
+
 Hello friends. Okay. Let's start with the code three of converting the frames to a video. Okay. For this particular task, we need to have our sample images that we will be requiring to convert as a frame and then it converted to the video. So we have already done that. So you can see that some of the images I have, some PNG images, some JPEG images I have of dogs. These are the images that I will use to make a video. Okay. So I can also show you the sample of those images.
 
 Yeah. So you can see that there are some images, some landscape images, some images of dogs. Okay. And we wanted to convert them into a video just like a GIF, but it will be a video format or MP4 file and we'll be converting with the help of these images by converting them into the frames of the video. Okay. So let's deep dive into the code. After I have loaded my images, I will start by simply importing the OS library because we are going to communicate with the by default file explorer of Google Colab that is the contents and we will be requiring another package which is called pillow.
@@ -924,10 +936,36 @@ Okay. So that I can have the full path and this full path will be required for s
 07-demonstration_reading_and_writing_operations
 ===============================================
 
+See the code [here](./4.ipynb)
+
 Hello friends. We can also observe and see the images also. For this we need to simply read the file with the help of plt.imread, that we can utilize by the simply writing a code in the OpenCV and for this particular we will be putting some guardrails also with the try and except block of code. We can use Image, and we will be using Image.open(image_path), and the reason what we are trying to do here in the try and except is to first of all get the dimension of the images that's very important that's why we will be requiring the width and height of the images so that we can have a fixed number of frames for our video that's why first of all we need to get the width and the height of the image okay so this is and then we will be having width I have that already yes now I have the width and the height and I will be using my plotting mechanisms I have the code written so I will be just pasting it and explaining you yes now this part of the code will actually help me to get the height and the width and plot them with a plt dot figure size 8 by 6 okay let's see I don't think so it will run but let's just check check if it is running yeah some syntax and now we will be running this by combining them and by combining them we will obtain all the images that we have you can see that we have also plotted the height and width of each image in the image itself as output now fine it means our images are loading and it is fine now we are good to go ahead okay now with the help of the first image of the first image that we have we will first of all define its frame width and the height okay for this we will be simply writing a piece of code where the first image and the image will be open the first image itself with the help of index and we will be taking the width and the height for the video frame now there are some OpenCV functionalities which is only for for the video processing okay one of the functions is VideoWriter. Now this particular function of OpenCV actually help us to write a video with the help of frames and we just need to provide some set of images so that it can convert it into the video okay and there are some parameters okay first of all we will define the video object, cv2.VideoWriter, yes, and output is something that we are going to pass on a name that we need to find out we can give the full path also okay so i will be giving my path i want in contents and i want output video let's say one and there are some parameters that i need to pass okay there are some parameters like which format i want okay So there is a particular way to define that, cv2.VideoWriter, and yeah, there is a particular function, fourcc. Yeah, this is an argument; okay this is for defining what kind of format we want okay so for this we want a mp4 format so we'll be providing a mp4 and we will be providing the height and the width of the video, width and height. now that is fine we are good now and we can yes we can just initiated the video object now here we will be writing with the help of this object so first of all we will load the image and we will be simply writing cv2 i have already that so i will save some time yes we will be reading the image from the image and then simply writing that particular image into the video file and then after that video dot release to release the object that's it and we will also destroy the windows fine we are good to go ahead now we will run it it is processing yes there is no error, so now we can see that the file is loading and we should be ready with the file yes let's just see the file yes just running it again yes yes now we are ready with the video and we can simply download it and display it so i will be playing it yeah, you can see that our video is prepared. So we can see how we have converted the frames into a video. Okay, so this was the code 3 that it was supposed to perform. We have made the frames with the help of simple images that we have and then with the help of video writer which is a video processing function from opencv it is helping us to paste or i would say that use those frames or images to put it into a mp4 file okay so that was it and with this let's conclude on generating a video from images. Thank you.
 
 08-demonstration_histogram_matching
 ===================================
+
+See the code [here](./4.ipynb)
+
+![140.png](./images/140.png)
+![141.png](./images/141.png)
+![142.png](./images/142.png)
+![143.png](./images/143.png)
+![144.png](./images/144.png)
+![145.png](./images/145.png)
+![146.png](./images/146.png)
+![147.png](./images/147.png)
+![148.png](./images/148.png)
+![149.png](./images/149.png)
+![150.png](./images/150.png)
+![151.png](./images/151.png)
+![152.png](./images/152.png)
+![153.png](./images/153.png)
+![154.png](./images/154.png)
+![155.png](./images/155.png)
+![156.png](./images/156.png)
+![157.png](./images/157.png)
+![158.png](./images/158.png)
+![159.png](./images/159.png)
+![160.png](./images/160.png)
 
 Okay. So let's start this code four, where we will be matching the histogram between two images. So in order to understand this particular code, we need to first understand the analogy so that we can understand the code better also, and we will have a clear objectives what we are approaching towards. So I will try to give you idea what this activity will actually look like when we are talking about some its real application. So we all have used a Google Photos and we might have observed there is a feature of copying the edits when we are editing our images.
 
@@ -954,6 +992,8 @@ Now what is source image? Source image is the image that you want to change. Oka
 09-demonstration_matching_source_and_reference_images
 =====================================================
 
+See the code [here](./4.ipynb)
+
 Hello friends. You remember the photograph that I shown? This is the source that we wanted to change. And how we have changed? By taking the illumination, brightness and all those edits from the earlier image. So that earlier image became the reference. You can see that we have done the same thing. We will adjust it. Let's say this one. And again, I am copying the edit. So this is my reference image. Okay. And where I wanted to change. So this image become my source image where I want to apply the change.
 
 I am doing the paste edit. Okay. So similarly here, the source image, this one is something that we want to change. And this is the reference image from where we want the illumination and all those, I would say brightness and all those lighting conditions to be taken from. Okay. So in order to do that, we will simply measure the brightness level in the both images with the help of histogram. That's why we have the matplotlib library and map the brightness level of the source image to match the reference image.
@@ -974,6 +1014,8 @@ Thank you!
 
 10-demonstration_cumulative_distribution_function
 =================================================
+
+See the code [here](./4.ipynb)
 
 Hello friends. Now, this is also important step for cumulative distribution function. This will be required when we will be matching the two distributions. Okay. In order to do that, we need a reference table or a lookup table. And this lookup table is to map the source intensities to the reference intensities. Okay. So you can assume analogy to understand this and I will explain to you how this will work. Now, lookup table here that we are going to make is having a specific function.
 
@@ -996,6 +1038,12 @@ Thank you.
 11-demonstration_differences_in_images
 ======================================
 
+See the code [here](./4.ipynb)
+
+![161.png](./images/161.png)
+![162.png](./images/162.png)
+![163.png](./images/163.png)
+
 Hello friends. Now, it's time to show the differences. In order to do that, we can simply copy the code and put it at once so that we can compare them also. What is the difference that we have got? So by running it all together, we can see that the matched image that we have got, it is actually having the same illumination levels that we have in the reference image. And it is being imposed on the source image. You can clearly see the difference. Okay, you can see that how the light is very much, I would say that in a lighter tone.
 
 Okay, whereas the source image seems to be a little dull. And because of this matching, there has been like kind of a life added to this matched image. And you can see that the contrasting and the saturation levels have raised up by doing this matching. Okay, so something, the similar operation is happening in the Google photos also when we are doing the copy and the paste edits. Okay, so there is also the back end is doing the same thing. Okay, and also we can check the histograms that we have seen.
@@ -1016,6 +1064,22 @@ So see you in the next video. Thank you.
 
 01-haar_cascade
 ===============
+
+![164.png](./images/164.png)
+![165.png](./images/165.png)
+![166.png](./images/166.png)
+![167.png](./images/167.png)
+![168.png](./images/168.png)
+![169.png](./images/169.png)
+![170.png](./images/170.png)
+![171.png](./images/171.png)
+![172.png](./images/172.png)
+![173.png](./images/173.png)
+![174.png](./images/174.png)
+![175.png](./images/175.png)
+![176.png](./images/176.png)
+![177.png](./images/177.png)
+![178.png](./images/178.png)
 
 Hello friends. Welcome to this lesson on HaarCascade. Remember we talked about the video processing part 2. We will be talking about more in-depth functionalities and procedures available for video processing. Now here we are going to talk about HaarCascade. Now in this lesson we will talk about what is HaarCascade, what is HaarCascade algorithm, its application and its limitation. First of all we need to understand what is this term HaarCascade and its relation to face recognition.
 
