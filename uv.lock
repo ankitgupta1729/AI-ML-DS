@@ -7,6 +7,9 @@ resolution-markers = [
     "sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
+[manifest]
+overrides = [{ name = "dlib", marker = "sys_platform == 'never'" }]
+
 [[package]]
 name = "absl-py"
 version = "2.5.0"
@@ -71,12 +74,14 @@ dependencies = [
     { name = "datasets" },
     { name = "debugpy" },
     { name = "defusedxml" },
+    { name = "dlib-bin" },
     { name = "docx2txt" },
     { name = "dominate" },
     { name = "emoji" },
     { name = "en-core-web-sm" },
     { name = "evaluate" },
     { name = "executing" },
+    { name = "face-recognition" },
     { name = "faiss-cpu" },
     { name = "faker" },
     { name = "fastapi" },
@@ -327,12 +332,14 @@ requires-dist = [
     { name = "datasets", specifier = "==2.21.0" },
     { name = "debugpy", specifier = "==1.8.21" },
     { name = "defusedxml", specifier = "==0.7.1" },
+    { name = "dlib-bin", specifier = ">=20.0.1.post1" },
     { name = "docx2txt", specifier = ">=0.9" },
     { name = "dominate", specifier = ">=3.1.0" },
     { name = "emoji", specifier = ">=2.16.0" },
     { name = "en-core-web-sm", url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" },
     { name = "evaluate", specifier = "==0.4.6" },
     { name = "executing", specifier = "==2.2.1" },
+    { name = "face-recognition", specifier = ">=1.3.0" },
     { name = "faiss-cpu", specifier = ">=1.16.0" },
     { name = "faker", specifier = ">=40.63.0" },
     { name = "fastapi", specifier = ">=0.165.0" },
@@ -1702,6 +1709,25 @@ wheels = [
 ]
 
 [[package]]
+name = "dlib"
+version = "20.0.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/25/1e/17570a07f9db19014f5df9cc5de2b4acfb47834e9921e019372b51d7cc03/dlib-20.0.1.tar.gz", hash = "sha256:7cb2a09467de032332c743bc967007f016598c66c9c9ebc54a5b66d3d9e46d54", size = 3327542, upload-time = "2026-03-29T17:26:41.068Z" }
+
+[[package]]
+name = "dlib-bin"
+version = "20.0.1.post1"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9a/bd/82b0b5483a6433a55db73791586a95b13d1e9e6732e61a009d9a9ca68bb8/dlib_bin-20.0.1.post1-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:494f2e415f33728ac42ef7ff24f9a577ffa11741151e05ea546d16092f5150b3", size = 3051303, upload-time = "2026-10-02T07:53:49.386Z" },
+    { url = "https://files.pythonhosted.org/packages/d3/16/c3ca38901441e9f2a11fffec81103209640556f4c4603c101863c44919e3/dlib_bin-20.0.1.post1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:f4d604a53fccabd4fe15a01fbe3c489b4f6d2987c750e7fae1ac548f9cdfd8f7", size = 3553976, upload-time = "2026-10-02T07:53:50.869Z" },
+    { url = "https://files.pythonhosted.org/packages/e4/23/1d2e00901742ca9c7543757da8b2e60941c63a1defafb995f093020d48a6/dlib_bin-20.0.1.post1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:744b0b8013554ecc3f8604d4d986fca096da8d1b231ad1e99add8140efb1488c", size = 4170780, upload-time = "2026-10-02T07:53:52.729Z" },
+    { url = "https://files.pythonhosted.org/packages/87/55/9925fb48d6eaea26c1a7d31f6d6391fb44a9e3229f18a7ab132222b33f42/dlib_bin-20.0.1.post1-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:1717997a1ee91de27d082228a70450f1b3854d443d292400d80fd5422d4db4bf", size = 4715425, upload-time = "2026-10-02T07:53:54.675Z" },
+    { url = "https://files.pythonhosted.org/packages/51/e5/5b9eaf208362f4737765ef29f8ef6d7cbe307e4398a0586bee4756a991c1/dlib_bin-20.0.1.post1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:61c063be9c62df57627d3c246d464e2559291d6f237921744e585937644c2016", size = 5369456, upload-time = "2026-10-02T07:53:56.54Z" },
+    { url = "https://files.pythonhosted.org/packages/1a/76/d9684a010e1ae2b37f121b31effa2e55ad79a6a2dd7c57217cf85dba8c0d/dlib_bin-20.0.1.post1-cp312-cp312-win_amd64.whl", hash = "sha256:86a3f7e03d348921e5e05b309029c0925a314bd7927587db137873e1e003e029", size = 2800155, upload-time = "2026-10-02T07:53:58.029Z" },
+]
+
+[[package]]
 name = "dm-tree"
 version = "0.1.10"
 source = { registry = "https://pypi.org/simple" }
@@ -1892,6 +1918,28 @@ sdist = { url = "https://files.pythonhosted.org/packages/cc/28/c14e053b6762b1044
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c1/ea/53f2148663b321f21b5a606bd5f191517cf40b7072c0497d3c92c4a13b1e/executing-2.2.1-py2.py3-none-any.whl", hash = "sha256:760643d3452b4d777d295bb167ccc74c64a81df23fb5e08eff250c425a4b2017", size = 28317, upload-time = "2025-09-01T09:48:08.5Z" },
 ]
+
+[[package]]
+name = "face-recognition"
+version = "1.3.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "click" },
+    { name = "dlib", marker = "sys_platform == 'never'" },
+    { name = "face-recognition-models" },
+    { name = "numpy" },
+    { name = "pillow" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/6c/49/75dda409b94841f01cbbc34114c9b67ec618265084e4d12d37ab838f4fd3/face_recognition-1.3.0.tar.gz", hash = "sha256:5e5efdd1686aa566af0d3cc1313b131e4b197657a8ffd03669e6d3fad92705ec", size = 3182249, upload-time = "2020-02-20T14:26:05.903Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1e/95/f6c9330f54ab07bfa032bf3715c12455a381083125d8880c43cbe76bb3d0/face_recognition-1.3.0-py2.py3-none-any.whl", hash = "sha256:c543e91c8cfbf24d19db04e511ebbddcb23894bcee510133729ee78e9f4b5e83", size = 15508, upload-time = "2020-02-20T14:26:01.282Z" },
+]
+
+[[package]]
+name = "face-recognition-models"
+version = "0.3.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/cf/3b/4fd8c534f6c0d1b80ce0973d01331525538045084c73c153ee6df20224cf/face_recognition_models-0.3.0.tar.gz", hash = "sha256:b79bd200a88c87c9a9d446c990ae71c5a626d1f3730174e6d570157ff1d896cf", size = 100149358, upload-time = "2017-09-28T22:53:52.516Z" }
 
 [[package]]
 name = "faiss-cpu"

@@ -1,0 +1,86 @@
+<meta charset="utf-8"/>
+<co-content>
+ <p>
+  In the field of image processing, a watershed is a transformation that is defined for a grayscale image. The term is metaphorically linked to a geological watershed, or drainage divide, that distinguishes neighboring drainage basins. The watershed transformation considers the image it processes as a topographic map, where the brightness of each pixel indicates its elevation, and identifies the lines that follow the peaks of the ridges.
+ </p>
+ <p>
+  Various technical descriptions exist for a watershed. In graphs, watershed lines can be established on the nodes, on the edges, or as hybrid lines involving both nodes and edges. Watersheds can also be characterized in the continuous domain. Additionally, various algorithms exist to calculate watersheds.
+ </p>
+ <p>
+  Watershed algorithms are mainly applied in image processing for the purpose of object segmentation, which involves distinguishing different objects within an image. This enables the counting of the objects or for additional examination of the separated items.
+ </p>
+ <h3 level="3" variant="h3bold">
+  Watershed by Flooding
+ </h3>
+ <p>
+  The concept was first conceptualized in
+  <strong>
+   1979
+  </strong>
+  by
+  <strong>
+   S. Beucher
+  </strong>
+  and
+  <strong>
+   C. Lantuéjoul
+  </strong>
+  . The main principle involved positioning a water source at each regional minimum in the terrain to inundate the entire landscape from those sources and constructing barriers where various water sources converge. The resulting collection of obstacles forms a watershed through inundation. Several enhancements, collectively referred to as Priority-Flood, have since been implemented in this algorithm.
+ </p>
+ <h3 level="3" variant="h3bold">
+  Watershed by Topographic Distance
+ </h3>
+ <p>
+  Instinctively, a droplet of water descending on a topographic surface moves toward the "closest" low point. The "nearest" minimum refers to the minimum that is found at the termination of the steepest descent path. Regarding topography, this takes place when the point is located within the catchment area of that minimum. The earlier definition does not confirm this condition.
+ </p>
+ <p>
+ </p>
+</co-content>
+<style>
+ body {
+    padding: 50px 85px 50px 85px;
+}
+
+table th, table td {
+    border: 1px solid #e0e0e0;
+    padding: 5px 20px;
+    text-align: left;
+}
+input {
+    margin: 10px;
+}
+}
+th {
+    font-weight: bold;
+}
+td, th {
+    display: table-cell;
+    vertical-align: inherit;
+}
+img {
+    height: auto;
+    max-width: 100%;
+}
+pre {
+    display: block;
+    margin: 20px;
+    background: #424242;
+    color: #fff;
+    font-size: 13px;
+    white-space: pre-wrap;
+    padding: 9.5px;
+    margin: 0 0 10px;
+    border: 1px solid #ccc;
+}
+</style>
+<script async="" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript">
+</script>
+<script type="text/x-mathjax-config">
+ MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$$','$$'], ['$','$'] ],
+      displayMath: [ ["\\[","\\]"] ],
+      processEscapes: true
+    }
+  });
+</script>

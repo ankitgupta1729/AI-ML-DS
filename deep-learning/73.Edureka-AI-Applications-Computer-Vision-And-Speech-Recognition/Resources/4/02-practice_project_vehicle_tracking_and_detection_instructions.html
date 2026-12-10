@@ -1,0 +1,249 @@
+<meta charset="utf-8"/>
+<co-content>
+ <p variant="body1">
+  <strong>
+   Scenario
+  </strong>
+ </p>
+ <p variant="body1">
+  In many real-world applications, tracking the movement of objects in video footage is essential. For instance, in traffic monitoring, tracking vehicles can help analyze traffic flow, detect accidents, and manage traffic control systems. The scenario involves setting up a static camera on a highway and using video footage to detect and track vehicles.
+ </p>
+ <p variant="body1">
+  <strong>
+   Problem Statement
+  </strong>
+ </p>
+ <p variant="body1">
+  The goal is to develop a system that can detect and track moving objects in a video stream captured from a camera. This system should identify individual objects, assign them unique IDs, and track their movement across frames. The primary use case involves monitoring a specific region of interest (ROI) in a video, such as a section of a highway, to observe and track vehicles or other moving objects.
+ </p>
+ <p variant="body1">
+  <strong>
+   Objective
+  </strong>
+ </p>
+ <ol bullettype="numbers">
+  <li>
+   <p variant="body1">
+    <strong>
+     Detects moving objects
+    </strong>
+    within a specific region of interest in the video.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    <strong>
+     Tracks these objects
+    </strong>
+    across consecutive frames.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    <strong>
+     Assign unique IDs
+    </strong>
+    to each detected object to distinguish between them.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    <strong>
+     Displays the tracking information
+    </strong>
+    (bounding boxes and IDs) on the video feed.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    <strong>
+     Tools and Techniques
+    </strong>
+   </p>
+   <ol bullettype="numbers">
+    <li>
+     <p variant="body1">
+      <strong>
+       Background Subtraction:
+      </strong>
+      A technique to separate moving objects from the background.
+     </p>
+    </li>
+    <li>
+     <p variant="body1">
+      <strong>
+       Contour Detection:
+      </strong>
+      Used to detect objects based on their shapes.
+     </p>
+    </li>
+    <li>
+     <p variant="body1">
+      <strong>
+       Euclidean Distance Tracker:
+      </strong>
+      A simple object tracking algorithm that uses the Euclidean distance between object positions in consecutive frames to track their movement.
+     </p>
+    </li>
+    <li>
+     <p variant="body1">
+      <strong>
+       OpenCV:
+      </strong>
+      An open-source computer vision library used for image processing and computer vision tasks.
+     </p>
+    </li>
+   </ol>
+  </li>
+ </ol>
+ <p variant="body1">
+  <strong>
+   Steps to performed
+  </strong>
+ </p>
+ <ul bullettype="bullets">
+  <li>
+   <p variant="body1">
+    Defining the Euclidean Distance Tracker Class
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    Import Libraries and Create Tracker Object:
+   </p>
+   <ul bullettype="bullets">
+    <li>
+     <p variant="body1">
+      Imports the necessary libraries (cv2 for OpenCV functions and tracker for the custom tracker class).
+     </p>
+    </li>
+    <li>
+     <p variant="body1">
+      Creates an instance of the EuclideanDistTracker class.
+     </p>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <p variant="body1">
+    Setup Video Capture and Object Detector
+   </p>
+   <ul bullettype="bullets">
+    <li>
+     <p variant="body1">
+      Opens the video using cv2.VideoCapture.
+     </p>
+    </li>
+    <li>
+     <p variant="body1">
+      Creates a background subtractor (cv2.createBackgroundSubtractorMOG2) to detect moving objects.
+     </p>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <p variant="body1">
+    Apply Object Detection
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    Apply the background subtractor to the ROI to get a binary mask of moving objects.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    Thresholds the mask to binarize it.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    Find contours in the binary mask.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    Filter out small contours based on area and compute bounding boxes for the remaining contours.
+   </p>
+  </li>
+  <li>
+   <p variant="body1">
+    Apply Object Tracking:
+   </p>
+   <ul bullettype="bullets">
+    <li>
+     <p variant="body1">
+      Updates the tracker with the new detections and gets the bounding boxes with associated IDs.
+     </p>
+    </li>
+    <li>
+     <p variant="body1">
+      Draws the bounding boxes and IDs on the ROI.
+     </p>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <p variant="body1">
+    Display Results: Displays the ROI, the original frame, and the binary mask in separate windows
+   </p>
+  </li>
+ </ul>
+ <p>
+  Click
+  <a href="https://www.coursera.org/learn/ai-applications-computer-vision-and-speech-analysis/resources/Oxlvl" title="">
+   here
+  </a>
+  to download the dataset.
+ </p>
+ <p>
+ </p>
+</co-content>
+<style>
+ body {
+    padding: 50px 85px 50px 85px;
+}
+
+table th, table td {
+    border: 1px solid #e0e0e0;
+    padding: 5px 20px;
+    text-align: left;
+}
+input {
+    margin: 10px;
+}
+}
+th {
+    font-weight: bold;
+}
+td, th {
+    display: table-cell;
+    vertical-align: inherit;
+}
+img {
+    height: auto;
+    max-width: 100%;
+}
+pre {
+    display: block;
+    margin: 20px;
+    background: #424242;
+    color: #fff;
+    font-size: 13px;
+    white-space: pre-wrap;
+    padding: 9.5px;
+    margin: 0 0 10px;
+    border: 1px solid #ccc;
+}
+</style>
+<script async="" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript">
+</script>
+<script type="text/x-mathjax-config">
+ MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$$','$$'], ['$','$'] ],
+      displayMath: [ ["\\[","\\]"] ],
+      processEscapes: true
+    }
+  });
+</script>

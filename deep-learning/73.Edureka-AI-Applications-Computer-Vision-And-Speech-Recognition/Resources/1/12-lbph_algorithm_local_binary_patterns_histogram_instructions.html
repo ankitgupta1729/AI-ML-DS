@@ -1,0 +1,143 @@
+<meta charset="utf-8"/>
+<co-content>
+ <p>
+  The
+  <strong>
+   Local Binary Patterns Histogram (LBPH) algorithm
+  </strong>
+  is a straightforward and effective technique for facial identification. It functions by examining the local characteristics of a picture and producing a histogram representation suitable for categorization. This is a comprehensive elucidation
+ </p>
+ <p>
+  The procedure for the LBPH algorithm is analogous. Nonetheless, the algorithm factory accepts the subsequent optional parameters (in sequence):
+ </p>
+ <ul bullettype="bullets">
+  <li>
+   <p>
+    <var>
+     radius
+    </var>
+    : The pixel gap between neighboring cells utilized for histogram calculation (default value: 1)
+   </p>
+  </li>
+  <li>
+   <p>
+    <var>
+     proximities
+    </var>
+    : The quantity of neighbors utilized to compute a cell's histogram (default value: 8)
+   </p>
+  </li>
+  <li>
+   <p>
+    <var>
+     grid_x
+    </var>
+    : The quantity of cells into which the face is split horizontally (default value: 8)
+   </p>
+  </li>
+  <li>
+   <p>
+    <var>
+     grid_y
+    </var>
+    : The quantity of cells into which the face is segmented vertically (default value: 8)
+   </p>
+  </li>
+  <li>
+   <p>
+    <var>
+     assurance
+    </var>
+    : The confidence threshold, by default, is set to the maximum floating-point value to ensure no results are excluded.
+   </p>
+  </li>
+ </ul>
+ <p>
+  The model declaration with default arguments would be as follows:
+ </p>
+ <p>
+  <var>
+   model = cv2.face.LBPHFaceRecognizer_create()
+  </var>
+ </p>
+ <h2 level="2" variant="h2semibold">
+  Benefits of LBPH:
+ </h2>
+ <ul bullettype="bullets">
+  <li>
+   <p>
+    Clarity and Effectiveness: It is computationally efficient and simple to execute.
+   </p>
+  </li>
+  <li>
+   <p>
+    Resilient to Lighting Variations: LBPH excels in diverse lighting conditions as it emphasizes local texture over global intensity.
+   </p>
+  </li>
+  <li>
+   <p>
+    Efficient for Limited Datasets: Extensive training data is not needed.
+   </p>
+  </li>
+ </ul>
+ <p>
+ </p>
+ <p>
+ </p>
+ <p>
+ </p>
+ <p>
+ </p>
+ <p>
+ </p>
+ <p>
+ </p>
+</co-content>
+<style>
+ body {
+    padding: 50px 85px 50px 85px;
+}
+
+table th, table td {
+    border: 1px solid #e0e0e0;
+    padding: 5px 20px;
+    text-align: left;
+}
+input {
+    margin: 10px;
+}
+}
+th {
+    font-weight: bold;
+}
+td, th {
+    display: table-cell;
+    vertical-align: inherit;
+}
+img {
+    height: auto;
+    max-width: 100%;
+}
+pre {
+    display: block;
+    margin: 20px;
+    background: #424242;
+    color: #fff;
+    font-size: 13px;
+    white-space: pre-wrap;
+    padding: 9.5px;
+    margin: 0 0 10px;
+    border: 1px solid #ccc;
+}
+</style>
+<script async="" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript">
+</script>
+<script type="text/x-mathjax-config">
+ MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$$','$$'], ['$','$'] ],
+      displayMath: [ ["\\[","\\]"] ],
+      processEscapes: true
+    }
+  });
+</script>

@@ -1,0 +1,156 @@
+<meta charset="utf-8"/>
+<co-content>
+ <p>
+  The Haar cascade face detector is the primary face detection technique provided by OpenCV. It is the face detector acknowledged by the majority.
+ </p>
+ <h2 level="2" variant="h2semibold">
+  <strong>
+   Benefits
+  </strong>
+ </h2>
+ <ul bullettype="bullets">
+  <li>
+   <p>
+    Exceedingly swift, capable of functioning in real-time with remarkable efficacy
+   </p>
+  </li>
+  <li>
+   <p>
+    Minimal computational requirements – can be effectively performed on embedded, resource-constrained devices such as the Raspberry Pi (RPi), NVIDIA Jetson Nano, and Google Coral. The model size is compact, measuring slightly over 400KB, although most deep neural networks typically vary from 20MB to 200MB.
+   </p>
+  </li>
+ </ul>
+ <h2 level="2" variant="h2semibold">
+  <strong>
+   Disadvantages
+  </strong>
+ </h2>
+ <ul bullettype="bullets">
+  <li>
+   <p>
+    Highly vulnerable to erroneous positive identifications.
+   </p>
+  </li>
+  <li>
+   <p>
+    Typically requires manual modification for identification.
+   </p>
+  </li>
+  <li>
+   <p>
+    Considerably less precise than its HOG + Linear SVM and deep learning-based facial recognition counterparts.
+   </p>
+  </li>
+ </ul>
+ <h2 level="2" variant="h2semibold">
+  <strong>
+   Guidelines for Utilizing Haar Cascades
+  </strong>
+ </h2>
+ <p>
+  Haar cascades are optimal for situations where speed is critical, even at the expense of some accuracy. They are especially beneficial in real-time scenarios, such as surveillance systems, when the recognition of a face is preferred above attaining flawless accuracy, notwithstanding the possibility of false positives.
+ </p>
+ <h2 level="2" variant="h2semibold">
+  <strong>
+   Appropriate for Embedded Devices:
+  </strong>
+ </h2>
+ <ul bullettype="bullets">
+  <li>
+   <p>
+    Haar cascades offer a lightweight and effective method for face identification in embedded systems such as Raspberry Pi, NVIDIA Jetson Nano, or Google Coral.
+   </p>
+  </li>
+  <li>
+   <p>
+    Improving Efficiency on Embedded Systems Employing the Movidius Neural Compute Stick (NCS)
+   </p>
+  </li>
+  <li>
+   <p>
+    The Movidius NCS can be connected to devices such as the Raspberry Pi to enhance deep learning inference. This facilitates the real-time execution of deep learning-based face detectors, reconciling accuracy with efficiency.
+   </p>
+  </li>
+ </ul>
+ <h2 level="2" variant="h2semibold">
+  <strong>
+   Specialized Inference Engines:
+  </strong>
+ </h2>
+ <ul bullettype="bullets">
+  <li>
+   <p>
+    The Jetson Nano and Google Coral possess unique hardware and software tailored for the efficient execution of deep neural networks.
+   </p>
+  </li>
+  <li>
+   <p>
+    The NVIDIA Jetson Nano employs NVIDIA's TensorRT to enhance neural network inference efficiency.
+   </p>
+  </li>
+  <li>
+   <p>
+    The Google Coral utilizes its Edge TPU (Tensor Processing Unit) for real-time neural network computation.
+   </p>
+  </li>
+  <li>
+   <p>
+    Utilize these sophisticated tools to construct deep learning models that are precise and efficient.
+   </p>
+  </li>
+ </ul>
+ <p>
+ </p>
+ <p>
+ </p>
+ <p>
+ </p>
+</co-content>
+<style>
+ body {
+    padding: 50px 85px 50px 85px;
+}
+
+table th, table td {
+    border: 1px solid #e0e0e0;
+    padding: 5px 20px;
+    text-align: left;
+}
+input {
+    margin: 10px;
+}
+}
+th {
+    font-weight: bold;
+}
+td, th {
+    display: table-cell;
+    vertical-align: inherit;
+}
+img {
+    height: auto;
+    max-width: 100%;
+}
+pre {
+    display: block;
+    margin: 20px;
+    background: #424242;
+    color: #fff;
+    font-size: 13px;
+    white-space: pre-wrap;
+    padding: 9.5px;
+    margin: 0 0 10px;
+    border: 1px solid #ccc;
+}
+</style>
+<script async="" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript">
+</script>
+<script type="text/x-mathjax-config">
+ MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$$','$$'], ['$','$'] ],
+      displayMath: [ ["\\[","\\]"] ],
+      processEscapes: true
+    }
+  });
+</script>

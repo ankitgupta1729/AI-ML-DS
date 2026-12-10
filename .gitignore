@@ -59,3 +59,6 @@ nlp/63.Udemy-Natural-Language-Processing-with-Deep-Learning-in-Python/data/glove
 /deep-learning/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs/Resources/Computer_Vision_A_Z_Template_Folder/Module 2 - Object Detection/P23-Code-for-Windows-1.zip
 /deep-learning/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs/Resources/Computer_Vision_A_Z_Template_Folder/Module 2 - Object Detection/P23-Module2-Homework-Challenge-Detect-Epic-Horses-galloping-in-Monument-Valley-1.zip
 /deep-learning/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs/Resources/Computer_Vision_A_Z_Template_Folder/Module 2 - Object Detection/Code for Mac and Linux/ssd300_mAP_77.43_v2.pth
+
+# dlib 68-point landmark model (~100MB), downloaded by deep-learning/73.Edureka.../4.ipynb when missing
+shape_predictor_68_face_landmarks.dat*

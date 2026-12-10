@@ -2375,6 +2375,21 @@ And I really hope that you can help us out with that. And on that note, let's ge
 
 ![296.png](./images/296.png)
 ![297.png](./images/297.png)
+![298.png](./images/298.png)
+![299.png](./images/299.png)
+![300.png](./images/300.png)
+![301.png](./images/301.png)
+![302.png](./images/302.png)
+![303.png](./images/303.png)
+![304.png](./images/304.png)
+![305.png](./images/305.png)
+![306.png](./images/306.png)
+![307.png](./images/307.png)
+![308.png](./images/308.png)
+![309.png](./images/309.png)
+![310.png](./images/310.png)
+![311.png](./images/311.png)
+![312.png](./images/312.png)
 
 Alison should know what is Internet anyway, Internet is that massive computer network, the one that's becoming really big now? What do you mean? That's how does. What do you write to it? Like mail. Now, a lot of people use it and communicate. I guess they can communicate with NBC writers and producers. Alison, can you explain what Internet is? How amazing is that just over 20 years ago, people didn't even know what the Internet was, and today we can't even imagine our lives without it.
 
@@ -2427,6 +2442,9 @@ So that's what deep learning is all about on a very abstract level. In the furth
 002 Plan of Attack_en
 =====================
 
+![313.png](./images/313.png)
+![314.png](./images/314.png)
+
 Hello and welcome to the intuition tutorials for the artificial neural networks, part of the course, super excited to get these things started. And today we're going to find out how we're going to tackle this section. So in this section, we will learn the following things. First of all, we'll talk about the neurons. So there'll be a little bit of neuroscience and we'll find out a bit about how the human brain works and why we're trying to replicate that.
 
 And we'll also see what the main building block of a neural network of the neuron looks like. Then in the next tutorial, we'll talk about the activation function and we'll look at a couple of examples of activation functions that you could use in your neural networks. And we'll find out which ones of which one of them is the most commonly used one in neural networks and in which layers you would rather use, which functions. Then we'll talk about how neural networks work.
@@ -2441,6 +2459,30 @@ I hope this all sounds very exciting to you because I am very excited myself and
 
 003 The Neuron_en
 =================
+
+![315.png](./images/315.png)
+![316.png](./images/316.png)
+![317.png](./images/317.png)
+![318.png](./images/318.png)
+![319.png](./images/319.png)
+![320.png](./images/320.png)
+![321.png](./images/321.png)
+![322.png](./images/322.png)
+![323.png](./images/323.png)
+![324.png](./images/324.png)
+![325.png](./images/325.png)
+![326.png](./images/326.png)
+![327.png](./images/327.png)
+![328.png](./images/328.png)
+![329.png](./images/329.png)
+![330.png](./images/330.png)
+![331.png](./images/331.png)
+![332.png](./images/332.png)
+![333.png](./images/333.png)
+![334.png](./images/334.png)
+![335.png](./images/335.png)
+![336.png](./images/336.png)
+![337.png](./images/337.png)
 
 Hello and welcome back to the course on Deep Learning today, we're talking about the neuron, which is the basic building block of artificial neural networks. So let's get started. Previously, we saw an image which looked like this, and these are actual real life neurons which have been smeared onto glass and colored a little bit, and they are observed through a microscope. So this is what they look like. As you can see, quite an interesting structure body and then lots of different tails, kind of branches coming out of them.
 
@@ -2509,6 +2551,22 @@ You've got the weighted sum, an activation function applied and then that is pas
 004 The Activation Function_en
 ==============================
 
+![338.png](./images/338.png)
+![339.png](./images/339.png)
+![340.png](./images/340.png)
+![341.png](./images/341.png)
+![342.png](./images/342.png)
+![343.png](./images/343.png)
+![344.png](./images/344.png)
+![345.png](./images/345.png)
+![346.png](./images/346.png)
+![347.png](./images/347.png)
+![348.png](./images/348.png)
+![349.png](./images/349.png)
+![350.png](./images/350.png)
+![351.png](./images/351.png)
+![352.png](./images/352.png)
+
 Hello and welcome back to the course on Deep Learning. All right, today we're talking about the activation function. Let's get straight into it. So this is where we left off previously. We talked about the structure of one neuron. So there it is in the middle. We know that it has some inputs, values coming in. It's got some weights. Then it adds up the weight, calculates the weight at some of those inputs and then applies the activation function in step three.
 
 It passes on the signal to the next neuron. And that's what we're talking about today. We're talking about the value that is going to be passed over. So we're talking about the activation function that's being applied. So what options do we have for the activation function? Well, we're going to look at four different types of activation functions that you can choose from. Of course, there are more different types of activation functions, but these are the predominant ones that you'll be hearing about and that will be using in this course.
@@ -2545,6 +2603,19 @@ And on that note, I will look forward to seeing you next time. Until then, enjoy
 
 005 How do Neural Networks work_en
 ==================================
+
+![353.png](./images/353.png)
+![354.png](./images/354.png)
+![355.png](./images/355.png)
+![356.png](./images/356.png)
+![357.png](./images/357.png)
+![358.png](./images/358.png)
+![359.png](./images/359.png)
+![360.png](./images/360.png)
+![361.png](./images/361.png)
+![362.png](./images/362.png)
+![363.png](./images/363.png)
+![364.png](./images/364.png)
 
 All right, exciting tutorial ahead. Welcome back to the course on Deep Learning. Today, we're talking about how do neural networks work now? We've laid a lot of groundwork. We've talked about how neural networks are structured, what elements they consist of and even their functionality. And today, we're going to look at a real example of how a neural network can be applied. And we're actually going to work step by step through the process of its application so we know what's going on.
 
@@ -2603,6 +2674,50 @@ Until then, enjoy deep learning.
 006 How do Neural Networks learn_en
 ===================================
 
+![365.png](./images/365.png)
+![366.png](./images/366.png)
+![367.png](./images/367.png)
+![368.png](./images/368.png)
+![369.png](./images/369.png)
+![370.png](./images/370.png)
+![371.png](./images/371.png)
+![372.png](./images/372.png)
+![373.png](./images/373.png)
+![374.png](./images/374.png)
+![375.png](./images/375.png)
+![376.png](./images/376.png)
+![377.png](./images/377.png)
+![378.png](./images/378.png)
+![379.png](./images/379.png)
+![380.png](./images/380.png)
+![381.png](./images/381.png)
+![382.png](./images/382.png)
+![383.png](./images/383.png)
+![384.png](./images/384.png)
+![385.png](./images/385.png)
+![386.png](./images/386.png)
+![387.png](./images/387.png)
+![388.png](./images/388.png)
+![389.png](./images/389.png)
+![390.png](./images/390.png)
+![391.png](./images/391.png)
+![392.png](./images/392.png)
+![393.png](./images/393.png)
+![394.png](./images/394.png)
+![395.png](./images/395.png)
+![396.png](./images/396.png)
+![397.png](./images/397.png)
+![398.png](./images/398.png)
+![399.png](./images/399.png)
+![400.png](./images/400.png)
+![401.png](./images/401.png)
+![402.png](./images/402.png)
+![403.png](./images/403.png)
+![404.png](./images/404.png)
+![405.png](./images/405.png)
+![406.png](./images/406.png)
+
+
 Hello and welcome back to the course on deep learning. Now that we've seen neural networks in action, it's time for us to find out how they learn. So let's get right into it. There are two fundamentally different approaches to getting a program to do what you want it to do. One is hard-coded coding, where you actually tell the program specific rules and what outcomes you want and you just guide it throughout the whole way and you account for all the possible options that the program has to deal with.
 
 On the other hand, you have neural networks where you create a facility for the program to be able to understand what it needs to do on its own to basically create this neural network where you provide it inputs, you tell it what you want as outputs, and then you let it figure everything out on its own. Two fundamentally different approaches. And that is something to keep in mind as we go through these tutorials. Our goal is to create this network, which then learns on its own.
@@ -2656,6 +2771,43 @@ And on that note, I hope you enjoyed today's tutorial. I look forward to see you
 007 Gradient Descent_en
 =======================
 
+![407.png](./images/407.png)
+![408.png](./images/408.png)
+![409.png](./images/409.png)
+![410.png](./images/410.png)
+![411.png](./images/411.png)
+![412.png](./images/412.png)
+![413.png](./images/413.png)
+![414.png](./images/414.png)
+![415.png](./images/415.png)
+![416.png](./images/416.png)
+![417.png](./images/417.png)
+![418.png](./images/418.png)
+![419.png](./images/419.png)
+![420.png](./images/420.png)
+![421.png](./images/421.png)
+![422.png](./images/422.png)
+![423.png](./images/423.png)
+![424.png](./images/424.png)
+![425.png](./images/425.png)
+![426.png](./images/426.png)
+![427.png](./images/427.png)
+![428.png](./images/428.png)
+![429.png](./images/429.png)
+![430.png](./images/430.png)
+![431.png](./images/431.png)
+![432.png](./images/432.png)
+![433.png](./images/433.png)
+![434.png](./images/434.png)
+![435.png](./images/435.png)
+![436.png](./images/436.png)
+![437.png](./images/437.png)
+![438.png](./images/438.png)
+![439.png](./images/439.png)
+![440.png](./images/440.png)
+![441.png](./images/441.png)
+![442.png](./images/442.png)
+
 Hello and welcome back to the course on Deep Learning in today's tutorial, we're talking about gradient descent. What we learned previously was that in order for a neural network to learn, what needs to happen is back propagation. And that is when the error, the difference or the sum of squared differences between Y hat and Y is back propagated through the neural network and the weights are adjusted accordingly. So we saw that and today we're going to learn exactly how these weights are adjusted.
 
 So let's have a look. This is our very simple version of neural network, a perceptron, or a single-layer feedforward neural network. And what we can see here is this whole process in action where we've got some input value. Then we've got a weight. Then an activation function is applied. We get y hat, and then we compare it to the actual value. We calculate the cost function. So how can we minimize the cost function? What can we do about it? Well, one approach to do it is a brute force approach where we just take all lots of different possible weights and look at them and see which one works best.
@@ -2697,6 +2849,26 @@ This is what it looks like. If you projected onto two dimensions, you can see it
 008 Stochastic Gradient Descent_en
 ==================================
 
+![443.png](./images/443.png)
+![444.png](./images/444.png)
+![445.png](./images/445.png)
+![446.png](./images/446.png)
+![447.png](./images/447.png)
+![448.png](./images/448.png)
+![449.png](./images/449.png)
+![450.png](./images/450.png)
+![451.png](./images/451.png)
+![452.png](./images/452.png)
+![453.png](./images/453.png)
+![454.png](./images/454.png)
+![455.png](./images/455.png)
+![456.png](./images/456.png)
+![457.png](./images/457.png)
+![458.png](./images/458.png)
+![459.png](./images/459.png)
+![460.png](./images/460.png)
+![461.png](./images/461.png)
+
 Hello and welcome back to the course on deep learning. today, we're talking about stochastic gradient descent. Previously we learned about gradient descent and we found out that it is a very efficient method to solve our optimization problem where we are trying to minimize the cost function. It basically takes us from 10 to the power of 57 years to solving a problem within minutes or hours or within a day or so. And it really helps speed things up because we can see which way is downhill and we can just go in that direction and take steps and get to the minimum faster.
 
 But the thing with gradient descent is that this method requires for the cost function to be convex. And as you can see here, we've specifically chosen a convex cost function. Basically, convex means that the function looks similar to what we are seeing now, that it's just convex into one direction and that it in essence has one global minimum. And that's the one that we're going to find. But what if our function is not convex? What if our cost function is not convex?
@@ -2730,6 +2902,14 @@ So interested in math. Then this is the article to go to and there we go. So tha
 009 Backpropagation_en
 ======================
 
+![462.png](./images/462.png)
+![463.png](./images/463.png)
+![464.png](./images/464.png)
+![465.png](./images/465.png)
+![466.png](./images/466.png)
+![467.png](./images/467.png)
+![468.png](./images/468.png)
+
 Hello and welcome back to the course on Deep Learning today, we're going to wrap up with back propagation. All right. So we already know pretty much everything we need to know about what happens in the neural network. We know that there's a process called forward propagation where information is entered into the input layer and then it's propagated forward to get our y hats, our output values, and then we compare those to the actual values that we have in our training set.
 
 And then we calculate the errors. Then the errors are back propagated through the network in the opposite direction, and that allows us to train the network by adjusting the weights. So the one key important thing to remember here is that back propagation is an advanced algorithm driven by very interesting and sophisticated mathematics, which allows us to adjust the weights, all of them at the same time, all the way to adjust it simultaneously. So if we were doing this manually or if we are coming up with a different type of algorithm, then even if we calculated the error and then we were trying to understand what effect each of the weights has on the error, we'd have to somehow adjust each of the weights independently or individually.
@@ -2755,6 +2935,9 @@ Wish you the best of luck and I look forward to seeing you next time. Until then
 001 Plan of Attack_en
 =====================
 
+![469.png](./images/469.png)
+![470.png](./images/470.png)
+
 Hello and welcome to the section on Convolutional Neural Networks, super excited that you're joining us for this section as well. And today we're going to cover off the plan of attack. How are we going to learn everything in this section? There's so much to learn. Let's see, how are we going to approach this? All right. What we'll learn in the section, first of all, we'll talk about what convolutional networks actually are. Very important to understand the end goal that you're working towards before you actually start working towards it.
 
 So we'll look at features, we'll have a look at a few little examples. We'll compare the human brain to artificial neural networks in terms of image recognition. So it'll be a fun light tutorial to get us started for this whole section. Then we'll talk about step one, diving straight into it, convolution operations. So this part of the course contains several steps that we need to go through in order to build a convolutional neural network. And that's how these tutorials are going to be broken up.
@@ -2771,6 +2954,32 @@ Maybe when you come across these terms, you will always know you can come back t
 
 002 What are convolutional neural networks_en
 =============================================
+
+![471.png](./images/471.png)
+![472.png](./images/472.png)
+![473.png](./images/473.png)
+![474.png](./images/474.png)
+![475.png](./images/475.png)
+![476.png](./images/476.png)
+![477.png](./images/477.png)
+![478.png](./images/478.png)
+![479.png](./images/479.png)
+![480.png](./images/480.png)
+![481.png](./images/481.png)
+![482.png](./images/482.png)
+![483.png](./images/483.png)
+![484.png](./images/484.png)
+![485.png](./images/485.png)
+![486.png](./images/486.png)
+![487.png](./images/487.png)
+![488.png](./images/488.png)
+![489.png](./images/489.png)
+![490.png](./images/490.png)
+![491.png](./images/491.png)
+![492.png](./images/492.png)
+![493.png](./images/493.png)
+![494.png](./images/494.png)
+![495.png](./images/495.png)
 
 Hello and welcome back to the course on Deep Learning. Today, we're kicking off convolutional neural networks is going to be exciting. Let's dive straight into it. We're going to start off with an image. What do you see when you look at this image? Do you see a person looking at you or do you see a person looking to the right? You can see that your brain is is struggling, is struggling to adjust. If you look to the right side of the image, just look at the right border of the image.
 
@@ -2834,6 +3043,28 @@ Until then, enjoy deep learning.
 
 003 Step 1 - Convolution Operation_en
 =====================================
+
+![496.png](./images/496.png)
+![497.png](./images/497.png)
+![498.png](./images/498.png)
+![499.png](./images/499.png)
+![500.png](./images/500.png)
+![501.png](./images/501.png)
+![502.png](./images/502.png)
+![503.png](./images/503.png)
+![504.png](./images/504.png)
+![505.png](./images/505.png)
+![506.png](./images/506.png)
+![507.png](./images/507.png)
+![508.png](./images/508.png)
+![509.png](./images/509.png)
+![510.png](./images/510.png)
+![511.png](./images/511.png)
+![512.png](./images/512.png)
+![513.png](./images/513.png)
+![514.png](./images/514.png)
+![515.png](./images/515.png)
+![516.png](./images/516.png)
 
 Hello and welcome back to the course on Deep Learning. In the previous tutorial, we found out what convolutional neural networks are all about. And today we're going to dive into step one convolution. So this is the convolution function. I know we try to stay away from mathematics and keep things intuitive, but I couldn't help but share this formula for you because it is so simple. A convolution is basically a combined integration of two functions and it shows you how one function modifies the other or modifies the shape of the other.
 
@@ -2900,6 +3131,17 @@ And at the same time, it's important to understand that most of the time the fea
 004 Step 1(b) - ReLU Layer_en
 =============================
 
+![517.png](./images/517.png)
+![518.png](./images/518.png)
+![519.png](./images/519.png)
+![520.png](./images/520.png)
+![521.png](./images/521.png)
+![522.png](./images/522.png)
+![523.png](./images/523.png)
+![524.png](./images/524.png)
+![525.png](./images/525.png)
+![526.png](./images/526.png)
+
 Hello and welcome back to the course on Deep Learning today, we're talking about ReLU, which is rectified linear units, and this is an additional step on top of our convolution step. So it's not a separate big step. It's a small step. Step one, B, basically. And what is going on here? Well, we have our input image. We have our convolutional layer, which we've discussed. And then on top of that, we're going to apply wait for it. Our favorite rectifier function.
 
 And you're familiar with the rectifier function from the previous section on artificial neural networks. And sometimes other authors or instructors separate the convolution and the rectifier as two separate steps. In our examples, we're just going to consider them as just one big step: for the convolution, then the rectifier. And the reason why we're applying the rectifier is because we want to increase non-linearity in our image or in our network in our convolutional neural network, and the rectifier acts as that filter, or acts as that function, which breaks up linearity.
@@ -2928,6 +3170,26 @@ And that's all for today. The ReLU layer is pretty simple, breezy, just applying
 
 005 Step 2 - Pooling_en
 =======================
+
+![527.png](./images/527.png)
+![528.png](./images/528.png)
+![529.png](./images/529.png)
+![530.png](./images/530.png)
+![531.png](./images/531.png)
+![532.png](./images/532.png)
+![533.png](./images/533.png)
+![534.png](./images/534.png)
+![535.png](./images/535.png)
+![536.png](./images/536.png)
+![537.png](./images/537.png)
+![538.png](./images/538.png)
+![539.png](./images/539.png)
+![540.png](./images/540.png)
+![541.png](./images/541.png)
+![542.png](./images/542.png)
+![543.png](./images/543.png)
+![544.png](./images/544.png)
+![545.png](./images/545.png)
 
 Hello and welcome back to the course on Deep Learning today, we're talking about max pooling and we've got some very exciting slides coming up ahead and even a special surprise at the very end of the tutorial. So let's get started. The first question is, what is pooling and why do we need it? Well, to answer that question, let's have a look at these images on these three images. We've got a cheetah. In fact, it is the same exact cheetah on the first image.
 
@@ -2986,6 +3248,13 @@ Exactly how we talked about it, of course. And here you can see you can see the 
 006 Step 3 - Flattening_en
 ==========================
 
+![546.png](./images/546.png)
+![547.png](./images/547.png)
+![548.png](./images/548.png)
+![549.png](./images/549.png)
+![550.png](./images/550.png)
+![551.png](./images/551.png)
+
 Hello and welcome back to the course on Deep Learning, I hope you're tracking along with these intuition tutorials just fine and that you had a chance to play around with everything we've learned so far. And today we're talking about flattening. And the good news is that this is a very simple step and this tutorial is going to be very quick, and then we'll be able to move on to the next interesting things. All right. So we so far we've got the pooled layer, pooled feature map, and that is after we apply the convolution operation to our image and then we apply pooling to the result of the convolution, to the convolved image.
 
 And so what are we going to do with this pooled feature map? Well, we're going to take it and we're going to flatten it into a column. So basically, just take the numbers row by row and put them into this one long column. And the reason for that is because we want to later input this into an artificial neural network for further processing. So this is what it looks like when you have many pooling layers or you have the pooling layers with many pooled feature maps, and then you flatten them.
@@ -2996,6 +3265,24 @@ We'll find out in the next tutorial. Hope you enjoyed today's session. And I loo
 
 007 Step 4 - Full Connection_en
 ===============================
+
+![552.png](./images/552.png)
+![553.png](./images/553.png)
+![554.png](./images/554.png)
+![555.png](./images/555.png)
+![556.png](./images/556.png)
+![557.png](./images/557.png)
+![558.png](./images/558.png)
+![559.png](./images/559.png)
+![560.png](./images/560.png)
+![561.png](./images/561.png)
+![562.png](./images/562.png)
+![563.png](./images/563.png)
+![564.png](./images/564.png)
+![565.png](./images/565.png)
+![566.png](./images/566.png)
+![567.png](./images/567.png)
+![568.png](./images/568.png)
 
 Hello and welcome back to the course on Deep Learning today, we're finally at step number four, full connection. So what is this step all about? Well, in this step, we're adding a whole artificial neural network to our convolutional neural network. So to all of the things that we've done so far, which are convolution pooling and flattening, now we're adding a whole new ANN on the back of that. How intense is that? That is just that is something that is definitely something.
 
@@ -3076,6 +3363,10 @@ I hope you enjoyed today's tutorial. We're going to summarize all of this in the
 008 Summary_en
 ==============
 
+![569.png](./images/569.png)
+![570.png](./images/570.png)
+![571.png](./images/571.png)
+
 Hello and welcome back to the course on a deep learning, so we've learned quite a lot in this section of the course. Let's summarize what we've talked about. All right. So here we go. We started with an input image to which we applied multiple different feature detectors or also called filters to create these feature maps. And this comprises our convolutional layer. Then on top of that layer, we applied the ReLU, or rectified linear unit, to remove any linearity or increase non-linearity in our images.
 
 Then we applied a pooling layer to our convolutional layer. So from every single feature map, we created a pooled feature map and basically the pooling layer has lots of advantages. The main purpose of the pooling layer is to make sure that we have spatial invariance in our images. So basically, if something tilts or twists or is a bit different to the ideal scenario, then we can still pick up that feature. Plus, pooling significantly reduces the size of our images.
@@ -3096,6 +3387,25 @@ Until then, enjoy deep learning.
 
 009 Softmax & Cross-Entropy_en
 ==============================
+
+![572.png](./images/572.png)
+![573.png](./images/573.png)
+![574.png](./images/574.png)
+![575.png](./images/575.png)
+![576.png](./images/576.png)
+![577.png](./images/577.png)
+![578.png](./images/578.png)
+![579.png](./images/579.png)
+![580.png](./images/580.png)
+![581.png](./images/581.png)
+![582.png](./images/582.png)
+![583.png](./images/583.png)
+![584.png](./images/584.png)
+![585.png](./images/585.png)
+![586.png](./images/586.png)
+![587.png](./images/587.png)
+![588.png](./images/588.png)
+![589.png](./images/589.png)
 
 Hello and welcome back to the course on Deep Learning. This is an additional tutorial to talk about the softmax and cross entropy functions. It is not 100 percent necessary in order for you to go through all of the parts that we've been through in the main part of this section where we're talking about the convolutional neural networks. But at the same time, I thought it would be a good addition to your bag of knowledge and skill set. So let's go ahead and dig into these functions.
 
