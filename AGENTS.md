@@ -8,7 +8,7 @@ Material is grouped into domain folders; each holds numbered, self-contained mod
 - **`foundations/`**: `01.Python`, `03.SQL`, `04.Theory`, `13.Decorators`, `45.Python-for-Everybody-…`
 - **`data-engineering/`**: `02.PySpark`, `14.Databricks`
 - **`machine-learning/`**: `33.AI-Nano-Degree`, `47`–`49` (Andrew Ng ML Specialization), `50.Andrew-Ng-Course-Material` (third-party repos), `68`–`70` (time series forecasting)
-- **`deep-learning/`**: `51`–`59`, `71` (TensorFlow, PyTorch, CNNs, GANs, computer vision with OpenCV and SSD)
+- **`deep-learning/`**: `51`–`59`, `71`–`73` (TensorFlow, PyTorch, CNNs, GANs, computer vision with OpenCV, SSD and Octave, speech recognition)
 - **`nlp/`**: `60`–`67` (classic NLP, deep learning for NLP, transformers, summarization, the NLP Specialization)
 - **`generative-ai/`**: `05.Code`, `17.OpenCode`, `20.LlamaIndex`, `22`–`30`, `32`, `40`, `46` (LLMs, RAG, LangChain, LangGraph, agents, `25.Claude-Code-Deep-Dive`)
 - **`mlops/`**: `31`, `34`–`36`, `39`, `43`, `44` (ML in production, MLflow, CI/CD, GCP)
@@ -32,6 +32,7 @@ Inside a course module: `Note.md` (source notes), `images/` (screenshots), `pdf/
 
 ### Other languages
 - **Go (`programming-languages/19.Go`)**: Standard Go commands like `go run <file>.go`.
+- **Octave (`deep-learning/72.Fundamentals-of-Computer-Vision-2025/code`)**: `octave --no-gui --quiet --eval "run('<file>.m')"`, or the VS Code task *Run Octave file* (`.vscode/tasks.json`).
 
 ### Revision PDFs
 - **Rebuild**: `python tools/notes-to-pdf/build.py [module-number …]` (needs Tesseract, Node + Playwright; see `tools/notes-to-pdf/README.md`).

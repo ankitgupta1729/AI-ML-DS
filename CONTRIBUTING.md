@@ -16,7 +16,7 @@ The repository is organised by **domain**, then by **module**:
 | `foundations/` | Python, SQL, theory notes |
 | `data-engineering/` | PySpark, Databricks |
 | `machine-learning/` | Classical ML courses (Andrew Ng specialization, AI Nanodegree) |
-| `deep-learning/` | TensorFlow and PyTorch courses, CNNs, GANs, computer vision |
+| `deep-learning/` | TensorFlow and PyTorch courses, CNNs, GANs, computer vision, speech |
 | `nlp/` | NLP — spaCy/NLTK, embeddings, transformers, summarization |
 | `generative-ai/` | LLMs, RAG, LangChain, LangGraph, agents, Claude Code |
 | `mlops/` | ML in production, MLflow, CI/CD, cloud |

@@ -55,7 +55,7 @@ AI-ML-DS/
 ├── foundations/            Python, SQL, theory notes
 ├── data-engineering/       PySpark, Databricks
 ├── machine-learning/       Andrew Ng ML Specialization, AI Nanodegree, time series forecasting
-├── deep-learning/          TensorFlow & PyTorch courses, CNNs, GANs, computer vision (OpenCV, SSD)
+├── deep-learning/          TensorFlow & PyTorch courses, CNNs, GANs, computer vision (OpenCV, SSD, Octave), speech
 ├── nlp/                    NLP and transformers
 ├── generative-ai/          LLMs, RAG, LangChain, LangGraph, agents, Claude Code
 ├── mlops/                  ML in production, MLflow, CI/CD, Google Cloud
@@ -138,6 +138,8 @@ Convolutional architectures, transfer learning, GANs, and the TensorBoard workfl
 | [`58.Udemy-PyTorch-Tutorial-…`](deep-learning/58.Udemy-PyTorch-Tutorial-Neural-Networks-&-Deep-Learning-in-Python) | The Python data stack, tensors, ANNs, CNNs and transfer learning |
 | [`59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch`](deep-learning/59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch) | Modern CNN architectures, detection and segmentation |
 | [`71.Udemy-Deep-Learning-and-Computer-Vision-A-Z…`](deep-learning/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV,-SSD-%26-GANs) | Face detection with OpenCV, object detection with SSD, GANs |
+| [`72.Fundamentals-of-Computer-Vision-2025`](deep-learning/72.Fundamentals-of-Computer-Vision-2025) | Classic image processing in Octave — arithmetic and logic, histograms, filters, colour thresholding, edges, morphology |
+| [`73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition`](deep-learning/73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition) | OpenCV image and video processing, face detection and recognition, speech and audio analysis |
 
 > [!TIP]
 > Modules 51 and 53 ship their TensorBoard run logs. Point TensorBoard at them to replay the
@@ -290,7 +292,9 @@ screenshot placed **right next to the sentence it illustrates**.
 | Convolutional Neural Networks with PyTorch | Udemy | [PDF](deep-learning/57.Convolutional-Neural-Networks-with-Pytorch/pdf/CNNs-with-PyTorch-Notes.pdf) | 129 |
 | PyTorch: Neural Networks & Deep Learning in Python | Udemy | [PDF](deep-learning/58.Udemy-PyTorch-Tutorial-Neural-Networks-%26-Deep-Learning-in-Python/pdf/PyTorch-Neural-Networks-and-Deep-Learning-Notes.pdf) | 274 |
 | Modern Deep Convolutional Neural Networks with PyTorch | Udemy | [PDF](deep-learning/59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch/pdf/Modern-Deep-CNNs-with-PyTorch-Notes.pdf) | 154 |
-| Deep Learning and Computer Vision A-Z: OpenCV, SSD & GANs | Udemy · SuperDataScience · Kirill Eremenko & Hadelin de Ponteves | [PDF](deep-learning/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV%2C-SSD-%26-GANs/pdf/Deep-Learning-and-Computer-Vision-A-Z-Notes.pdf) | 397 |
+| Deep Learning and Computer Vision A-Z: OpenCV, SSD & GANs | Udemy · SuperDataScience · Kirill Eremenko & Hadelin de Ponteves | [Vol. 1](deep-learning/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV%2C-SSD-%26-GANs/pdf/Deep-Learning-and-Computer-Vision-A-Z-Notes-Vol1.pdf) · [Vol. 2](deep-learning/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV%2C-SSD-%26-GANs/pdf/Deep-Learning-and-Computer-Vision-A-Z-Notes-Vol2.pdf) | 588 |
+| Fundamentals of Computer Vision | Course notes | [PDF](deep-learning/72.Fundamentals-of-Computer-Vision-2025/pdf/Fundamentals-of-Computer-Vision-Notes.pdf) | 216 |
+| AI Applications: Computer Vision and Speech Recognition | Edureka | [PDF](deep-learning/73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition/pdf/AI-Applications-Computer-Vision-and-Speech-Recognition-Notes.pdf) | 216 |
 
 #### Natural Language Processing
 
