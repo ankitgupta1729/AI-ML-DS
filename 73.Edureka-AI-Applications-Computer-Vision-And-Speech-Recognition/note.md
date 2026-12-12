@@ -1427,6 +1427,11 @@ I hope you feel inspired to explore further and create impactful solutions using
 ====================================
 
 ![187.png](./images/187.png)
+![188.png](./images/188.png)
+![189.png](./images/189.png)
+![190.png](./images/190.png)
+![191.png](./images/191.png)
+![192.png](./images/192.png)
 
 Hello friends. Welcome to this lesson on speech recognition. Today we will understand what is speech and we will unravel the fascinating world of speech, exploring how it is different from other forms of the data, its unique aspects, and the transformative role it plays into the human and computer interaction. By the end of this lesson, you will be able to define the term speech, analyze the impact of speech recognition technology on
 
@@ -1442,6 +1447,16 @@ So it is also used for a question and when we also want to signal or hint the pe
 
 02-introduction_to_speech_human_computer_interaction_and_applications
 =====================================================================
+
+![193.png](./images/193.png)
+![194.png](./images/194.png)
+![195.png](./images/195.png)
+![196.png](./images/196.png)
+![197.png](./images/197.png)
+![198.png](./images/198.png)
+![199.png](./images/199.png)
+![200.png](./images/200.png)
+![201.png](./images/201.png)
 
 Hello friends. Let's talk about interaction between human and computer. Here is a diagram that I will explain that actually depicts how the interaction between human and computer happens. And there are several components. Now, as human interact with the system by providing speech as an input, you can see that. Now, it could be like asking a question, giving a command. Now, the computer recognition uses speech recognition to convert the spoken words into the text.
 
@@ -1465,6 +1480,15 @@ From mobile assistants to critical applications in healthcare and accessibility,
 
 03-processing_speech
 ====================
+
+![202.png](./images/202.png)
+![203.png](./images/203.png)
+![204.png](./images/204.png)
+![205.png](./images/205.png)
+![206.png](./images/206.png)
+![207.png](./images/207.png)
+![208.png](./images/208.png)
+![209.png](./images/209.png)
 
 Hello friends, welcome to this lesson on speech processing. Today we will explore what speech processing is, how speech is processed and its various application. By the end of this lesson, you will be able to define the term speech processing and list out the basic components of speech processing system, describe the different categories of speech processing tasks. So let's deep dive into it. What is speech processing? Speech processing is the study and processing of speech signals.
 
@@ -1490,6 +1514,17 @@ speech processing bridges the gap between human and machines enabling seamless c
 
 04-speech_production
 ====================
+
+![210.png](./images/210.png)
+![211.png](./images/211.png)
+![212.png](./images/212.png)
+![213.png](./images/213.png)
+![214.png](./images/214.png)
+![215.png](./images/215.png)
+![216.png](./images/216.png)
+![217.png](./images/217.png)
+![218.png](./images/218.png)
+![219.png](./images/219.png)
 
 Hello friends, welcome to this lesson on speech production. Today we will delve into the topic at the intersection of language, technology and communication which is speech production and recognition. We will talk about what is speech production in terms of its definition, various aspects and its technical aspects. We will also talk about virtues of spoken language and the types of speech recognition system. By the end of this lesson, you will be able to understand what speech production is and its aspect.
 
@@ -1518,6 +1553,12 @@ Thank you.
 05-difficulties_in_analyzing_speech
 ===================================
 
+![220.png](./images/220.png)
+![221.png](./images/221.png)
+![222.png](./images/222.png)
+![223.png](./images/223.png)
+![224.png](./images/224.png)
+
 Hello friends welcome to this lesson and this lesson's name is difficulties in analyzing speech. Today in this session we will explore challenges that make the speech recognition a complex and fascinating field. So by the end of this lesson you will have a deeper understanding of the key factors that affect speech recognition and their real-world implications. So let's dive in. Factors that make speech recognition hard. So there are some factors that we will talk one by one.
 
 So let's get through this once. Phonological variations, individual differences, environment factor, diversity of languages used, real-world issues. And we will pick up each of the factors one by one. So let's talk about phonological variations. The phonological variations refers to the differences in how people pronounce words based on their accents, dialects, or regional influences. For example, think about how the word tomato is pronounced in American English versus British English.
@@ -1543,6 +1584,21 @@ But it faces numerous hurdles from accents to environmental factors. These facto
 06-working_of_sound_waves
 =========================
 
+![225.png](./images/225.png)
+![226.png](./images/226.png)
+![227.png](./images/227.png)
+![228.png](./images/228.png)
+![229.png](./images/229.png)
+![230.png](./images/230.png)
+![231.png](./images/231.png)
+![232.png](./images/232.png)
+![233.png](./images/233.png)
+![234.png](./images/234.png)
+![235.png](./images/235.png)
+![236.png](./images/236.png)
+![237.png](./images/237.png)
+![238.png](./images/238.png)
+
 Hello, friends. Welcome to this implementation on Google Colab with the help of Python libraries for speech processing. Here, we have divided this Google Colab implementation into the four parts. The first part will focus on how we can simply convert the numbers or NumPy array into a sound file so that it can generate a sound. And second part, we will be converting a sound file which is a pre-existing some sort of human sound. We will convert and see that how we can visually represent that sound form into a thing called waveform.
 
 We will also understand the intricacies of audio transformation which is also known as spectrum of audio and something, some terms like STFT which are some sort of Fourier transformation. And at the last, we will be writing some audio file with the help of the soundfile library. And we might require some specific modules in Python, something as sound file and Librosa. We will learn about it. We will also see by looking at this diagram how sound is nothing but a numeric representation in a digital format.
@@ -1562,6 +1618,16 @@ So in general real sound can be converted into analog sound because of its conti
 07-adc_and_sample_rate_bit_rate
 ===============================
 
+![239.png](./images/239.png)
+![240.png](./images/240.png)
+![241.png](./images/241.png)
+![242.png](./images/242.png)
+![243.png](./images/243.png)
+![244.png](./images/244.png)
+![245.png](./images/245.png)
+![246.png](./images/246.png)
+![247.png](./images/247.png)
+
 Hello friends. Now this analog sound can also be for example if I make this particular representation of sound this can also be represented in the form of a digital form where it is represented in some sort of like a staircase this is the same analog sound but it is in terms of digital form and why it is looking something rough because computers understand or the digital formats only understand high voltage low voltage or one and zero. So this analog sound with the help of something called ADC analog to digital converter this particular sine wave or continuous sine wave is converted from analog to digital with the help of something called ADC.
 
 So it converts into the form of one and zero or high voltage or low voltage. So this particular entire thing is called the sample rate like for example this is at time zero, this is at one second, this is at two seconds, this is at three seconds. So here also the conversion happens like zero, one, two, three. As the time progress what is the amplitude of the sine wave or the representation of the sound wave. We can also map the same analog to digital on the same timeline.
@@ -1576,6 +1642,15 @@ So this is all drawn over the time. So it is one time stamp one time stamp. But 
 
 08-conversion_of_adc_analog_to_digital_converter_to_dac_digital_to_analog_converter
 ===================================================================================
+
+![248.png](./images/248.png)
+![249.png](./images/249.png)
+![250.png](./images/250.png)
+![251.png](./images/251.png)
+![252.png](./images/252.png)
+![253.png](./images/253.png)
+![254.png](./images/254.png)
+![254.png](./images/254_1.png)
 
 Hello friends. This particular process happens when we are recording. So whenever the real sound is played, let me just draw again. Suppose there is some speaker, some real sound is played into the form of sound waves. Now the sound wave is then converted into air pressure over the time. This is our air pressure. Obviously, it will be varying depending upon what kind of sound it is there. Now this is the analog representation. So I will write analog representation.
 
@@ -1595,6 +1670,8 @@ So with this we are equipped to understand the important aspect something like s
 
 09-demonstration_generating_sound
 =================================
+
+See the code [here](./5.ipynb)
 
 Hello friends. Now let's understand what is digital sound. Digital sound. Now digital sound is simply a representation of sound that is stored as series of numbers or bits that can be played back on a computer or a digital device such as digital to audio converter. So I'll be simply putting the definition so that it is with us and that's what we have learned. So digital sound is a representation. We have to remember this thing. So there are some aspects also that we need to first of all understand what is the sampling or sample rate that we have just understood.
 
@@ -1623,6 +1700,8 @@ And the sample rate is 450. We can do permutation combination to generate the wh
 10-demonstration_spectrogram
 ============================
 
+See the code [here](./5.ipynb)
+
 Hello everyone. So let's start with sound spectrogram. Okay. So it is a level up representation of sound in comparison to the waveform. So there were some issues in the speech waveform. One was that we could have represent the amplitude also or the time, but the frequency is not something clearly visible. We were only having an idea on the closeness of the peaks to understand the pitch. So waveform is actually having an inherent problem of not representing the entire three components of a speech or a sound.
 
 Okay. So we can understand that speech or spectrogram is a visual representation of the distribution of sound energy across time and frequency. And it can be used to see how the energy levels or the amplitude level of sound changes over the time at different, different frequencies. As we know that sound has different frequencies. So for example, I am speaking right now. So my sound has a different pitch. Okay. Or I have a different tonality. Every person will have a different, different speech or the frequency during his or her speech.
@@ -1648,6 +1727,8 @@ Thank you.
 11-demonstration_signal_frequencies_over_time
 =============================================
 
+See the code [here](./5.ipynb)
+
 Hello, everyone. Now, in relation to the sound processing, we can understand that the signal in the frequency domain by transforming the time domain waveform into the frequency components. Earlier, we were having time dominated or time domain representation of sound or the waveform. But here we are looking at the frequency domain on the y-axis. So it actually simply provides the information how signals, frequencies vary over time. So simple as that. Okay.
 
 I can simply write it separately. How signals frequencies vary over the time. Now, the second part, which is again a kind of a transformation called X dB equal to Librosa dot amplitude to dB, an absolute of X. So we are taking this above output as an input. In the second step, I will be running it separately also, and I will be explaining the purpose. X dB. Again, it's a kind of a numerical representation again. So numerical transformation are going on.
@@ -1665,6 +1746,8 @@ As I already mentioned is the color intensity. And here we are simply passing th
 12-summary_of_audio_file_analysis
 =================================
 
+See the code [here](./5.ipynb)
+
 Hello everyone. Summarizing it here in one go. So sampling the input X is a digital representation of an analog sound wave sampled at a specific rate. Yes. Here is the X. Okay. And we have, we have already done the sound spectrogram or the STFT transformation. The STFT transformation also needed to be into human understandable visual representation. So we are doing the amplitude representation by converting the decibel makes the amplitude information more interpretable.
 
 And after the last part, we are simply displaying the spectrogram with the help of a function called spec show and we provide all the necessary inputs. So when you say hello into a microphone, so the time domain signal X captures the raw waveform when you say the hello. Okay. The STFT identifies the dominant frequencies, the formants and the harmonics that we earlier talked about at each moment in the time, even when you're saying hello of one second.
@@ -1675,6 +1758,8 @@ Thank you.
 
 13-demonstration_converting_a_sound_file_into_waveform
 ======================================================
+
+See the code [here](./5.ipynb)
 
 Hello friends. So let's start with converting a sound file into a waveform representation. We will also understand what is a waveform representation means. And before going into the depth, let's first of all understand and see what is the wave or the sound file we have. So I've already uploaded this from my folder. I will show you again. This is a file known as harvard, and I will play it. The stale smell of old beer lingers. It takes heat to bring out the odor.
 
@@ -1707,6 +1792,16 @@ So thanks for joining this session. I look forward to see you in the next sessio
 01-human_speech
 ===============
 
+![255.png](./images/255.png)
+![256.png](./images/256.png)
+![257.png](./images/257.png)
+![258.png](./images/258.png)
+![259.png](./images/259.png)
+![260.png](./images/260.png)
+![261.png](./images/261.png)
+![262.png](./images/262.png)
+![263.png](./images/263.png)
+
 Hello friends, welcome to this lesson on human speech. Today in this lesson, we will learn topics such as what is human speech, what are the key concepts in human speech, and how human speech is articulated. Along with that, we will be also covering some challenges. By the end of this lesson, you will be able to list key anatomical components involved in the human speech production and identifying some challenges. and also role of something very intricate things in the speech, which is called prosody, such as stress, intonation, rhythm, and in the human speech, and also how it can impact the conveying meaning also.
 
 So let's begin. Let's start with what is human speech. Human speech is a complex process that combines vocabulary words and phonetic sounds using a limited set of vowels and consonants. It's the most effective way humans can communicate ideas, emotion, and information. Okay. To understand how human speech works, let's break it down into the components. Okay. So let's talk about one of the first component is called phonemes. Phonemes are the smallest unit of sound in any language.
@@ -1732,6 +1827,8 @@ By understanding the intricacies of human speech, you are better equipped to app
 02-speech_waveform
 ==================
 
+See the code [here](./5.ipynb)
+
 Hi friends. Now we are going to do something more complex than the last time that we did spectrogram. Okay. We learned that a waveform was a very simpler form. Then we required STFT and after that we required the spectrogram. We wanted to show the three important components of audio time series data that is time, frequency, and amplitude. Now here we are going to implement few things. And here is the code breakdown. First of all, we will be loading the audio analog signal into a digital array just like we did it earlier.
 
 After that we will be showing you the waveform plot for showing the time domain representation of audio signal. After that we are going to learn something called MFCC which is also divided into four steps. Okay. We will understand in depth in the slide. And after that we will be simply visualizing the MFCC to show how the features changes over the time. Remember we talked about these representation are nothing but the change of energy in the audio signal that we have.
@@ -1752,6 +1849,17 @@ Thank you.
 
 03-digital_signal_processing
 ============================
+
+![264.png](./images/264.png)
+![265.png](./images/265.png)
+![266.png](./images/266.png)
+![267.png](./images/267.png)
+![268.png](./images/268.png)
+![269.png](./images/269.png)
+![270.png](./images/270.png)
+![271.png](./images/271.png)
+![272.png](./images/272.png)
+![273.png](./images/273.png)
 
 Hello, friends. Welcome to this lesson on digital signal processing. In this lesson, we will learn topics such as what is digital signal processing in speech recognition and how does it work for speech recognition tasks and also some of the impacts of this particular processing into various applications. And by the end of this lesson, you will be able to learn and define what is digital signal processing in context of speech recognition. And you will be also able to know the process, how the noise reduction and normalizations happen in digital signal processing.
 
@@ -1778,6 +1886,16 @@ Finally, we analyzed the real world impact DSP in applications such as voice ass
 04-mfcc_mel_frequency_cepstral_coefficient
 ==========================================
 
+![274.png](./images/274.png)
+![275.png](./images/275.png)
+![276.png](./images/276.png)
+![277.png](./images/277.png)
+![278.png](./images/278.png)
+![279.png](./images/279.png)
+![280.png](./images/280.png)
+![281.png](./images/281.png)
+![282.png](./images/282.png)
+
 Hello friends. Now, MFCC explanation. We are here. And this is the full form. Mel_frequency_cepstral_coefficient. Seems like a jargon but we will try to break it down. So MFCC is simply a process to extract important features like sound, speech or any object. And it is done so that it is easily comprehensible by the machines or the computer for the speech recognition task. And this particular MFCC is focusing on how humans perceive sound. Because humans can only understand or listen to a certain frequencies by the nature itself.
 
 So up to 20,000 Hertz or 20k Hertz human can understand. So or listen. And beyond that, the lower frequencies, very low frequencies as well as the very highest frequency wavelength sounds are not perceived or not comprehend by the humans. And this mel scale is a compression of the frequency to a particular scale where it mimics the sound that we hear. Now, why it is important? It is important for basically three things. Noise reduction, compact representation.
@@ -1803,10 +1921,19 @@ Thank you.
 05-windowing_formula_and_cepstrum
 =================================
 
+![283.png](./images/283.png)
+![284.png](./images/284.png)
+![285.png](./images/285.png)
+![286.png](./images/286.png)
+![287.png](./images/287.png)
+![288.png](./images/288.png)
+
 Hello friends I will just write the formula for better understanding here is the expression for that and there is a product and I will write the product here itself and it is multiplied by a product [unclear] 2 pi n divided by N minus 1, where small n is the sample index and the capital N stands for total samples in a frame okay so this is the expression through which the windowing process happens after that we can see that this expression which I will explain you the process there is an entire process that is happening over here so the first process that you are seeing you can see that the first graph is the simple waveform where we have the amplitude and the time. With the help of some Fourier transformation I will not go into this jargon expression so fourier transformation happens and each frame is transformed into the time to frequency domain using this FFT so this is called fourier transformation or fast fourier transformation now FFT decomposes the signal into its sinusoidal components resulting a spectrum of frequencies and their magnitude which you can see that y-axis is shown in the form of power whereas the x-axis is shown into the frequency so it's like selecting those higher frequencies and plotting their graph with the amplitude after that there is also an expression which might be complicated here written the breaking down so you can see that the first one is the fast fourier transformation and there is this log which converts the logarithmic value simply converts into a much more simpler form so that we don't have a lot of magnitude in the axes, and you can see that this log transformation after that again there is a fast Fourier transformation so here is the absolute magnitude you can see that there the formula is showing the absolute magnitude and the quefrency in milliseconds. now this part is important although there is a much more deeper explanation happens but i am not going keeping in mind the purview of this course so we can go to the next step which is shown here so we are have the or dividing the audio into the frames with our windowing applies the FFT to analyze the frequency components from the time domain and after that maps these frequencies to the mel scale using filter banks now we have to understand this part now so here is the mel scale transformation that happens before doing and applying it with the filter banks which is nothing but some set of filters a mel scale simply maps the frequencies to how human perceive pitch and you can see that this is the expression where f is the linear frequency in hertz and m or small m is the mel frequency. so suppose we want three triangular filters covering frequencies from 0 to 800 so first the center frequencies in the mel scale will be the small m will be set at 200 400 and 600 and after that the values will be calculated you can simply assume that human hearing is more sensitive to lower frequencies, and the mel scale will emphasize these frequencies while downplaying the higher ones, mimicking the human auditory perception now these filters are applied to the fft output to extract the energy in these bands from the previous step after this we have to see and understand the triangular filter bank so what happens in the triangular filter banks now this triangular filter bank is nothing but the same thing that we see earlier but here instead of one frequency here we are showing some set of band pass filters that divide the frequency spectrum into the overlapping frequency bands according to the mel scale, which i have shown here thank you
 
 06-demonstration_computing_the_spectrogram
 ==========================================
+
+See the code [here](./5.ipynb)
 
 Hello friends. So with this, we are good to go towards the implementation by understanding each line of the code. After this, we are ready to do some computation on the spectrogram. And I'm going to write a code, which I will be explaining for the computation of compute the spectrogram. Now in this step, first of all, we are doing a STFT, which is short term Fourier transformation. Now here, we are computing the STFT, breaking the audio signal into overlapping frames and performing FFT on the each frame.
 
@@ -1824,6 +1951,8 @@ Thank you.
 
 07-demonstration_digitizing_the_audio_data
 ==========================================
+
+See the code [here](./5.ipynb)
 
 Hello friends. Welcome back. In this part of the Google Colab implementation, we'll be talking about the digitization for speech recognition task. And this whole implementation is divided into the five step. First step is very basic loading the speech recognition library, which we are going to use. And after that, simply loading the data along with the objects that are necessary for this particular task and we'll be seeing the step of converting the audio into
 
@@ -1844,6 +1973,8 @@ And there is no such errors or major error seems here. Now this is the part that
 08-demonstration_converting_fragmented_parts_of_audio_file_for_speech_recognition
 =================================================================================
 
+See the code [here](./5.ipynb)
+
 Hello friends, welcome back. Now we should be learning how to convert the fragmented part. So this is something of additional learning. Now in order to use we will simply using some Python best practice with Harvard as source simply the same and audio file we are going to cut the audio file with some offset r.record and this is the source we have and we will be having the offset of two and duration is something that we are going to cut for four seconds.
 
 And after that the same thing r.recognize_google and we are going to pass the trimmed audio. Yes, we are going to call it. You can see that. Now let's compare the full audio and the offset audio. Now here you can see that in the beginning when we heard the audio itself. There was a little pause which I can show. The actual audio starts at somewhere around one or maybe two seconds. The stale smell of. Yeah. So you can see the effect itself. So the speech recognition task is going to start from the second second.
@@ -1858,6 +1989,15 @@ Voice onset and offset detection refers to the identifying the beginning and the
 
 09-voice_onset_voice_offset_tremor_and_noise_detection
 ======================================================
+
+![289.png](./images/289.png)
+![290.png](./images/290.png)
+![291.png](./images/291.png)
+![292.png](./images/292.png)
+![293.png](./images/293.png)
+![294.png](./images/294.png)
+![295.png](./images/295.png)
+![296.png](./images/296.png)
 
 Hello friends. Welcome to this section on Speech Processing where we are going to learn something more advanced. The topics that we are going to cover today is voice onset and offset detection, tremor detection, and noise detection. They are very much paramount to the modern applications that we see. Something in Siri and Google Voice Assistant where you might have seen that it actually recognizes whenever you have started and whenever you have stopped.
 
@@ -1886,12 +2026,27 @@ See you in the next one.
 10-understanding_the_concepts_of_voice_onset_and_offset
 =======================================================
 
+![297.png](./images/297.png)
+![298.png](./images/298.png)
+![299.png](./images/299.png)
+![300.png](./images/300.png)
+![301.png](./images/301.png)
+![302.png](./images/302.png)
+![303.png](./images/303.png)
+![304.png](./images/304.png)
+![305.png](./images/305.png)
+![306.png](./images/306.png)
+![307.png](./images/307.png)
+
 Hello friends. Now in order to understand the three things that we started earlier, which is I will use the short form, voice onset and voice offset. This is the first thing. Second is the tremor. And the third one is noise detection. In order to understand this thing, we will see its process, okay, which I will be explaining in the Google Colab implementation also. Now here, if you look at it, the voice onset and offset is actually covered in the feature extraction process also, which we will understand separately.
 
 So I will be using a color differently here. Here feature extraction process provides two things. It provides something called energy and it also provides a ZCR, which is zero crossing rate and on the basis of these two things with the help of a value called threshold we identified some segments which is called low energy or high energy areas so low energy and high ZCR area and high energy high energy and low ZCR areas so when we will calculate the ZCR which is zero crossing rate it actually measures the rate of sign change in the waveform some signs the changes means low energy areas or low sign change or the positive and negative sign change in the total waveform so there will be two things that we will identify low ZCR or high ZCR so low ZCR and high ZCR are like voiced and unvoiced so anywhere there is a voice it will be shown as a low ZCR and anything which is having unvoiced area where there is no or there is a silence that will show as a high ZCR area and because of the energy levels we will be also getting so energy level is like the calculation of short term I will be writing the short term, ST, for each frame it will calculate the energy component and with the help of some threshold as I mentioned we will identify whether there was a voiced frame or a silence; because we will know the area where there is a voice and there is a silence we can say that we have some part of the voice activity detection and this is thing called as VAD which I have written over here voice activity detection on the basis of these two areas which is one and two we can identify whether there was a part of silence or there was a part of voice so this is the way we progress towards the voice activity detection we will also see it how it happens in the Python implementation thanks for staying with us see you in the next one
 
 11-tremor_detection
 ===================
+
+![308.png](./images/308.png)
+![309.png](./images/309.png)
 
 Hello friends. Now, coming to the tremor detection. So tremor detection is simply identifying the small and the periodic variations in the pitch or the amplitude. And often it relates to the vocal disorders or the stress. For example, somebody is nervous and that's why the voice is not consistent in the waveform. It can be said. So there are some methods which is called pitch analysis. And pitch analysis is simply using a method called autocorrelation. Why autocorrelation?
 
@@ -1903,6 +2058,8 @@ Thanks for staying with us. See you in the next one.
 
 12-demonstration_zcr_pitch_detection_voice_activity_detection
 =============================================================
+
+See the code [here](./5.ipynb)
 
 Hello friends. So let's get to the implementation in Python. We will be simply loading the libraries and the files, the same file that we have already loaded. So here simply we are using our the harvard.wav file, and loading using the Librosa and Y contains our object or the audio file. After that we will be doing the first feature extraction. by calculating the energy and the zcr. So energy is the part that I already explained. Here you can see that. For the voice onset and offset feature extraction is the process and in the feature extraction process we calculate two things energy and zcr.
 
@@ -1922,6 +2079,8 @@ Thanks for staying with us. See you in the next one.
 
 13-demonstration_tremor_detection
 =================================
+
+See the code [here](./5.ipynb)
 
 Hello friends. After this, we have the next step which is the tremor detection itself by the help of threshold. So we'll be simply having this step as the tremor detection by the amplitude modulation. I will be explaining this. First of all, I will run. Now what it is doing? It is extracting the harmonic component of the audio, primarily the voiced part of the speech. So we are only tracking the voiced part through the harmonic component with the help of the librosa dot effects module.
 
@@ -1945,6 +2104,9 @@ Thanks for staying with us. See you in the next one.
 
 01-summary_of_speech_recognition_and_audio_analysis
 ===================================================
+
+![310.png](./images/310.png)
+![311.png](./images/311.png)
 
 Hello everyone. As we have come to the conclusion of our module Speech Processing, let's take a moment to wrap up and conclude this module. Today we will summarize all the key learning and the insights from this module. So what we understood? We understood the speech as a signal. We understood the nature of the speech signal and analog to digital conversion. So speech is a time varying signal that we learned representing the sound pressure waves. And in the analog to digital conversion, we learned how sound waves are digitized through sampling and quantization to enable computational analysis.
 
