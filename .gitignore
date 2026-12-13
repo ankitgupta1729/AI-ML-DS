@@ -59,3 +59,15 @@ node_modules/
 
 # dlib 68-point landmark model (~100MB), downloaded by 73.Edureka.../4.ipynb when missing
 shape_predictor_68_face_landmarks.dat*
+
+# 74 deepfake course
+# Nested upstream clones (first-order-model, face-alignment) are committed as plain files; their original .git dirs are kept locally under this name
+.git.upstream-backup/
+# First Order Motion Model checkpoint (751 MB; xz saves only ~10%, so not useful) - download link in 74.../LARGE_FILES.md
+vox-adv-cpk.pth.tar
+# dlib landmark model: the .xz (63 MB) is committed instead of the 100 MB original (see 74.../LARGE_FILES.md)
+!/74.Udemy-Computer-Vision-Python-Face-Swap-&-Quick-Deepfake-in-Colab/**/shape_predictor_68_face_landmarks.dat.xz
+# Keep this course's small videos (inputs the notebooks need + generated deepfakes, all < 15 MB)...
+!/74.Udemy-Computer-Vision-Python-Face-Swap-&-Quick-Deepfake-in-Colab/**/*.mp4
+# ...but not the 91-94 MB pre-rendered course results (already-compressed video, xz saves nothing)
+/74.Udemy-Computer-Vision-Python-Face-Swap-&-Quick-Deepfake-in-Colab/Resources/code/images/samples/results/*_w_audio.mp4
