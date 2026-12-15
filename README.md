@@ -305,6 +305,11 @@ screenshot placed **right next to the sentence it illustrates**.
 | Convolutional Neural Networks with PyTorch | Udemy | [PDF](deep-learning/57.Convolutional-Neural-Networks-with-Pytorch/pdf/CNNs-with-PyTorch-Notes.pdf) | 129 |
 | PyTorch: Neural Networks & Deep Learning in Python | Udemy | [PDF](deep-learning/58.Udemy-PyTorch-Tutorial-Neural-Networks-%26-Deep-Learning-in-Python/pdf/PyTorch-Neural-Networks-and-Deep-Learning-Notes.pdf) | 274 |
 | Modern Deep Convolutional Neural Networks with PyTorch | Udemy | [PDF](deep-learning/59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch/pdf/Modern-Deep-CNNs-with-PyTorch-Notes.pdf) | 154 |
+
+#### Computer Vision
+
+| Course | Source | PDF | Pages |
+| --- | --- | --- | ---: |
 | Deep Learning and Computer Vision A-Z: OpenCV, SSD & GANs | Udemy · SuperDataScience · Kirill Eremenko & Hadelin de Ponteves | [Vol. 1](computer-vision/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV%2C-SSD-%26-GANs/pdf/Deep-Learning-and-Computer-Vision-A-Z-Notes-Vol1.pdf) · [Vol. 2](computer-vision/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV%2C-SSD-%26-GANs/pdf/Deep-Learning-and-Computer-Vision-A-Z-Notes-Vol2.pdf) | 588 |
 | Fundamentals of Computer Vision | Course notes | [PDF](computer-vision/72.Fundamentals-of-Computer-Vision-2025/pdf/Fundamentals-of-Computer-Vision-Notes.pdf) | 216 |
 | AI Applications: Computer Vision and Speech Recognition | Edureka | [PDF](computer-vision/73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition/pdf/AI-Applications-Computer-Vision-and-Speech-Recognition-Notes.pdf) | 288 |
