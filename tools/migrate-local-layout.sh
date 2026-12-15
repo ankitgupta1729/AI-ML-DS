@@ -19,7 +19,7 @@ APPLY=0
 [[ "${1:-}" == "--apply" ]] && APPLY=1
 cd "$(git rev-parse --show-toplevel)"
 
-# old-root-folder|new-category
+# old-folder|new-category (old-folder is a root folder, or category/module for later moves)
 LAYOUT='
 00.Resources|resources
 01.Python|foundations
@@ -55,7 +55,16 @@ LAYOUT='
 68.Mastering-Time-Series-Forecasting-using-Python-in-3-Weeks|machine-learning
 69.Udemy-Time-Series-Analysis-Real-world-use-cases-in-python|machine-learning
 70.Udemy-Python-for-Time-Series-Data-Analysis-and-Forecasting|machine-learning
-71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs|deep-learning
+71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs|computer-vision
+72.Fundamentals-of-Computer-Vision-2025|computer-vision
+73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition|computer-vision
+74.Udemy-Computer-Vision-Python-Face-Swap-&-Quick-Deepfake-in-Colab|computer-vision
+75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake|computer-vision
+deep-learning/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs|computer-vision
+deep-learning/72.Fundamentals-of-Computer-Vision-2025|computer-vision
+deep-learning/73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition|computer-vision
+deep-learning/74.Udemy-Computer-Vision-Python-Face-Swap-&-Quick-Deepfake-in-Colab|computer-vision
+deep-learning/75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake|computer-vision
 05.Code|generative-ai
 17.OpenCode|generative-ai
 20.LlamaIndex|generative-ai
@@ -99,7 +108,7 @@ LAYOUT='
 moved=0
 while IFS='|' read -r old cat; do
   [[ -z "$old" || ! -d "$old" ]] && continue
-  new="$cat/$old"
+  new="$cat/${old##*/}"   # also handles modules moved between categories (deep-learning/71… → computer-vision/71…)
   if [[ "$old" == "00.Resources" ]]; then new="resources"; fi
   while IFS= read -r -d '' f; do
     rel="${f#"$old"/}"

@@ -1,6 +1,6 @@
 # 🖼️ Deep Learning
 
-Neural networks, CNNs, GANs and computer vision with TensorFlow, PyTorch, OpenCV and Octave, face swapping and deepfakes, self-supervised representation learning, plus speech recognition.
+Neural networks, CNNs and GANs with TensorFlow and PyTorch. Courses centred on computer vision live in [`computer-vision/`](../computer-vision).
 
 | Module | Notes | Revision PDF |
 | --- | --- | --- |
@@ -13,10 +13,5 @@ Neural networks, CNNs, GANs and computer vision with TensorFlow, PyTorch, OpenCV
 | [`57.Convolutional-Neural-Networks-with-Pytorch`](57.Convolutional-Neural-Networks-with-Pytorch) | [Note.md](57.Convolutional-Neural-Networks-with-Pytorch/Note.md) | [PDF](57.Convolutional-Neural-Networks-with-Pytorch/pdf/CNNs-with-PyTorch-Notes.pdf) |
 | [`58.Udemy-PyTorch-Tutorial-Neural-Networks-&-Deep-Learning-in-Python`](58.Udemy-PyTorch-Tutorial-Neural-Networks-%26-Deep-Learning-in-Python) | [Note.md](58.Udemy-PyTorch-Tutorial-Neural-Networks-%26-Deep-Learning-in-Python/Note.md) | [PDF](58.Udemy-PyTorch-Tutorial-Neural-Networks-%26-Deep-Learning-in-Python/pdf/PyTorch-Neural-Networks-and-Deep-Learning-Notes.pdf) |
 | [`59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch`](59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch) | [Note.md](59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch/Note.md) | [PDF](59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch/pdf/Modern-Deep-CNNs-with-PyTorch-Notes.pdf) |
-| [`71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs`](71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV,-SSD-%26-GANs) | [Note.md](71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV,-SSD-%26-GANs/Note.md) | [Vol. 1](71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV,-SSD-%26-GANs/pdf/Deep-Learning-and-Computer-Vision-A-Z-Notes-Vol1.pdf) · [Vol. 2](71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV,-SSD-%26-GANs/pdf/Deep-Learning-and-Computer-Vision-A-Z-Notes-Vol2.pdf) |
-| [`72.Fundamentals-of-Computer-Vision-2025`](72.Fundamentals-of-Computer-Vision-2025) | [note.md](72.Fundamentals-of-Computer-Vision-2025/note.md) | [PDF](72.Fundamentals-of-Computer-Vision-2025/pdf/Fundamentals-of-Computer-Vision-Notes.pdf) |
-| [`73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition`](73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition) | [note.md](73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition/note.md) | [PDF](73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition/pdf/AI-Applications-Computer-Vision-and-Speech-Recognition-Notes.pdf) |
-| [`74.Udemy-Computer-Vision-Python-Face-Swap-&-Quick-Deepfake-in-Colab`](74.Udemy-Computer-Vision-Python-Face-Swap-%26-Quick-Deepfake-in-Colab) | [note.md](74.Udemy-Computer-Vision-Python-Face-Swap-%26-Quick-Deepfake-in-Colab/note.md) | [PDF](74.Udemy-Computer-Vision-Python-Face-Swap-%26-Quick-Deepfake-in-Colab/pdf/Face-Swap-and-Quick-Deepfake-Notes.pdf) |
-| [`75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake`](75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake) | [note.md](75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake/note.md) | [PDF](75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake/pdf/Advanced-Computer-Vision-Representation-Learning-Notes.pdf) |
 
 [← Back to the repository overview](../README.md)

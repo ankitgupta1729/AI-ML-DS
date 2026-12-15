@@ -18,7 +18,7 @@ import sys
 import urllib.parse
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-CATEGORIES = ["foundations", "data-engineering", "machine-learning", "deep-learning", "nlp",
+CATEGORIES = ["foundations", "data-engineering", "machine-learning", "deep-learning", "computer-vision", "nlp",
               "generative-ai", "mlops", "dev-tools", "programming-languages", "career", "projects"]
 LINK = re.compile(r"\]\(\s*<?([^)\s>]+(?:\\\)[^)\s>]*)*)>?(?:\s+\"[^\"]*\")?\s*\)")
 

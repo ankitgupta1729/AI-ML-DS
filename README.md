@@ -42,7 +42,7 @@ It is organised into **domain folders**, each holding self-contained, numbered m
 | 📚 Revising a course | [Revision PDFs](#-revision-pdfs) — one polished PDF per course |
 | 🤖 Building with LLMs & agents | [`generative-ai/`](generative-ai) |
 | 🏗️ Taking models to production | [`mlops/`](mlops) |
-| 🖼️ Working on deep learning & vision | [`deep-learning/`](deep-learning), [`nlp/`](nlp) |
+| 🖼️ Working on deep learning & vision | [`deep-learning/`](deep-learning), [`computer-vision/`](computer-vision), [`nlp/`](nlp) |
 | 💼 Preparing for interviews | [`career/`](career) |
 | 🛠️ Looking for handy scripts | [`projects/18.Utilities`](projects/18.Utilities), [`tools/`](tools) |
 
@@ -55,7 +55,8 @@ AI-ML-DS/
 ├── foundations/            Python, SQL, theory notes
 ├── data-engineering/       PySpark, Databricks
 ├── machine-learning/       Andrew Ng ML Specialization, AI Nanodegree, time series forecasting
-├── deep-learning/          TensorFlow & PyTorch courses, CNNs, GANs, computer vision (OpenCV, SSD, Octave, deepfakes), speech
+├── deep-learning/          TensorFlow & PyTorch courses, CNNs, GANs
+├── computer-vision/        OpenCV, SSD, Octave, face recognition, deepfakes, representation learning, speech
 ├── nlp/                    NLP and transformers
 ├── generative-ai/          LLMs, RAG, LangChain, LangGraph, agents, Claude Code
 ├── mlops/                  ML in production, MLflow, CI/CD, Google Cloud
@@ -137,11 +138,6 @@ Convolutional architectures, transfer learning, GANs, and the TensorBoard workfl
 | [`57.Convolutional-Neural-Networks-with-Pytorch`](deep-learning/57.Convolutional-Neural-Networks-with-Pytorch) | Deep-learning fundamentals and CNNs in PyTorch |
 | [`58.Udemy-PyTorch-Tutorial-…`](deep-learning/58.Udemy-PyTorch-Tutorial-Neural-Networks-&-Deep-Learning-in-Python) | The Python data stack, tensors, ANNs, CNNs and transfer learning |
 | [`59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch`](deep-learning/59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch) | Modern CNN architectures, detection and segmentation |
-| [`71.Udemy-Deep-Learning-and-Computer-Vision-A-Z…`](deep-learning/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV,-SSD-%26-GANs) | Face detection with OpenCV, object detection with SSD, GANs |
-| [`72.Fundamentals-of-Computer-Vision-2025`](deep-learning/72.Fundamentals-of-Computer-Vision-2025) | Classic image processing in Octave — arithmetic and logic, histograms, filters, colour thresholding, edges, morphology |
-| [`73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition`](deep-learning/73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition) | OpenCV image and video processing, face detection and recognition, speech and audio analysis |
-| [`74.Udemy-Computer-Vision-Python-Face-Swap-…`](deep-learning/74.Udemy-Computer-Vision-Python-Face-Swap-%26-Quick-Deepfake-in-Colab) | Landmark-based face swap on images, webcam and video; deepfake animation with the First Order Motion Model in Colab |
-| [`75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake`](deep-learning/75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake) | PyTorch background, Faiss image search, modern augmentation, self-supervised representation learning (Jigsaw, NPID, PIRL, SimCLR, SupCon) |
 
 > [!TIP]
 > Modules 51 and 53 ship their TensorBoard run logs. Point TensorBoard at them to replay the
@@ -150,6 +146,21 @@ Convolutional architectures, transfer learning, GANs, and the TensorBoard workfl
 > ```bash
 > tensorboard --logdir deep-learning/53.Convolutional-Neural-Networks-with-TensorFlow-in-Python/logs
 > ```
+
+</details>
+
+<details open>
+<summary><b>👁️ Computer Vision</b> — <code>computer-vision/</code></summary>
+
+Classic image processing, detection and recognition, face swapping and deepfakes, and self-supervised representation learning.
+
+| Module | What's inside |
+| --- | --- |
+| [`71.Udemy-Deep-Learning-and-Computer-Vision-A-Z…`](computer-vision/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV,-SSD-%26-GANs) | Face detection with OpenCV, object detection with SSD, GANs |
+| [`72.Fundamentals-of-Computer-Vision-2025`](computer-vision/72.Fundamentals-of-Computer-Vision-2025) | Classic image processing in Octave — arithmetic and logic, histograms, filters, colour thresholding, edges, morphology |
+| [`73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition`](computer-vision/73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition) | OpenCV image and video processing, face detection and recognition, speech and audio analysis |
+| [`74.Udemy-Computer-Vision-Python-Face-Swap-…`](computer-vision/74.Udemy-Computer-Vision-Python-Face-Swap-%26-Quick-Deepfake-in-Colab) | Landmark-based face swap on images, webcam and video; deepfake animation with the First Order Motion Model in Colab |
+| [`75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake`](computer-vision/75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake) | PyTorch background, Faiss image search, modern augmentation, self-supervised representation learning (Jigsaw, NPID, PIRL, SimCLR, SupCon) |
 
 </details>
 
@@ -294,11 +305,11 @@ screenshot placed **right next to the sentence it illustrates**.
 | Convolutional Neural Networks with PyTorch | Udemy | [PDF](deep-learning/57.Convolutional-Neural-Networks-with-Pytorch/pdf/CNNs-with-PyTorch-Notes.pdf) | 129 |
 | PyTorch: Neural Networks & Deep Learning in Python | Udemy | [PDF](deep-learning/58.Udemy-PyTorch-Tutorial-Neural-Networks-%26-Deep-Learning-in-Python/pdf/PyTorch-Neural-Networks-and-Deep-Learning-Notes.pdf) | 274 |
 | Modern Deep Convolutional Neural Networks with PyTorch | Udemy | [PDF](deep-learning/59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch/pdf/Modern-Deep-CNNs-with-PyTorch-Notes.pdf) | 154 |
-| Deep Learning and Computer Vision A-Z: OpenCV, SSD & GANs | Udemy · SuperDataScience · Kirill Eremenko & Hadelin de Ponteves | [Vol. 1](deep-learning/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV%2C-SSD-%26-GANs/pdf/Deep-Learning-and-Computer-Vision-A-Z-Notes-Vol1.pdf) · [Vol. 2](deep-learning/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV%2C-SSD-%26-GANs/pdf/Deep-Learning-and-Computer-Vision-A-Z-Notes-Vol2.pdf) | 588 |
-| Fundamentals of Computer Vision | Course notes | [PDF](deep-learning/72.Fundamentals-of-Computer-Vision-2025/pdf/Fundamentals-of-Computer-Vision-Notes.pdf) | 216 |
-| AI Applications: Computer Vision and Speech Recognition | Edureka | [PDF](deep-learning/73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition/pdf/AI-Applications-Computer-Vision-and-Speech-Recognition-Notes.pdf) | 288 |
-| Computer Vision: Python Face Swap & Quick Deepfake in Colab | Udemy | [PDF](deep-learning/74.Udemy-Computer-Vision-Python-Face-Swap-%26-Quick-Deepfake-in-Colab/pdf/Face-Swap-and-Quick-Deepfake-Notes.pdf) | 131 |
-| Advanced Computer Vision: Representation Learning, VAEs, GANs and Deepfakes | Udemy | [PDF](deep-learning/75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake/pdf/Advanced-Computer-Vision-Representation-Learning-Notes.pdf) | 106 |
+| Deep Learning and Computer Vision A-Z: OpenCV, SSD & GANs | Udemy · SuperDataScience · Kirill Eremenko & Hadelin de Ponteves | [Vol. 1](computer-vision/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV%2C-SSD-%26-GANs/pdf/Deep-Learning-and-Computer-Vision-A-Z-Notes-Vol1.pdf) · [Vol. 2](computer-vision/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV%2C-SSD-%26-GANs/pdf/Deep-Learning-and-Computer-Vision-A-Z-Notes-Vol2.pdf) | 588 |
+| Fundamentals of Computer Vision | Course notes | [PDF](computer-vision/72.Fundamentals-of-Computer-Vision-2025/pdf/Fundamentals-of-Computer-Vision-Notes.pdf) | 216 |
+| AI Applications: Computer Vision and Speech Recognition | Edureka | [PDF](computer-vision/73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition/pdf/AI-Applications-Computer-Vision-and-Speech-Recognition-Notes.pdf) | 288 |
+| Computer Vision: Python Face Swap & Quick Deepfake in Colab | Udemy | [PDF](computer-vision/74.Udemy-Computer-Vision-Python-Face-Swap-%26-Quick-Deepfake-in-Colab/pdf/Face-Swap-and-Quick-Deepfake-Notes.pdf) | 131 |
+| Advanced Computer Vision: Representation Learning, VAEs, GANs and Deepfakes | Udemy | [PDF](computer-vision/75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake/pdf/Advanced-Computer-Vision-Representation-Learning-Notes.pdf) | 106 |
 
 #### Natural Language Processing
 
