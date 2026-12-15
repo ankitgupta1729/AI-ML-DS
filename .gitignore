@@ -5,6 +5,7 @@
 deep-learning/55.Udemy-PyTorch-Deep-Learning-and-Artificial-Intelligence-by-The-Lazy-Programmer/cifar-10-python.tar.gz
 deep-learning/55.Udemy-PyTorch-Deep-Learning-and-Artificial-Intelligence-by-The-Lazy-Programmer/cifar-10-batches-py/
 deep-learning/55.Udemy-PyTorch-Deep-Learning-and-Artificial-Intelligence-by-The-Lazy-Programmer/FashionMNIST/
+deep-learning/75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake/data/
 generative-ai/20.LlamaIndex/llamaindex-helloworld/.env
 __pycache__/
 *.pyc
@@ -62,3 +63,15 @@ nlp/63.Udemy-Natural-Language-Processing-with-Deep-Learning-in-Python/data/glove
 
 # dlib 68-point landmark model (~100MB), downloaded by deep-learning/73.Edureka.../4.ipynb when missing
 shape_predictor_68_face_landmarks.dat*
+
+# 74 deepfake course
+# Nested upstream clones (first-order-model, face-alignment) are committed as plain files; their original .git dirs are kept locally under this name
+.git.upstream-backup/
+# First Order Motion Model checkpoint (751 MB; xz saves only ~10%, so not useful) - download link in deep-learning/74.../LARGE_FILES.md
+vox-adv-cpk.pth.tar
+# dlib landmark model: the .xz (63 MB) is committed instead of the 100 MB original (see 74.../LARGE_FILES.md)
+!/deep-learning/74.Udemy-Computer-Vision-Python-Face-Swap-&-Quick-Deepfake-in-Colab/**/shape_predictor_68_face_landmarks.dat.xz
+# Keep this course's small videos (inputs the notebooks need + generated deepfakes, all < 15 MB)...
+!/deep-learning/74.Udemy-Computer-Vision-Python-Face-Swap-&-Quick-Deepfake-in-Colab/**/*.mp4
+# ...but not the 91-94 MB pre-rendered course results (already-compressed video, xz saves nothing)
+/deep-learning/74.Udemy-Computer-Vision-Python-Face-Swap-&-Quick-Deepfake-in-Colab/Resources/code/images/samples/results/*_w_audio.mp4
