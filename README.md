@@ -311,7 +311,7 @@ screenshot placed **right next to the sentence it illustrates**.
 | Course | Source | PDF | Pages |
 | --- | --- | --- | ---: |
 | Deep Learning and Computer Vision A-Z: OpenCV, SSD & GANs | Udemy · SuperDataScience · Kirill Eremenko & Hadelin de Ponteves | [Vol. 1](computer-vision/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV%2C-SSD-%26-GANs/pdf/Deep-Learning-and-Computer-Vision-A-Z-Notes-Vol1.pdf) · [Vol. 2](computer-vision/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z%E2%84%A2-OpenCV%2C-SSD-%26-GANs/pdf/Deep-Learning-and-Computer-Vision-A-Z-Notes-Vol2.pdf) | 588 |
-| Fundamentals of Computer Vision | Course notes | [PDF](computer-vision/72.Fundamentals-of-Computer-Vision-2025/pdf/Fundamentals-of-Computer-Vision-Notes.pdf) | 216 |
+| Fundamentals of Computer Vision | Udemy | [PDF](computer-vision/72.Fundamentals-of-Computer-Vision-2025/pdf/Fundamentals-of-Computer-Vision-Notes.pdf) | 216 |
 | AI Applications: Computer Vision and Speech Recognition | Edureka | [PDF](computer-vision/73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition/pdf/AI-Applications-Computer-Vision-and-Speech-Recognition-Notes.pdf) | 288 |
 | Computer Vision: Python Face Swap & Quick Deepfake in Colab | Udemy | [PDF](computer-vision/74.Udemy-Computer-Vision-Python-Face-Swap-%26-Quick-Deepfake-in-Colab/pdf/Face-Swap-and-Quick-Deepfake-Notes.pdf) | 131 |
 | Advanced Computer Vision: Representation Learning, VAEs, GANs and Deepfakes | Udemy | [PDF](computer-vision/75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake/pdf/Advanced-Computer-Vision-Representation-Learning-Notes.pdf) | 106 |
