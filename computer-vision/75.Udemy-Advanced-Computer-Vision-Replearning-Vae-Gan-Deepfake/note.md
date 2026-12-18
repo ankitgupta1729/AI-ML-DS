@@ -339,6 +339,13 @@ In that case, at least, we should be able to see good results, right? Let's see 
 
 ![66.png](./images/66.png)
 ![67.png](./images/67.png)
+![68.png](./images/68.png)
+![69.png](./images/69.png)
+![70.png](./images/70.png)
+![71.png](./images/71.png)
+![72.png](./images/72.png)
+![73.png](./images/73.png)
+![74.png](./images/74.png)
 
 Welcome to the section on data augmentation. We are specifically talking about vision here, but as you know, data augmentation is useful in other areas as well. These images are taken from the CutMix paper, which we'll study first. We're going to look into that. Let's have a quick overview: why do you want to do data augmentation? Point number one: with data augmentation, you can reduce overfitting. Second point:
 
@@ -357,6 +364,15 @@ and each of the transformations can have various magnitudes. So the search space
 16 - CutMix Paper Overview English
 ==================================
 
+![75.png](./images/75.png)
+![76.png](./images/76.png)
+![77.png](./images/77.png)
+![78.png](./images/78.png)
+![79.png](./images/79.png)
+![80.png](./images/80.png)
+![81.png](./images/81.png)
+![82.png](./images/82.png)
+
 Welcome to the section on CutMix. This is super fun; I hope you'll enjoy it. Published in 2019 May, with the title of this paper: Regularization Strategy to Train Strong Classifiers with Localizable Features. If you remember our first video on data augmentation, the main purpose of data augmentation is that it has some form of regularization, or prevents overfitting, as well as it lets you learn better object localization. We'll see what does that mean in the next slide. On a high level,
 
 what is CutMix? It is a mix of a couple of ideas: one is Mixup, one is Cutout. With a quick overview of CutMix, let's see the related work in this paper. They mention something like regional dropout, which is a great strategy to make the neural network learn better object localization. That's what is covered in point number one and point number two. What it means by better object localization is that it makes your neural network attend to less discriminative parts. For example, for a person, we want it to look not only into the head of the person or the face of the person, but also the legs of the person, and so it generalizes well on unseen data with better localization capabilities. This is a comparison which is taken from the paper, which is done on a ResNet-50 network with various kinds of data augmentation techniques on the object detection task on the Pascal VOC dataset. You see with CutMix the IoU between the true bounding box of the object, which is red, and the predicted bounding box of the object, which is green, is much, much higher.
@@ -368,6 +384,11 @@ We'll see what M means in the next slide. Similarly, you take the portion of y_A
 17 - Results of CutMix English
 ==============================
 
+![83.png](./images/83.png)
+![84.png](./images/84.png)
+![85.png](./images/85.png)
+![86.png](./images/86.png)
+
 Let's look into the results of image classification due to CutMix. If you see them listed, ResNet-50 is the backbone with various augmentations, and the top-1 error rate and top-5 error rate on classification is mentioned here. If you see the ResNet-50 baseline, the top-1 error is twenty-three point sixty-eight percent; with ResNet-50 CutMix, the top-1 error is almost reduced by more than two percent. Similar results you can see in top-5. They've also tested on different downstream tasks like object detection or image captioning.
 
 To be more specific, for object detection they used the Pascal VOC 2007 dataset with SSD and Faster R-CNN models. Typically, if you want to achieve state-of-the-art results on any of the supervised tasks like object detection or image captioning, you want to do this kind of pretraining first. If you know SSD and Faster R-CNN, they have typically used ResNet or VGG-16 as a backbone. So what you can do: pretrain ResNet with CutMix augmentation on the ImageNet dataset, then transfer the backbone to SSD and Faster R-CNN. With CutMix ResNet-50 as the backbone, SSD and Faster R-CNN achieve mean average precision of seventy-seven point six percent and seventy-six point seven percent, which is close to one percent higher than if you don't do any pretraining. On image captioning, they have used Neural Image Caption; if you know Neural Image Caption, they specifically used the backbone as GoogLeNet. Here, they replaced GoogLeNet with ResNet-50, pretrained on ImageNet classification with CutMix augmentation.
@@ -376,6 +397,12 @@ With that, you can see the BLEU score achieves a significant amount of boost for
 
 18 - CutMix Algorithm English
 =============================
+
+![87.png](./images/87.png)
+![88.png](./images/88.png)
+![89.png](./images/89.png)
+![90.png](./images/90.png)
+![91.png](./images/91.png)
 
 Let's see the CutMix algorithm. Let's say x_A is a Saint Bernard, x_B is a poodle. This M is a binary mask, which is zero or one; let's say this portion of M is one. So what do you do? Element-wise multiplication of x_A with M; this portion is kept, and then we do one minus M, and then this whole portion becomes zero, this bottom corner becomes one. We multiply that with x_B, which is the poodle. So we take this portion of x_B, we mix them together to get x tilde.
 
@@ -387,6 +414,8 @@ That is the reason why y tilde is 60 percent Saint Bernard and forty percent poo
 
 19 - CutMix Code English
 ========================
+
+See the code [here](./9.ipynb)
 
 Welcome to CutMix data augmentation hands-on. So let's see the code of CutMix. I've kept the link of the paper and the official repo, if you want to look through; most of the code is inspired from this official repo. As usual, we'll do the necessary imports. Now, let's look into the box cutter. So all we need is the coordinates of the box that we need to cut for CutMix. This is a function which does it, and of course, it takes lambda and the image size as parameters.
 
@@ -415,6 +444,15 @@ That's all for the CutMix code. See you next in RandAugment.
 20 - RandAugment English
 ========================
 
+![92.png](./images/92.png)
+![93.png](./images/93.png)
+![94.png](./images/94.png)
+![95.png](./images/95.png)
+![96.png](./images/96.png)
+![97.png](./images/97.png)
+![98.png](./images/98.png)
+![99.png](./images/99.png)
+
 Welcome to the section on RandAugment, published by the Google Brain team in September 2019. If you notice the title of this paper, it says: Practical automated data augmentation with a reduced search space. If you see, the statement here is taken from the paper: RandAugment, as a data augmentation technique, matches or exceeds the previous performance on ImageNet classification and CIFAR-10 classification, compared with all the previous augmentation techniques, including AutoAugment, Fast AutoAugment, Population Based Augmentation.
 
 We'll see this table once more in the results section. Let's see the idea behind RandAugment. The idea behind RandAugment is very, very simple. That is the reason it is a very popular augmentation technique, which can help your downstream tasks like object classification, detection, etc. Let's say you have some predefined transformations, like contrast, rotate, shear y, etc. If you know these transformations, all these transformations require some parameters.
@@ -432,6 +470,8 @@ You can see more results in the paper. Let's look into the code of RandAugment.
 21 - RandAugment Code English
 =============================
 
+See the code [here](./10.ipynb)
+
 Welcome to the RandAugment code. This code is much, much more simple than CutMix. So we do the imports. First, custom transformations: these are some of the transformations written here, which are pretty self-explanatory, for example shear x, rotate. The only thing to remember here: this magnitude should be within the range in each case, as it does some assertion on this magnitude, for shear y, contrast, color, brightness.
 
 Now we create a list of these augmentations here. Now we'll do the same algorithm as we have seen before. We create the RandAugment class and we'll implement the magic function __call__. And there are two parameters to this: one is N, one is M. The magnitude varies between 0 and 30. And it also takes the augmentation list, which is defined here. We take a random choice of operations from this list of transformations, and based on the magnitude, we normalize the value into the possible value in this individual operation or transformation.
@@ -446,6 +486,29 @@ That's all for RandAugment. See you in the next video.
 
 22 - SoftMax Think out of the box English
 =========================================
+
+![100.png](./images/100.png)
+![101.png](./images/101.png)
+![102.png](./images/102.png)
+![103.png](./images/103.png)
+![104.png](./images/104.png)
+![105.png](./images/105.png)
+![106.png](./images/106.png)
+![107.png](./images/107.png)
+![108.png](./images/108.png)
+![109.png](./images/109.png)
+![110.png](./images/110.png)
+![111.png](./images/111.png)
+![112.png](./images/112.png)
+![113.png](./images/113.png)
+![114.png](./images/114.png)
+![115.png](./images/115.png)
+![116.png](./images/116.png)
+![117.png](./images/117.png)
+![118.png](./images/118.png)
+![119.png](./images/119.png)
+![120.png](./images/120.png)
+![121.png](./images/121.png)
 
 Welcome to the section on softmax, think out of the box. Still, we're talking about softmax, but this is different. Let's look into the formulation of softmax, which is like this: the probability that feature vector v belongs to class i is governed by this equation, which is still the softmax function. If you notice here, w_i and w_j for all the classes j equal to one to n: what is w_i and what is w_j? If you understand this, you can skip the next part.
 
@@ -463,6 +526,25 @@ That's why this is w_0 transpose, or w_i transpose. Similarly, you can look into
 
 23 - Temperature Scaling & soft softmax code English
 ====================================================
+
+![122.png](./images/122.png)
+![123.png](./images/123.png)
+![124.png](./images/124.png)
+![125.png](./images/125.png)
+![126.png](./images/126.png)
+![127.png](./images/127.png)
+![128.png](./images/128.png)
+![129.png](./images/129.png)
+![130.png](./images/130.png)
+![131.png](./images/131.png)
+![132.png](./images/132.png)
+![133.png](./images/133.png)
+![134.png](./images/134.png)
+![135.png](./images/135.png)
+![136.png](./images/136.png)
+![137.png](./images/137.png)
+![138.png](./images/138.png)
+![139.png](./images/139.png)
 
 Welcome to not-so-soft softmax. Continuing the formulation from the previous section: the probability of feature vector v belonging to class i is governed by this equation, which is nothing but softmax. Here, the number of classes is equal to n. One thing related to softmax is temperature scaling. What does it mean if we change our formulation and introduce the scaling factor tau?
 
@@ -486,6 +568,15 @@ To summarize, in this section, we have seen softmax written differently, where w
 25 - Pretext Task English
 =========================
 
+![140.png](./images/140.png)
+![141.png](./images/141.png)
+![142.png](./images/142.png)
+![143.png](./images/143.png)
+![144.png](./images/144.png)
+![145.png](./images/145.png)
+![146.png](./images/146.png)
+![147.png](./images/147.png)
+
 So what is a pretext task, or pretraining? So rather than training a neural network on the actual task, which could be object detection or classification, you want to do pretraining, a two-step process. One is the pretext learning stage, which is mostly unsupervised. Most of the cases it would be unsupervised, so you don't need any kind of semantic labels to do this. And then you can train your network on the actual task, which might require labels, to give an example.
 
 Why would you do that? Point number one: if you train in this way, it may learn very good semantic representations. This is done mostly to make your neural backbone very robust for unseen data. We already covered such tasks where the test-time data is different from your training-time examples, for example face recognition. You want to train your system once for face recognition, and it should have a very good understanding of faces so that you can generalize to unseen faces, or street to shop.
@@ -495,12 +586,34 @@ Given images, can you find similar products from a pool of products which keeps 
 26 - Overview of Unsupervised Visual Representation Learning by Context Prediction English
 ==========================================================================================
 
+![148.png](./images/148.png)
+![149.png](./images/149.png)
+![150.png](./images/150.png)
+![151.png](./images/151.png)
+![152.png](./images/152.png)
+![153.png](./images/153.png)
+![154.png](./images/154.png)
+![155.png](./images/155.png)
+![156.png](./images/156.png)
+![157.png](./images/157.png)
+
 Welcome to this section on unsupervised visual representation learning by context prediction. This is a groundbreaking idea published in May 2015, which shows that unsupervised pretraining can provide a performance boost for the downstream supervised object detection task. Let's see it in more detail. So what is context prediction? As the unsupervised pretraining task, given a bunch of unlabeled images, we can divide each into nine different random patches, then we can input to the neural network a pair of patches: the first patch is selected at random, which is the blue color patch, and the second patch can be any of the eight different patches. Then we train a neural network to predict the configuration, or in this particular case, given blue and the red patch in corner three, we want the neural network to predict three. Notice one thing: this kind of unsupervised pretraining does not require any semantic labeling. This is what is mentioned in point one. So let's see the training process.
 
 So given these two random patches, you pass them to a CNN. In this paper, they have used AlexNet, and it has shared weights, so it's the same CNN. Then we get the representations and we have a linear layer, a classifier, which predicts, like, three. To be more specific, given this blue and the red as the input pair, we want to predict this three. With this kind of pretraining task, the network not only learns a very robust representation, but it learns to localize objects better, as well as it learns not only the whole object, but also their parts.
 
 27 - Results of UVR by Context Prediction English
 =================================================
+
+![158.png](./images/158.png)
+![159.png](./images/159.png)
+![160.png](./images/160.png)
+![161.png](./images/161.png)
+![162.png](./images/162.png)
+![163.png](./images/163.png)
+![164.png](./images/164.png)
+![165.png](./images/165.png)
+![166.png](./images/166.png)
+![167.png](./images/167.png)
 
 Let's see some of the experiments and results on image retrieval. It's kind of subjective: given the input patch, we can find out, through feature similarity or distance, the nearest neighbors, top 10 or top k nearest patches to this particular input. If we see the results of this particular network, which is trained with the ImageNet dataset on the classification task, AlexNet, and this is completely unsupervised pretraining of AlexNet with context prediction as the pretext task, given this input, this kind of retrieval results we get, which is pretty close to what we get if we do supervised pretraining.
 
@@ -519,6 +632,13 @@ we'll see how this idea has evolved to solve the jigsaw task, which makes the ne
 28 - Overview of Jigsaw English
 ===============================
 
+![168.png](./images/168.png)
+![169.png](./images/169.png)
+![170.png](./images/170.png)
+![171.png](./images/171.png)
+![172.png](./images/172.png)
+![173.png](./images/173.png)
+
 Welcome to the section on unsupervised learning of visual representations by solving jigsaw puzzles, published in March 2016 by the University of Bern. This idea of jigsaw has been carried forward by research as late as 2019, in the paper called PIRL, which we will look into in an upcoming section. Also, we'll be looking into the code for Jigsaw in this section, so sit tight. So let's understand the pretraining task, or the pretext task, making sure we are still doing visual representation learning without any human annotations. As a bird's eye view, you can think of training a CNN,
 
 more specifically here it is AlexNet, to solve a jigsaw puzzle as a pretext task. Given the input image, if we divide that image into nine patches, and if we generate a permutation out of this, we get a jigsaw. Given this jigsaw as the input to AlexNet, can it predict the position of this particular permutation, or the configuration? This is one more jigsaw here, which has absolutely no permutation at all. With nine patches, there are a total of nine factorial possible permutations. In the paper, it is mentioned that by solving jigsaw puzzles,
@@ -527,6 +647,16 @@ the network can understand the object as well as the parts it is made of. Let's 
 
 29 - Network and Training process English
 =========================================
+
+![174.png](./images/174.png)
+![175.png](./images/175.png)
+![176.png](./images/176.png)
+![177.png](./images/177.png)
+![178.png](./images/178.png)
+![179.png](./images/179.png)
+![180.png](./images/180.png)
+![181.png](./images/181.png)
+![182.png](./images/182.png)
 
 In the paper, they introduced a term called context-free network, CFN, which is a very simple idea. Given some input image, if we resize that image to 225 cross 225, then we divide the image into nine patches, like it is shown here. Just a note: once you resize the image, this red box should cover the whole image. Then we take these individual patches, which are seventy-five cross seventy-five; three times seventy-five is two twenty-five, which covers the image width and the height.
 
@@ -545,6 +675,12 @@ They choose the permutations based on Hamming distance, as I mentioned before. I
 30 - Results of JigSaw English
 ==============================
 
+![183.png](./images/183.png)
+![184.png](./images/184.png)
+![185.png](./images/185.png)
+![186.png](./images/186.png)
+![187.png](./images/187.png)
+
 Let's see some of the results. First we'll see some of the subjective or qualitative evaluation. The first image is a query image, as we have seen in our image search section. And then we get the top four similar images which are close to this input image encoding in terms of a certain metric. The first set of results is for AlexNet, which is trained for the image classification task. And the second set of results are shown for AlexNet trained using CFN, the context-free network, with jigsaw transformation.
 
 Let's look into the downstream object classification, object detection and object segmentation using Pascal VOC 2007 dataset. The first row reports the result of complete supervised training on classification, detection and segmentation. If you see references 39, 10 and 30, we have already talked about reference 10, which is unsupervised visual representation learning by context prediction, published in 2015, with context prediction as the pretext learning task.
@@ -555,6 +691,17 @@ The classification accuracy is fifty-five point three, detection is forty-six po
 
 31 - NonParametric Instancelevel Discrimination & Metric learning approach English
 ==================================================================================
+
+![188.png](./images/188.png)
+![189.png](./images/189.png)
+![190.png](./images/190.png)
+![191.png](./images/191.png)
+![192.png](./images/192.png)
+![193.png](./images/193.png)
+![194.png](./images/194.png)
+![195.png](./images/195.png)
+![196.png](./images/196.png)
+![197.png](./images/197.png)
 
 Welcome to the section on unsupervised learning via non-parametric instance discrimination. This paper is published in collaboration with UC Berkeley, Chinese University of Hong Kong and the Amazon Rekognition team in May 2018. This paper introduces multiple seminal ideas which have been carried forward since. One thing to note is the non-parametric instance-level discrimination. If you are thinking, if you can learn without weights or parameters, that is great, right?
 
@@ -577,6 +724,13 @@ Having said that, both of these approaches have their pros and cons. I'll cover 
 32 - NPILD Training Process English
 ===================================
 
+![198.png](./images/198.png)
+![199.png](./images/199.png)
+![200.png](./images/200.png)
+![201.png](./images/201.png)
+![202.png](./images/202.png)
+![203.png](./images/203.png)
+
 Let's understand the approach of NPID, how to train NPID. As usual, you have your image; specifically, the images are taken from CIFAR-10. Let's call this x1. You pass it through ResNet-50 to get your encoding, which is 2048 dimensional. Then you pass it through your projection network, which is 128 dimensional, which is referred to as z, which is the projection of our image. You can say this is v1. Then you normalize this 128 dimensional vector, something like this, v1.
 
 This is L2 normalization, which means the size of this vector is equal to one. Given v1, which is the representation of x1, what we want is v1 to be similar to the representation of x1, nothing else. Let me introduce one more idea, which is the memory bank, which is introduced in this paper. Let's assume we have a memory bank, which is nothing but a NumPy array, as we'll see in the code, which stores the representation of each of these instances in memory.
@@ -588,6 +742,13 @@ And at the same time, the representation v1 should be dissimilar to any other me
 33 - Non Parametric Softmax English
 ===================================
 
+![204.png](./images/204.png)
+![205.png](./images/205.png)
+![206.png](./images/206.png)
+![207.png](./images/207.png)
+![208.png](./images/208.png)
+![209.png](./images/209.png)
+
 Before we talk about non-parametric softmax, let's look into the parametric softmax, which we have established before. In a parametric softmax, we look at how much feature vector v belongs to its class i. Here it is class, not instance. It is governed by these parameters w_i, which measure how well v belongs to class i, divided by how close v is to all the other classes. Now, if you can think of a way to get rid of this W, then you will have a non-parametric softmax. The only thing to remember is we are doing instance discrimination.
 
 So the number of classes is equal to the number of instances, which in case of the ImageNet dataset is one point two million. Let's look into the formulation of non-parametric softmax, which is written here. If you see here, w_i is replaced with something like v_i. Also, we have to remember all the v's are L2 normalized. So what this equation is saying is: what is the probability that feature vector v belongs to the i-th instance, not the class, the i-th instance. It is defined by exponential of the dot product of v and the representation of the i-th instance, divided by the sum of exponentials of the dot product of v and the representation of j, for all j's, which is one point two million.
@@ -598,6 +759,11 @@ So this is our cost function. Now, if you notice, there is only one problem here
 
 34 - Noise contrastive estimation NCE Part 1 English
 ====================================================
+
+![210.png](./images/210.png)
+![211.png](./images/211.png)
+![212.png](./images/212.png)
+![213.png](./images/213.png)
 
 Welcome to noise-contrastive estimation. I have given a link to the paper where the idea was first published, but mind you, the paper is quite mathematical. We have already seen the non-parametric softmax, and our cost function is to minimize the negative of the sum of log likelihood of this non-parametric softmax. Here, only one problem: for each feature vector v, the number of vectors to which v has to contrast is all the training examples, including itself; in the case of ImageNet, that is one point two million.
 
@@ -614,6 +780,11 @@ So now all we need to do is maximize the joint probability distribution over the
 35 - FULL NCE Loss English
 ==========================
 
+![214.png](./images/214.png)
+![215.png](./images/215.png)
+![216.png](./images/216.png)
+![217.png](./images/217.png)
+
 Finally, let's look into the NCE loss in one slide. So our objective is to maximize this joint probability distribution over the whole training dataset. Here, v_theta is nothing but the representation which is coming out for the image from the neural network, and the parameters of the neural network are governed by theta. This boils down to minimizing the sum of negative log likelihood over the whole dataset, which is our cost function. Individually, the probability of belonging to the instance i is governed by this equation, where the memory representation and the representation of v are contrasted together.
 
 So if we want to maximize the joint probability over the whole training dataset, it boils down to minimizing this negative log likelihood, which is our final NCE loss. For those who look into this particular paper, the NCE loss might look a little different, but we'll be continuing with this version in upcoming sections as well. Also, in the paper they have done something called proximal regularization for smoother training. That's all about NCE.
@@ -622,6 +793,13 @@ Let's summarize NPID in the next video.
 
 36 - NPILD Put it all together English
 ======================================
+
+![218.png](./images/218.png)
+![219.png](./images/219.png)
+![220.png](./images/220.png)
+![221.png](./images/221.png)
+![222.png](./images/222.png)
+![223.png](./images/223.png)
 
 Let's put all the things together in this slide. So you have your training images, which go through the network; we get the feature vector representations, which are L2 normalized. We have a memory bank of size one point two million. Once we get v1, it should be similar to the memory representation of v1, m1. Then we go for the noise-contrastive approach with a batch of negatives of size four thousand ninety-six, and contrast v1 with all these negatives, which makes the probability of belonging to the instance simplified to the below formulation; computationally
 
@@ -636,6 +814,13 @@ This is the original repo I have kept here. The implementation is also available
 37 - NPILD Result English
 =========================
 
+![224.png](./images/224.png)
+![225.png](./images/225.png)
+![226.png](./images/226.png)
+![227.png](./images/227.png)
+![228.png](./images/228.png)
+![229.png](./images/229.png)
+
 Let's see the results of non-parametric instance discrimination. If you see here, the table is taken from the paper. They evaluate on ImageNet classification and measure the top-1 accuracy on several networks, including AlexNet, VGG-16, ResNet-18 and ResNet-50. What they have done: they take the intermediate layers and put a linear SVM on top of it, and measure the top-1 classification accuracy, which is mentioned in the corresponding columns. If you see here, as we go deeper into the network, the top-1 classification accuracy increases, which is not the case in other unsupervised visual representation learning, for example jigsaw, which we have seen before, and one more worth mentioning, split-brain, which is a great idea in visual representation.
 
 One thing to notice here is this kNN column. If you are thinking how to do classification with nearest neighbor: given an image as a query, you can find the top-1 neighbor of that image and use the class of that image as the correct label. If you see ResNet-50, the top-1 classification accuracy using the kNN method on the 128 dimensional projection layer is forty-six point five percent, which is much more superior than any other pre-existing unsupervised learning method.
@@ -644,6 +829,8 @@ They've also tested their network for generalization on other datasets, for exam
 
 38 - Non Parametric Softmax CrossEntropy Code English
 =====================================================
+
+See the code [here](./11.ipynb)
 
 Welcome to the code of non-parametric softmax with the torch cross-entropy function. As usual, we'll mount the drive and import torch, functional, torch.nn, NumPy and random. We get the device, either GPU or CPU. We import CrossEntropyLoss from the torch.nn package. Cross-entropy loss looks like this, where we need the label for the individual instance x, and the loss is calculated by this formula, where this exponential governs the probability that x belongs to a particular class.
 
@@ -666,6 +853,23 @@ If we execute this, the loss for the zeroth training example, what we get here w
 39 - SelfSupervised Learning of PretextInvariant Representations PEARL Part 1 English
 =====================================================================================
 
+![230.png](./images/230.png)
+![231.png](./images/231.png)
+![232.png](./images/232.png)
+![233.png](./images/233.png)
+![234.png](./images/234.png)
+![235.png](./images/235.png)
+![236.png](./images/236.png)
+![237.png](./images/237.png)
+![238.png](./images/238.png)
+![239.png](./images/239.png)
+![240.png](./images/240.png)
+![241.png](./images/241.png)
+![242.png](./images/242.png)
+![243.png](./images/243.png)
+![244.png](./images/244.png)
+![245.png](./images/245.png)
+
 Welcome to the section on self-supervised learning of pretext-invariant representations, PIRL, also from Facebook AI Research, in December 2019. This is a seminal paper in the area of self-supervised learning or unsupervised representation learning. As you can see here in the slide, table one is taken from the results section of the paper, which reports the performance of the object detection task on Pascal VOC 2007 dataset. PIRL outperforms all the other existing unsupervised learning techniques, as well as sets a new benchmark by beating supervised learning techniques for the object detection
 
 downstream task. We'll look into the results in more detail in upcoming videos. Why is PIRL exciting? We have already seen unsupervised visual representation learning by context prediction and unsupervised visual representation learning by solving jigsaw puzzles. In all of these previous unsupervised visual representation learning methods, the standard pretext task involves, given a transformation of the image, you want to predict certain properties of that transformation.
@@ -679,6 +883,16 @@ We'll see some of them in the results section. Point four: PIRL outperforms supe
 40 - PEARL Overview Part 2 English
 ==================================
 
+![246.png](./images/246.png)
+![247.png](./images/247.png)
+![248.png](./images/248.png)
+![249.png](./images/249.png)
+![250.png](./images/250.png)
+![251.png](./images/251.png)
+![252.png](./images/252.png)
+![253.png](./images/253.png)
+![254.png](./images/254.png)
+
 Welcome to PIRL. Here we'll look into the details of the training process and the loss, which is very similar to what we have seen in our last section on non-parametric instance discrimination. As usual, given an input image I, we pass it through ResNet-50; we get v_I, 2048 dimensional, which we pass through a projection network. Here in the paper, they refer to passing it through a projection network as f of v_I, which is just applying a non-linear function on v_I and getting a 128 dimensional vector, which we then normalize. In the same way, we have the jigsaw transformation of
 
 I. Just a note: here there are only three images shown, but there are nine patches. As a matter of fact, the jigsaw transformation is the same as what we have seen in Jigsaw. The total nine patches are fed to the same network; these are shared weights, the same ResNet-50. We get the feature vector representations of the transformation, which are 2048 dimensional. Now the projection layer, where we have nine independent linear layers, all of which are 128 dimensional. As we'll see in the code, it is a linear layer which is 2048 cross 128. All the independent patches pass through these nine different layers. We get nine 128 dimensional vectors here, which we concatenate, which will result in a one one five two dimensional vector here, which is referred to as v_I_t, the representation of the transformed image. It is referred to as a function f, which is the nonlinear transformation on this vector. Then we have one more linear layer, which is again 128 dimensional.
@@ -689,6 +903,19 @@ Just remember this f, which is the transformation of the original image, and g, 
 
 41 - PEARL Loss English
 =======================
+
+![255.png](./images/255.png)
+![256.png](./images/256.png)
+![257.png](./images/257.png)
+![258.png](./images/258.png)
+![259.png](./images/259.png)
+![260.png](./images/260.png)
+![261.png](./images/261.png)
+![262.png](./images/262.png)
+![263.png](./images/263.png)
+![264.png](./images/264.png)
+![265.png](./images/265.png)
+![266.png](./images/266.png)
 
 Let's see how to calculate the loss for PIRL as well as how to train. As usual, you have your untransformed image I and transformed image I_t, which is a jigsaw transformation. You pass them through the shared network, ResNet-50. You get v_I and v_I_t as intermediate representations, which are passed through the projection network to generate f of v_I and g of v_I_t, for the transformed image. If you recall our last slide, f is different due to the intermediate layers. This is the memory bank.
 
@@ -711,6 +938,17 @@ That's all about the PIRL loss. Let's move into the results first before we see 
 42 - PEARL Results English
 ==========================
 
+![267.png](./images/267.png)
+![268.png](./images/268.png)
+![269.png](./images/269.png)
+![270.png](./images/270.png)
+![271.png](./images/271.png)
+![272.png](./images/272.png)
+![273.png](./images/273.png)
+![274.png](./images/274.png)
+![275.png](./images/275.png)
+![276.png](./images/276.png)
+
 Welcome to the last video in this section on PIRL. We'll see some of the interesting results from PIRL. One of the reasons PIRL was designed is to learn transformation-invariant representations, if you remember. What does that mean? The representation should not vary with the transformation. PIRL compared this with the jigsaw paper, which we have already seen. What PIRL does: it applies various transformations on top of Jigsaw and gets the 128 dimensional L2-normalized feature vector, and then compares it with the untransformed representation of the same image.
 
 This graph shows on the y-axis the portion of the samples that are taken for the comparison. The horizontal axis shows the distance. If you see, at 20 percent of the sample data, the distance is around 0.34 for PIRL, whereas the distance is around two point something for jigsaw, which proves the fact that PIRL is more robust to transformations than jigsaw puzzles. There's something very interesting: they pretrain the backbone with the YFCC dataset and then do the object detection task on Pascal VOC 07 dataset, as well as classification on ImageNet, which is pretty interesting. PIRL used only one million images of YFCC, whereas Jigsaw used a hundred million images, and the ImageNet classification with so much less data is fifty-seven point eight percent, and for Jigsaw it is forty-eight point three. Similarly on Pascal VOC dataset, where the challenge is for object detection, you can see PIRL achieves a mean average precision of seventy-eight point eight percent, which is comparatively higher than all the other existing methods.
@@ -727,6 +965,8 @@ But as you can see, all these unsupervised learning techniques, for example MoCo
 
 43 - NCE & Memory Bank Code English
 ===================================
+
+See the code [here](./12.ipynb)
 
 Welcome to the code of NPID and PIRL. We will not be touching the neural network in this notebook, but we'll set up the same context and we'll see how training works. That's why I named this notebook "working of NPID and PIRL". The reason for doing this: we'll be looking into multiple concepts put together, for example the memory bank, NCE loss, as well as we'll be using the idea we have seen before, the non-parametric softmax implementation using torch cross-entropy. As usual, mount the drive, have the imports, have the device.
 
@@ -759,6 +999,8 @@ That's all about the working of PIRL. Let's see the actual PIRL in action and ho
 44 - Network and Training NPILD & Pearl Code English
 ====================================================
 
+See the code [here](./13.ipynb)
+
 Welcome to the full code of NPID and PIRL. I have kept the paper and the original repo here, from where most of the code has been taken. As usual, mount the drive, we have our imports. We'll be using CelebA, so let's check if we have the data. Now we have our jigsaw loader, and we visualize the jigsaw images. These are some of the jigsaws which should be passed to the CFN. As you can see, some of them are extremely hard. Now, this is our memory bank, as we have seen before.
 
 The only thing is that we can initialize the memory bank with a pretrained ResNet. So if you pass all the images through this ResNet, you take the output, convert it to CPU and then store it in the memory. Then we have the NCE loss, which we have seen before. Let's look into the network. So as usual, we have our pretrained ResNet as a backbone. We take the network up to the L minus one layer, and then we have two linear layers: one is for the original image, if you remember, which is 2048 cross 128 dimensional, and one more layer for the concatenated features to pass through, which is one one five two cross 128 dimensional.
@@ -778,6 +1020,13 @@ Thank you. And that's all for NPID and PIRL.
 45 - SIMCLR Overview English
 ============================
 
+![277.png](./images/277.png)
+![278.png](./images/278.png)
+![279.png](./images/279.png)
+![280.png](./images/280.png)
+![281.png](./images/281.png)
+![282.png](./images/282.png)
+
 Welcome to the section on SimCLR: A Simple Framework for Contrastive Learning of Visual Representations. SimCLR stands for simple contrastive learning. If you notice, in our last section, which is PIRL, there also we were doing contrastive learning, where we try to maximize the agreement between I and I_t, where I is the image and I_t is a transformation of that image. SimCLR is a seminal idea in the area of self-supervised visual representation learning, and most of these ideas are carried forward further in SupCon.
 
 One of the improvements you can think of: SimCLR doesn't use any memory bank. But we know in any kind of contrastive learning, the longer you train and also the larger the batch size, that helps the network to learn robust representations. There are some ablation studies which have been done in this area. We'll see that in the results. These images are taken from the paper, where the paper does an ablation study of different kinds of augmentations and their effect on the performance.
@@ -790,6 +1039,15 @@ So here you need to have a very large amount of memory, which is specifically me
 
 46 - SIMCLR & Multiview Batch English
 =====================================
+
+![283.png](./images/283.png)
+![284.png](./images/284.png)
+![285.png](./images/285.png)
+![286.png](./images/286.png)
+![287.png](./images/287.png)
+![288.png](./images/288.png)
+![289.png](./images/289.png)
+![290.png](./images/290.png)
 
 Before we jump into the algorithm and loss, let's understand what an unsupervised multiview batch is. One thing: SimCLR is still completely unsupervised visual representation learning. This is an example of a multiview batch. For a particular image, we have two augmentations of the image x_i, and with a batch size of 8, we get 16 augmented images. These two transformations are different: one is t and one is t dash, which are taken from a set of transformations, which is represented by T. Don't confuse it with the temperature.
 
@@ -806,6 +1064,12 @@ We'll see the loss in more detail in the next slide.
 47 - SimCLR Algorithm and Loss English
 ======================================
 
+![291.png](./images/291.png)
+![292.png](./images/292.png)
+![293.png](./images/293.png)
+![294.png](./images/294.png)
+![295.png](./images/295.png)
+
 Finally, let's see the loss. We want to minimize the negative log likelihood over the whole dataset. You compute the similarity between z_i and z_j, the exponential of that, divided by tau, divided by the sum of the exponentials of the similarity between z_i and z_k, for k from one to 2N, divided by tau. So basically, rather than one pair, we contrast z_i with every other negative; that is what is mentioned here. We compute this loss not only between i and j, but also between j and i.
 
 This is also something called self-supervised contrastive loss, or self-SupCon. The similarity between z_i and z_j, if they're normalized, is nothing but the dot product, which measures the cosine similarity, and it is simply scaled by tau. The algorithm is very simple: for a batch of N images, and a set of transformations, which are mentioned as T. Then for all these N images, we apply two different augmentations, one is t, one is t dash, applying these transformations,
@@ -817,12 +1081,22 @@ That's all about the algorithm and the loss. Next, let's see the training detail
 48 - Training Details English
 =============================
 
+![296.png](./images/296.png)
+![297.png](./images/297.png)
+![298.png](./images/298.png)
+
 Let's talk about the training details that are mentioned in the paper. Point number one: they don't use any memory bank. They train the network by varying the batch size from 256 to 8192. One thing to note: specifically, with a batch size of 8192, you get 16382 negative examples per positive pair. So you need a very large amount of memory for a very large batch size.
 
 There's a specific optimizer that is being used, which is LARS. This is very useful when you have a very large batch size; you cannot use standard SGD anymore. They train the model using Cloud TPUs, with 32 to 128 cores depending on the batch size. With 128 TPU cores, it takes only one point five hours to train ResNet-50 with a batch size of four zero nine six for 100 epochs. I would recommend you do it on TPUs if you are going for any production-level application. Find out if TPUs are available in your zone from this link, which are available in Google Cloud.
 
 49 - Softmax is invariant under translation Important English
 =============================================================
+
+![299.png](./images/299.png)
+![300.png](./images/300.png)
+![301.png](./images/301.png)
+![302.png](./images/302.png)
+![303.png](./images/303.png)
 
 So before we end this SimCLR section, I want to talk about one more thing, which is: softmax is invariant under translation. This is useful because we'll see this idea being applied in the code of SimCLR and SupCon for numerical stability. So what does that mean? This is our classic softmax, whether these are weights or it could be neural representations, it doesn't matter. This is our traditional softmax. Now, if you translate each of these w_i transpose v by some constant c, as well as for all the w_j transpose v,
 
@@ -832,6 +1106,23 @@ so if you translate like this, the probability of feature vector v belonging to 
 
 50 - Supervised Contrastive Learning English
 ============================================
+
+![304.png](./images/304.png)
+![305.png](./images/305.png)
+![306.png](./images/306.png)
+![307.png](./images/307.png)
+![308.png](./images/308.png)
+![309.png](./images/309.png)
+![310.png](./images/310.png)
+![311.png](./images/311.png)
+![312.png](./images/312.png)
+![313.png](./images/313.png)
+![314.png](./images/314.png)
+![315.png](./images/315.png)
+![316.png](./images/316.png)
+![317.png](./images/317.png)
+![318.png](./images/318.png)
+![319.png](./images/319.png)
 
 Welcome to supervised contrastive learning. This is primarily done by Google Research and published in April 2020. If you understand SimCLR, supervised contrastive learning you can cover very quickly. All of this course talks about unsupervised visual representation learning. This is the only section where, in case you have the semantic labels of the images, you can do contrastive learning in a supervised manner. That's why this is called supervised contrastive learning.
 
@@ -851,6 +1142,8 @@ And now we need to see what this A_i is: A_i is basically everything in the batc
 
 51 - Mocking SimCLRCode English
 ===============================
+
+See the code [here](./14.ipynb)
 
 Before we jump into the code of SimCLR and SupCon, let me give you a little background on how to calculate the dot product in two dimensions. So basically we have to calculate this loss. This is specifically taken from supervised contrastive loss. SimCLR also has the same loss; only you don't have this one divided by P_i, because in SimCLR, for each anchor, there's only one positive, and it doesn't use any label information. So when you calculate z_i dot z_a in a batch,
 
@@ -879,6 +1172,8 @@ Then we have the exponential sum, calculate the log probability, mean log probab
 52 - SimClr and Supervised Contrastive Learning Code English
 ============================================================
 
+See the code [here](./15.ipynb)
+
 Let's look into the code of SupCon and SimCLR. I have included the paper and the original repo. As we have seen, SimCLR loss is the same as the supervised contrastive loss; the only thing that gets added is the cardinality of P_i, where P_i is all the positives with which i is contrasted. So as usual, mount the drive, then let's check if we have the data. Then we do this TwoCropTransform. So the transformation pipeline I'm using is very simple, which is just random resized crop, random horizontal flip, and then convert to tensor.
 
 And I'm not normalizing here, to see the effect of this transform. So all I need to do, as we have discussed, is you have to create this TwoCropTransform class, which takes the transformation that could be applied on the images, and the call is the magic function in Python. So in the call, given an image, it will return two transformations of the same image, which is just calling this transform on the input twice. As we have seen before, we cannot use the PyTorch built-in CelebA, so we have this class, which we have seen before.
@@ -902,6 +1197,17 @@ Thank you.
 53 - Vissl & Albumentations English
 ===================================
 
+![320.png](./images/320.png)
+![321.png](./images/321.png)
+![322.png](./images/322.png)
+![323.png](./images/323.png)
+![324.png](./images/324.png)
+![325.png](./images/325.png)
+![326.png](./images/326.png)
+![327.png](./images/327.png)
+![328.png](./images/328.png)
+![329.png](./images/329.png)
+
 Before we talk about these ideas being applied in the areas of speech and NLP, et cetera, I wanted to talk about one library by Facebook Research, which is called VISSL. As you can see here, this library offers multiple seminal ideas in the area of unsupervised visual representation learning. Let me show you what is in the page. You will see here they have given the code as well as 60-plus pretrained unsupervised model weights. The claim is that you should be able to reproduce the results of some of these ideas:
 
 SimCLR, NPID, PIRL. I think the spelling is wrong here; in the paper it is PIRL. Also ClusterFit, DeepCluster, Jigsaw, RotNet. Also the code supports single-GPU, multi-GPU, as well as multi-node training, as well as large-scale training with very large batch sizes. They have provided ZeRO, FP16, LARC, all these different optimizers. There is one more library I wanted to talk about, especially in terms of data augmentation perspective for visual representation learning, which is called Albumentations.
@@ -914,6 +1220,14 @@ This is an example of keypoint augmentation. That's all I wanted to mention on V
 
 54 - Tips From My Expeience English
 ===================================
+
+![330.png](./images/330.png)
+![331.png](./images/331.png)
+![332.png](./images/332.png)
+![333.png](./images/333.png)
+![334.png](./images/334.png)
+![335.png](./images/335.png)
+![336.png](./images/336.png)
 
 Welcome to the tips and tricks section. I'll try to cover some tips and tricks which I found useful in my long professional career of putting these ideas in production. First, let me cover some of the tricks for triplet networks. A triplet network performs as good as your triplets are. So basically it gives you control for choosing the positives and negatives, not like other approaches like SupCon, SimCLR. So it is very useful in some tasks like fashion, where you want to do some clothing retrieval or street to shop.
 
@@ -932,6 +1246,14 @@ Finally, I would say it's not possible for me to share all the tips and tricks i
 55 - Few More ideas English
 ===========================
 
+![337.png](./images/337.png)
+![338.png](./images/338.png)
+![339.png](./images/339.png)
+![340.png](./images/340.png)
+![341.png](./images/341.png)
+![342.png](./images/342.png)
+![343.png](./images/343.png)
+
 First of all, I'd like to congratulate all of you for completing the course. If you have gone through all the code and you understand all the concepts, you have learned quite a lot. If you are thinking what next, I would say the possibilities are immense, irrespective of the domain you were working on. Before we finish the course, I want to give you a few more interesting ideas. First of all, depending on the domain you're working on, you should definitely try these ideas.
 
 I have personal experience with all of these ideas in building some of the production-level products. And I guarantee you, the results are amazing. You can build applications like image search, which is available in Amazon, or you can build very robust face recognition systems. There are a few papers I could not cover, but you should definitely look into them. One of them is DeepCluster. In this paper, what they do: they get the representation, then cluster it, and try to find the optimal clusters through an iterative process.
@@ -949,6 +1271,23 @@ As we have seen in vision, we also get the projection, which is the representati
 56 - Introduction to DeepFake & Beyond English
 ==============================================
 
+![344.png](./images/344.png)
+![345.png](./images/345.png)
+![346.png](./images/346.png)
+![347.png](./images/347.png)
+![348.png](./images/348.png)
+![349.png](./images/349.png)
+![350.png](./images/350.png)
+![351.png](./images/351.png)
+![352.png](./images/352.png)
+![353.png](./images/353.png)
+![354.png](./images/354.png)
+![355.png](./images/355.png)
+![356.png](./images/356.png)
+![357.png](./images/357.png)
+![358.png](./images/358.png)
+![359.png](./images/359.png)
+
 Welcome to the next part of the course, which primarily includes generative networks as well as variational autoencoders. We'll start with the darker side of generative networks and variational autoencoders, with deepfakes and beyond. I kept the link of the DeepFakes and Beyond survey paper. This survey provides a thorough review of multiple techniques for manipulating face images, including deepfake methods, as well as methods for facial attribute manipulation, et cetera. In this course, we'll talk about multiple methods, including deepfakes, as well as various applications of GANs, as well as we'll talk about controllable generation using GANs, VAEs, etc. This particular survey paper talks about four types of deepfakes. One is entire face synthesis. The second one is identity swap. The third one is attribute manipulation; this can also be achieved by controllable generation using GANs or VAEs. As well, this paper also talks about expression swap. Let's see each of these cases in a little more detail.
 
 So let's first talk about entire face synthesis. As you can understand here, given random noise as an input to a neural network, we are able to achieve face images which are very close to real images. But these images are fake; this person does not exist. So to do this, what you need: you need a GAN or VAE. Sorry, I did not mention that here, but we can also do the same thing with a VAE. You need a bunch of real images, which is really easy to get. You can generate any kind of faces, even with controllable attributes.
@@ -965,6 +1304,44 @@ Before we end this section, please have a look into some deepfake videos, as wel
 
 57 - Generative Vs Discriminative AI With VAE Example will be separate course English
 =====================================================================================
+
+![360.png](./images/360.png)
+![361.png](./images/361.png)
+![362.png](./images/362.png)
+![363.png](./images/363.png)
+![364.png](./images/364.png)
+![365.png](./images/365.png)
+![366.png](./images/366.png)
+![367.png](./images/367.png)
+![368.png](./images/368.png)
+![369.png](./images/369.png)
+![370.png](./images/370.png)
+![371.png](./images/371.png)
+![372.png](./images/372.png)
+![373.png](./images/373.png)
+![374.png](./images/374.png)
+![375.png](./images/375.png)
+![376.png](./images/376.png)
+![377.png](./images/377.png)
+![378.png](./images/378.png)
+![379.png](./images/379.png)
+![380.png](./images/380.png)
+![381.png](./images/381.png)
+![382.png](./images/382.png)
+![383.png](./images/383.png)
+![384.png](./images/384.png)
+![385.png](./images/385.png)
+![386.png](./images/386.png)
+![387.png](./images/387.png)
+![388.png](./images/388.png)
+![389.png](./images/389.png)
+![390.png](./images/390.png)
+![391.png](./images/391.png)
+![392.png](./images/392.png)
+![393.png](./images/393.png)
+![394.png](./images/394.png)
+![395.png](./images/395.png)
+![396.png](./images/396.png)
 
 Before we deep dive into generative networks, let's have a quick understanding of the difference between generative AI and discriminative AI. So here I am taking a subtask from computer vision, which is object detection, which requires you to perform two things: one is object classification, as well as object localization. So given an input image, in this task you need to identify all the objects and the bounding boxes, as well as the class of the bounding box, like this particular green bounding box is a car.
 
