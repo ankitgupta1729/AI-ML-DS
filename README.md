@@ -52,17 +52,17 @@ It is organised into **domain folders**, each holding self-contained, numbered m
 
 ```
 AI-ML-DS/
-├── foundations/            Python, SQL, theory notes
-├── data-engineering/       PySpark, Databricks
-├── machine-learning/       Andrew Ng ML Specialization, AI Nanodegree, time series forecasting
-├── deep-learning/          TensorFlow & PyTorch courses, CNNs, GANs
-├── computer-vision/        OpenCV, SSD, Octave, face recognition, deepfakes, representation learning, speech
+├── foundations/            Python, SQL, theory notes, Python for Data Analysis, OOP
+├── data-engineering/       PySpark, Databricks, ETL pipelines
+├── machine-learning/       Andrew Ng ML Specialization, Raschka, ISLP, AI Nanodegree, time series
+├── deep-learning/          TensorFlow & PyTorch courses, CNNs, GANs, generative deep learning
+├── computer-vision/        OpenCV, SSD, Octave, face recognition, deepfakes, microscopy, speech
 ├── nlp/                    NLP and transformers
 ├── generative-ai/          LLMs, RAG, LangChain, LangGraph, agents, Claude Code
 ├── mlops/                  ML in production, MLflow, CI/CD, Google Cloud
 ├── dev-tools/              Git, Docker, debugging, uv, pipenv, everyday tools
-├── programming-languages/  Go
-├── career/                 Interview prep, blogs, talks, retrospectives
+├── programming-languages/  Go, Prolog
+├── career/                 Interview prep, revision summaries, blogs, talks, retrospectives
 ├── projects/               Standalone utilities and side projects
 ├── resources/              Reference books and links
 ├── docs/                   Repository-level guides (Jupyter kernels, GPU setup)
@@ -91,6 +91,9 @@ Every course module follows the same shape:
 | [`04.Theory`](foundations/04.Theory) | ML, GenAI and Data Engineering theory notes |
 | [`13.Decorators`](foundations/13.Decorators) | A deep dive into Python decorators |
 | [`45.Python-for-Everybody-…`](foundations/45.Python-for-Everybody-University-of-Michigan-Charles-Severance-PhD) | Coursework — Python for Everybody (Univ. of Michigan) |
+| [`77.Python-for-Data-Analysis`](foundations/77.Python-for-Data-Analysis) | Wes McKinney's book chapter by chapter — NumPy, pandas, cleaning, wrangling, plotting, group-by, time series |
+| [`78.Advanced-Python`](foundations/78.Advanced-Python) | Fluent Python — the data model, special methods and sequences |
+| [`79.Python-3-Object-Oriented-Programming`](foundations/79.Python-3-Object-Oriented-Programming) | Dusty Phillips' book — classes, inheritance, exceptions, when to use OOP |
 
 </details>
 
@@ -101,6 +104,8 @@ Every course module follows the same shape:
 | --- | --- |
 | [`02.PySpark`](data-engineering/02.PySpark) | Distributed data processing with Apache Spark |
 | [`14.Databricks`](data-engineering/14.Databricks) | Lakehouse fundamentals and Databricks workflows |
+| [`92.Building-ETL-Pipelines-with-Python`](data-engineering/92.Building-ETL-Pipelines-with-Python) | Packt book — extraction, transformation, loading, pipelines, testing and logging |
+| [`93.PySpark-Tutorial`](data-engineering/93.PySpark-Tutorial) | PySpark DataFrames, missing values, filters, group-by and MLlib |
 
 </details>
 
@@ -119,6 +124,11 @@ Full lecture notes with figures for all three courses of the DeepLearning.AI / S
 | [`68.Mastering-Time-Series-Forecasting-using-Python-in-3-Weeks`](machine-learning/68.Mastering-Time-Series-Forecasting-using-Python-in-3-Weeks) | Time series forecasting — components, regression, decomposition, autoregression, smoothing, ARIMA/SARIMA |
 | [`69.Udemy-Time-Series-Analysis-Real-world-use-cases-in-python`](machine-learning/69.Udemy-Time-Series-Analysis-Real-world-use-cases-in-python) | Time series projects — Bitcoin prices, births and the S&P 500 |
 | [`70.Udemy-Python-for-Time-Series-Data-Analysis-and-Forecasting`](machine-learning/70.Udemy-Python-for-Time-Series-Data-Analysis-and-Forecasting) | Statistics and pandas refreshers, stationarity and seasonality, ARIMA, gold-price forecasting |
+| [`80.Python-Machine-Learning-Sebastian-Raschka`](machine-learning/80.Python-Machine-Learning-Sebastian-Raschka) | Sebastian Raschka's book — scikit-learn, preprocessing, evaluation, ensembles, clustering, neural nets in TensorFlow |
+| [`81.ISLP-Introduction-to-Statistical-Learning-with-Python`](machine-learning/81.ISLP-Introduction-to-Statistical-Learning-with-Python) | ISLP labs — regression, classification, resampling, regularisation, trees, SVMs, deep learning |
+| [`82.Debugging-Machine-Learning-Models-with-Python`](machine-learning/82.Debugging-Machine-Learning-Models-with-Python) | Debugging and testing ML code, bias/variance, explainability, fairness, model assertions |
+| [`83.Machine-Learning-Algorithms-from-Scratch`](machine-learning/83.Machine-Learning-Algorithms-from-Scratch) | Linear regression, perceptrons, an MLP and a CNN implemented from scratch with NumPy |
+| [`84.Time-Series-Analysis-Practice`](machine-learning/84.Time-Series-Analysis-Practice) | EDA, moving averages, AR with ACF/PACF and ARIMA on real series |
 
 </details>
 
@@ -138,6 +148,7 @@ Convolutional architectures, transfer learning, GANs, and the TensorBoard workfl
 | [`57.Convolutional-Neural-Networks-with-Pytorch`](deep-learning/57.Convolutional-Neural-Networks-with-Pytorch) | Deep-learning fundamentals and CNNs in PyTorch |
 | [`58.Udemy-PyTorch-Tutorial-…`](deep-learning/58.Udemy-PyTorch-Tutorial-Neural-Networks-&-Deep-Learning-in-Python) | The Python data stack, tensors, ANNs, CNNs and transfer learning |
 | [`59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch`](deep-learning/59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch) | Modern CNN architectures, detection and segmentation |
+| [`85.Generative-Deep-Learning`](deep-learning/85.Generative-Deep-Learning) | David Foster's book — autoencoders, VAEs, GANs, CycleGAN, LSTMs for text and music |
 
 > [!TIP]
 > Modules 51 and 53 ship their TensorBoard run logs. Point TensorBoard at them to replay the
@@ -162,6 +173,7 @@ Classic image processing, detection and recognition, face swapping and deepfakes
 | [`74.Udemy-Computer-Vision-Python-Face-Swap-…`](computer-vision/74.Udemy-Computer-Vision-Python-Face-Swap-%26-Quick-Deepfake-in-Colab) | Landmark-based face swap on images, webcam and video; deepfake animation with the First Order Motion Model in Colab |
 | [`75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake`](computer-vision/75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake) | PyTorch background, Faiss image search, modern augmentation, self-supervised representation learning (Jigsaw, NPID, PIRL, SimCLR, SupCon) |
 | [`76.Udemy-Learn-OpenCV-for-Computer-Vision`](computer-vision/76.Udemy-Learn-OpenCV-for-Computer-Vision) | OpenCV from the ground up — image manipulation and arithmetic, edges, morphology, thresholding, segmentation, features, motion detection, a cartoonify project |
+| [`86.Python-for-Microscopists-DigitalSreeni`](computer-vision/86.Python-for-Microscopists-DigitalSreeni) | DigitalSreeni's tutorials — U-Net and StarDist segmentation, tracking, denoising, YOLO for microscopy (third-party code) |
 
 </details>
 
@@ -178,6 +190,9 @@ Classic image processing, detection and recognition, face swapping and deepfakes
 | [`65.Ultimate-Beginners-Guide-to-NLP`](nlp/65.The-Ultimate-Beginners-Guide-to-Natural-Language-Processing) | POS tagging, lemmatization, stemming, NER, sentiment classification |
 | [`66.Coursera-NLP-Specialization`](nlp/66.Coursera-Natural-Language-Processing-Specialization) | DeepLearning.AI specialization — vector spaces, probabilistic, sequence and attention models |
 | [`67.Linkedin-TensorFlow-Working-with-NLP`](nlp/67.Linkedin-TensorFlow-Working-with-NLP) | Transformers and BERT for NLP with TensorFlow |
+| [`87.NLP-with-PyTorch-OReilly`](nlp/87.NLP-with-PyTorch-OReilly) | O'Reilly — text representations and traditional NLP |
+| [`88.NLP-with-Python-NLTK-OReilly`](nlp/88.NLP-with-Python-NLTK-OReilly) | O'Reilly (NLTK book) — language processing, corpora and lexical resources |
+| [`89.Hugging-Face-Transformers`](nlp/89.Hugging-Face-Transformers) | Hugging Face course — what transformers can do with pipelines |
 
 </details>
 
@@ -200,6 +215,8 @@ Classic image processing, detection and recognition, face swapping and deepfakes
 | [`40.AI-Agent-Course-…-MCP`](generative-ai/40.AI-Agent-Course-Build-a-Language‑Learning-Agent-with-OpenAI-LangGraph-Ollama-MCP) | Language-learning agent: OpenAI + LangGraph + Ollama + MCP |
 | [`46.Udemy-RAG-Fine_Tuning-LLM`](generative-ai/46.Udemy-RAG-Fine_Tuning-LLM) | RAG versus fine-tuning |
 | [`17.OpenCode`](generative-ai/17.OpenCode) | Open-source coding agent experiments |
+| [`90.GenAI-Cohere-LLM-University-and-LLM-Courses`](generative-ai/90.GenAI-Cohere-LLM-University-and-LLM-Courses) | Cohere LLM University — embeddings, classification, chatbots, prompts, semantic search; LLM dialogue summarisation |
+| [`91.LLMs-with-LangChain-and-Hugging-Face`](generative-ai/91.LLMs-with-LangChain-and-Hugging-Face) | Hugging Face and OpenAI models through LangChain |
 
 </details>
 
@@ -230,6 +247,8 @@ Classic image processing, detection and recognition, face swapping and deepfakes
 | [`15.uv_demo`](dev-tools/15.uv_demo) · [`37`](dev-tools/37.Youtube-UV-A-Faster-All-in-One-Package-Manager-to-Replace-Pip-and-Venv) · [`38`](dev-tools/38.Stop-Using-Pip-This-New-Tool-is-100x-Faster-%28UV-Tutorial%29) | `uv` — the fast Python package manager |
 | [`21.pipenv-course`](dev-tools/21.pipenv-course) | Environment management with Pipenv |
 | [`19.Go`](programming-languages/19.Go) · [`41`](programming-languages/41.YouTube-Go-Programming-Full-Course-Tech-with-Tim) · [`42`](programming-languages/42.Learn-Go-With-This-ONE-Project-Tech-with-Tim) | Go programming — course + project work |
+| [`94.GPU-Setup-TensorFlow-and-PyTorch`](dev-tools/94.GPU-Setup-TensorFlow-and-PyTorch) | Checking CUDA/GPU access from TensorFlow and PyTorch |
+| [`95.Prolog-Practice`](programming-languages/95.Prolog-Practice) | Prolog from Bratko's book — facts, rules, recursion |
 
 </details>
 
@@ -242,6 +261,7 @@ Classic image processing, detection and recognition, face swapping and deepfakes
 | [`career/07.Blogs`](career/07.Blogs) | Blog drafts and write-ups |
 | [`career/08.YouTube`](career/08.YouTube) | Notes and code from video tutorials |
 | [`career/16.Improvements`](career/16.Improvements) | Retrospectives and feedback notes |
+| [`career/96.Data-Science-Revision-and-Interview-Questions`](career/96.Data-Science-Revision-and-Interview-Questions) | Personal revision summaries across Python, SQL, ML, NLP, time series, PySpark, ETL, MLOps and GenAI |
 | [`projects/18.Utilities`](projects/18.Utilities) | Standalone scripts — images→PDF, PDF splitter, mailer, chatbots, website, notebook-kernel fixer and a VS Code default-kernel extension |
 | [`resources/`](resources) | Curated PDFs, books and reference links |
 | [`docs/`](docs) | [Jupyter kernels & venvs](docs/JUPYTER-KERNELS.md), [GPU setup guide](docs/guides/GPU-Setup-Guide-macOS-Linux-Windows.pdf) |
@@ -264,6 +284,12 @@ screenshot placed **right next to the sentence it illustrates**.
 > figure captions come from the slide titles (or key phrases of the lecture when a slide has none).
 > The Markdown files themselves are never modified — see
 > [`tools/notes-to-pdf`](tools/notes-to-pdf) for the details and to rebuild.
+
+> [!NOTE]
+> **Notebook courses.** Modules `77`–`95` came from other repositories on this account and live in
+> Jupyter notebooks. Their PDFs are built straight from the notebooks — explanations, code, outputs,
+> plots and typeset maths, in chapter order. Each of these modules has a `SOURCE.md` naming the
+> original repository and commit, and anything left out (datasets, large files, credentials).
 
 <!-- pdf-index:start -->
 #### Foundations

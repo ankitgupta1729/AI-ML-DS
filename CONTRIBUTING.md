@@ -14,15 +14,15 @@ The repository is organised by **domain**, then by **module**:
 | Category | Holds |
 | --- | --- |
 | `foundations/` | Python, SQL, theory notes |
-| `data-engineering/` | PySpark, Databricks |
-| `machine-learning/` | Classical ML courses (Andrew Ng specialization, AI Nanodegree) |
+| `data-engineering/` | PySpark, Databricks, ETL pipelines |
+| `machine-learning/` | Classical ML courses (Andrew Ng specialization, Raschka, ISLP, AI Nanodegree), time series |
 | `deep-learning/` | TensorFlow and PyTorch courses, CNNs, GANs |
 | `computer-vision/` | OpenCV, SSD, Octave, face recognition, deepfakes, representation learning, speech |
 | `nlp/` | NLP — spaCy/NLTK, embeddings, transformers, summarization |
 | `generative-ai/` | LLMs, RAG, LangChain, LangGraph, agents, Claude Code |
 | `mlops/` | ML in production, MLflow, CI/CD, cloud |
 | `dev-tools/` | Git, Docker, debugging, uv, pipenv, everyday tools |
-| `programming-languages/` | Go |
+| `programming-languages/` | Go, Prolog |
 | `career/` | Interview preparation, blogs, talks, retrospectives |
 | `projects/` | Standalone utilities and side projects |
 | `resources/` | Reference books and links |

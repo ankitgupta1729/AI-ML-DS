@@ -19,5 +19,7 @@ LLMs, RAG, LangChain, LangGraph, agents and agentic coding.
 | [`32.Generative-AI-for-Everyone`](32.Generative-AI-for-Everyone) | [Note.md](32.Generative-AI-for-Everyone/Note.md) | [PDF](32.Generative-AI-for-Everyone/pdf/Generative-AI-for-Everyone-Notes.pdf) |
 | [`40.AI-Agent-Course-Build-a-Language‑Learning-Agent-with-OpenAI-LangGraph-Ollama-MCP`](40.AI-Agent-Course-Build-a-Language%E2%80%91Learning-Agent-with-OpenAI-LangGraph-Ollama-MCP) | [Note.md](40.AI-Agent-Course-Build-a-Language%E2%80%91Learning-Agent-with-OpenAI-LangGraph-Ollama-MCP/Note.md) | [PDF](40.AI-Agent-Course-Build-a-Language%E2%80%91Learning-Agent-with-OpenAI-LangGraph-Ollama-MCP/pdf/Language-Learning-AI-Agent-Notes.pdf) |
 | [`46.Udemy-RAG-Fine_Tuning-LLM`](46.Udemy-RAG-Fine_Tuning-LLM) | [Note.md](46.Udemy-RAG-Fine_Tuning-LLM/Note.md) | [PDF](46.Udemy-RAG-Fine_Tuning-LLM/pdf/RAG-and-Fine-Tuning-LLM-Notes.pdf) |
+| [`90.GenAI-Cohere-LLM-University-and-LLM-Courses`](90.GenAI-Cohere-LLM-University-and-LLM-Courses) | [SOURCE.md](90.GenAI-Cohere-LLM-University-and-LLM-Courses/SOURCE.md) · notebooks | — |
+| [`91.LLMs-with-LangChain-and-Hugging-Face`](91.LLMs-with-LangChain-and-Hugging-Face) | [SOURCE.md](91.LLMs-with-LangChain-and-Hugging-Face/SOURCE.md) · notebooks | — |
 
 [← Back to the repository overview](../README.md)

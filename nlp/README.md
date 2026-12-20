@@ -12,5 +12,8 @@ Classic NLP and transformers.
 | [`65.The-Ultimate-Beginners-Guide-to-Natural-Language-Processing`](65.The-Ultimate-Beginners-Guide-to-Natural-Language-Processing) | [note.md](65.The-Ultimate-Beginners-Guide-to-Natural-Language-Processing/note.md) | [PDF](65.The-Ultimate-Beginners-Guide-to-Natural-Language-Processing/pdf/Beginners-Guide-to-NLP-Notes.pdf) |
 | [`66.Coursera-Natural-Language-Processing-Specialization`](66.Coursera-Natural-Language-Processing-Specialization) | [note.md](66.Coursera-Natural-Language-Processing-Specialization/note.md) | [PDF](66.Coursera-Natural-Language-Processing-Specialization/pdf/NLP-Specialization-Notes.pdf) |
 | [`67.Linkedin-TensorFlow-Working-with-NLP`](67.Linkedin-TensorFlow-Working-with-NLP) | [Note.md](67.Linkedin-TensorFlow-Working-with-NLP/Note.md) | [PDF](67.Linkedin-TensorFlow-Working-with-NLP/pdf/TensorFlow-Working-with-NLP-Notes.pdf) |
+| [`87.NLP-with-PyTorch-OReilly`](87.NLP-with-PyTorch-OReilly) | [SOURCE.md](87.NLP-with-PyTorch-OReilly/SOURCE.md) · notebooks | — |
+| [`88.NLP-with-Python-NLTK-OReilly`](88.NLP-with-Python-NLTK-OReilly) | [SOURCE.md](88.NLP-with-Python-NLTK-OReilly/SOURCE.md) · notebooks | — |
+| [`89.Hugging-Face-Transformers`](89.Hugging-Face-Transformers) | [SOURCE.md](89.Hugging-Face-Transformers/SOURCE.md) · notebooks | — |
 
 [← Back to the repository overview](../README.md)
