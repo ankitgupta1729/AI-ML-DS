@@ -20,6 +20,9 @@ MAX_OUT_LINES = 30          # text output kept per cell
 MAX_OUT_CHARS = 4000
 MAX_CODE_LINES = 150        # very long cells (pasted data, generated code) are cut
 ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+# reprs that stand in for something the notebook did not save (interactive plots, widgets)
+PLACEHOLDER = re.compile(r"^\s*(<IPython\.core\.display\.\w+ object>|<Figure size [^>]*>|"
+                         r"<matplotlib\.\w+(\.\w+)* (object )?at 0x[0-9a-f]+>|<Axes: ?>)\s*$")
 H1 = re.compile(r"^\s{0,3}#\s+(.+?)\s*#*\s*$")
 ATTACH = re.compile(r"\]\(\s*<?attachment:([^)>\s]+)>?\s*\)")
 HTML_IMG = re.compile(r"""<img\b[^>]*?\bsrc\s*=\s*["']([^"']+)["'][^>]*>""", re.I)
@@ -137,7 +140,7 @@ def convert(nb_path: str, cache_dir: str) -> tuple[str, str]:
                         parts.append(_text(data["text/markdown"]).strip())
                     elif "text/plain" in data or "text" in data:
                         t = _trim(_text(data.get("text/plain") or data.get("text")), MAX_OUT_LINES, MAX_OUT_CHARS)
-                        if t.strip():
+                        if t.strip() and not PLACEHOLDER.match(t):
                             parts.append(_fence(t, "output"))
                 elif ot in ("error", "pyerr"):
                     ename, evalue = out.get("ename", "Error"), ANSI.sub("", out.get("evalue", ""))
