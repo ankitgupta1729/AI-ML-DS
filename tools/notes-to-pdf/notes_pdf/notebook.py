@@ -37,9 +37,10 @@ def _fence(body: str, lang: str = "") -> str:
 
 
 def _trim(text: str, max_lines: int, max_chars: int) -> str:
-    text = ANSI.sub("", text).replace("\r\n", "\n")
-    text = re.sub(r"[^\n]*\r", "", text)  # progress bars redraw with \r: keep the last state
-    lines = text.rstrip("\n").split("\n")
+    # huge outputs (dumped arrays, logs): look only at what could be shown
+    text = text[:max_chars * 4].replace("\r\n", "\n")
+    # progress bars redraw with \r: keep each line's last state
+    lines = [ANSI.sub("", line.rsplit("\r", 1)[-1]) for line in text.rstrip("\n").split("\n")]
     cut = False
     if len(lines) > max_lines:
         lines = lines[:max_lines]
