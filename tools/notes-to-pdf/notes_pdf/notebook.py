@@ -150,3 +150,19 @@ def convert(nb_path: str, cache_dir: str) -> tuple[str, str]:
     with open(md, "w", encoding="utf-8") as f:
         f.write("\n\n".join(parts) + "\n")
     return md, title
+
+
+TEXT_SPECIAL = re.compile(r"([\\`*_\[\]<>#|~])")
+
+
+def text_to_markdown(txt_path: str, cache_dir: str) -> str:
+    """A plain-text note as Markdown that prints exactly as written (``__init__``, ``*args``, ``#`` …)."""
+    os.makedirs(cache_dir, exist_ok=True)
+    with open(txt_path, encoding="utf-8", errors="replace") as f:
+        lines = f.read().replace("\r\n", "\n").split("\n")
+    out = [TEXT_SPECIAL.sub(r"\\\1", line) for line in lines]
+    key = hashlib.sha1(os.path.abspath(txt_path).encode()).hexdigest()[:12]
+    md = os.path.join(cache_dir, f"{key}-{re.sub(r'[^A-Za-z0-9]+', '-', tidy_name(txt_path))[:60]}.md")
+    with open(md, "w", encoding="utf-8") as f:
+        f.write("\n".join(out))
+    return md

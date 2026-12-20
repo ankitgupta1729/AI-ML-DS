@@ -218,6 +218,8 @@ def build(meta: dict, work: str, img_cache: str) -> list[str]:
                 print(f"  ! notebook skipped {os.path.relpath(s['path'], ROOT)}: {e}", file=sys.stderr)
                 continue
             title = title or nb_title
+        elif path.endswith(".txt"):  # plain text: keep every character as written
+            path = notebook.text_to_markdown(path, os.path.join(work, "notebooks"))
         if title:
             blocks.append(Block("heading", text=title, hkind="part"))
         blocks.extend(parse(path))

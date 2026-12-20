@@ -67,7 +67,8 @@ def clean_heading(text: str) -> str:
 
 def _highlight(code: str, lang: str, _attrs) -> str:
     try:
-        lexer = get_lexer_by_name(lang) if lang else guess_lexer(code)
+        # notebook output is shown as plain text (pygments' "output" lexer shades every line)
+        lexer = TextLexer() if lang == "output" else (get_lexer_by_name(lang) if lang else guess_lexer(code))
         if not lang and lexer.name in ("Text only", "ABAP", "Tera Term macro"):
             lexer = TextLexer()
     except Exception:
