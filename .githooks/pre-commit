@@ -1,0 +1,18 @@
+#!/bin/sh
+# Keep every committed notebook on the single repo kernel "ai-ml-ds" (root .venv from pyproject.toml).
+# VS Code sometimes saves notebooks with kernelspec "python3" (= Anaconda on this machine); this fixes
+# the staged ones before they are committed. Enabled with: git config core.hooksPath .githooks
+root=$(git rev-parse --show-toplevel)
+py="$root/.venv/bin/python"; [ -x "$py" ] || py=python3
+
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.ipynb')
+[ -z "$files" ] && exit 0
+
+echo "$files" | while IFS= read -r f; do
+  [ -f "$root/$f" ] || continue
+  out=$("$py" "$root/18.Utilities/fix_kernelspec.py" "$root/$f" 2>&1)
+  case "$out" in
+    *fixed*) git add -- "$root/$f"; echo "pre-commit: set kernel to ai-ml-ds in $f" ;;
+  esac
+done
+exit 0

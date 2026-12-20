@@ -1,0 +1,32 @@
+{
+    "name": "workspace-default-kernel",
+    "displayName": "Workspace Default Kernel",
+    "description": "Automatically selects a configured Jupyter kernel for notebooks in a workspace, so Run All works on new notebooks.",
+    "version": "0.1.0",
+    "publisher": "local",
+    "license": "MIT",
+    "engines": { "vscode": "^1.90.0" },
+    "categories": ["Notebooks"],
+    "main": "./extension.js",
+    "activationEvents": ["onNotebook:jupyter-notebook"],
+    "extensionDependencies": ["ms-toolsai.jupyter"],
+    "contributes": {
+        "configuration": {
+            "title": "Workspace Default Kernel",
+            "properties": {
+                "workspaceDefaultKernel.kernelId": {
+                    "type": "string",
+                    "default": "",
+                    "scope": "resource",
+                    "description": "Jupyter kernel connection id to select automatically for notebooks in this workspace. ${workspaceFolder} is replaced with the folder path. Empty = do nothing."
+                },
+                "workspaceDefaultKernel.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "scope": "resource",
+                    "description": "Turn the automatic kernel selection on or off."
+                }
+            }
+        }
+    }
+}
