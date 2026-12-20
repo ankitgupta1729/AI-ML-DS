@@ -60,6 +60,7 @@ LAYOUT='
 73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition|computer-vision
 74.Udemy-Computer-Vision-Python-Face-Swap-&-Quick-Deepfake-in-Colab|computer-vision
 75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake|computer-vision
+76.Udemy-Learn-OpenCV-for-Computer-Vision|computer-vision
 deep-learning/71.Udemy-Deep-Learning-and-Computer-Vision-A-Z™-OpenCV,-SSD-&-GANs|computer-vision
 deep-learning/72.Fundamentals-of-Computer-Vision-2025|computer-vision
 deep-learning/73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition|computer-vision

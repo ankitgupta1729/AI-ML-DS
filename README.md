@@ -161,6 +161,7 @@ Classic image processing, detection and recognition, face swapping and deepfakes
 | [`73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition`](computer-vision/73.Edureka-AI-Applications-Computer-Vision-And-Speech-Recognition) | OpenCV image and video processing, face detection and recognition, speech and audio analysis |
 | [`74.Udemy-Computer-Vision-Python-Face-Swap-…`](computer-vision/74.Udemy-Computer-Vision-Python-Face-Swap-%26-Quick-Deepfake-in-Colab) | Landmark-based face swap on images, webcam and video; deepfake animation with the First Order Motion Model in Colab |
 | [`75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake`](computer-vision/75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake) | PyTorch background, Faiss image search, modern augmentation, self-supervised representation learning (Jigsaw, NPID, PIRL, SimCLR, SupCon) |
+| [`76.Udemy-Learn-OpenCV-for-Computer-Vision`](computer-vision/76.Udemy-Learn-OpenCV-for-Computer-Vision) | OpenCV from the ground up — image manipulation and arithmetic, edges, morphology, thresholding, segmentation, features, motion detection, a cartoonify project |
 
 </details>
 
@@ -241,7 +242,7 @@ Classic image processing, detection and recognition, face swapping and deepfakes
 | [`career/07.Blogs`](career/07.Blogs) | Blog drafts and write-ups |
 | [`career/08.YouTube`](career/08.YouTube) | Notes and code from video tutorials |
 | [`career/16.Improvements`](career/16.Improvements) | Retrospectives and feedback notes |
-| [`projects/18.Utilities`](projects/18.Utilities) | Standalone scripts — images→PDF, PDF splitter, mailer, chatbots, website |
+| [`projects/18.Utilities`](projects/18.Utilities) | Standalone scripts — images→PDF, PDF splitter, mailer, chatbots, website, notebook-kernel fixer and a VS Code default-kernel extension |
 | [`resources/`](resources) | Curated PDFs, books and reference links |
 | [`docs/`](docs) | [Jupyter kernels & venvs](docs/JUPYTER-KERNELS.md), [GPU setup guide](docs/guides/GPU-Setup-Guide-macOS-Linux-Windows.pdf) |
 

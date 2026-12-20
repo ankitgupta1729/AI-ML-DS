@@ -23,6 +23,13 @@
           "/usr/local/bin/python3.10",
           "/Users/ankit/Desktop/Madrigal/notebooks/local/.venv"
      ],
+     // Auto-select the "ai-ml-ds" kernel for every notebook in this repo, including
+     // brand-new ones, so "Run All" works without picking a kernel first. Needs the
+     // local extension in projects/18.Utilities/vscode-default-kernel (build_vsix.py --install).
+     // The id is the Jupyter extension's id for the ai-ml-ds kernelspec (not the
+     // ".venv" Python-environment entry, which would write "python3" into the
+     // notebook metadata). It changes only if ~/Library/Jupyter/kernels/ai-ml-ds/kernel.json changes.
+     "workspaceDefaultKernel.kernelId": ".undefined.-xfrozen_modules=off.${workspaceFolder}/.venv/python.${workspaceFolder}/.venv/python.-xfrozen_modules=off#-m#ipykernel_launcher",
      "code-runner.runInTerminal": true,
      "code-runner.fileDirectoryAsCwd": true,
      "python.terminal.activateEnvironment": false,
