@@ -72,6 +72,26 @@ Add an entry to [`catalog.json`](catalog.json):
 
 `module` is the folder name (the tool finds it inside any category folder);
 `sources` (a list of `{path, title}`) combines several notes into one PDF.
+
+### Courses made of notebooks
+
+For a course that lives in Jupyter notebooks rather than a `Note.md`, list glob patterns
+(relative to the module, `**` allowed) under `notebooks` instead of `source`:
+
+```json
+{"module": "81.ISLP-Introduction-to-Statistical-Learning-with-Python", "notebooks": ["Chapter_*.ipynb"],
+ "category": "ml", "file": "ISLP-Notes", "title": "An Introduction to Statistical Learning with Python",
+ "short": "ISLP", "provider": "Book · …", "subtitle": "…"}
+```
+
+Patterns are expanded in the order given, and the files each one matches in natural order
+(`2.ipynb` before `10.ipynb`); `.ipynb_checkpoints` are ignored. Each notebook becomes a part of
+the PDF, titled by its first `#` heading (else its file name). `notes_pdf/notebook.py` reads the
+notebook (never writes it) and produces Markdown in the build cache: Markdown cells as written,
+code cells as highlighted Python, text output in a lighter *output* block (long output trimmed),
+and figures from cell outputs and attachments as images. Screenshot realignment is skipped for
+notebooks, and TeX in Markdown cells (`$…$`, `$$…$$`, `\[…\]`) is typeset with KaTeX; without
+`npm install` the maths is printed as TeX instead.
 Repository docs use `"path"` (relative to the repo root) and `"out_dir"`
 instead of `module`/`source` — that is how `docs/AGENTS.pdf` is built.
 
@@ -82,6 +102,7 @@ instead of `module`/`source` — that is how `docs/AGENTS.pdf` is built.
 | `build.py` | CLI: catalog → PDFs |
 | `catalog.json` | Which notes to build, titles and categories |
 | `notes_pdf/parse.py` | Markdown → typed blocks |
+| `notes_pdf/notebook.py` | Jupyter notebook → Markdown + figures (for notebook courses) |
 | `notes_pdf/ocr.py` | Tesseract OCR with a content-hash cache |
 | `notes_pdf/align.py` | Screenshot ↔ transcript alignment |
 | `notes_pdf/titles.py` | Lecture and figure titles (slide OCR, key phrases) |

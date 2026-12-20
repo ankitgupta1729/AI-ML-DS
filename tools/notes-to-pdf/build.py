@@ -10,6 +10,7 @@ The Markdown sources are only read, never written. See README.md for details.
 from __future__ import annotations
 
 import argparse
+import glob
 import json
 import os
 import re
@@ -25,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 
-from notes_pdf import images, ocr  # noqa: E402
+from notes_pdf import images, notebook, ocr  # noqa: E402
 from notes_pdf.align import is_transcript_doc, realign  # noqa: E402
 from notes_pdf.parse import Block, parse  # noqa: E402
 from notes_pdf.render import Renderer  # noqa: E402
@@ -72,16 +73,27 @@ def load_catalog() -> list[dict]:
         if module not in mods:
             print(f"! module not found: {module}", file=sys.stderr)
             continue
-        sources = entry.get("sources") or [{"path": entry["source"]}]
-        for s in sources:
-            s["path"] = os.path.join(mods[module], s["path"])
+        if "notebooks" in entry:  # glob patterns, relative to the module, in natural order
+            sources = []
+            for pat in entry["notebooks"]:
+                hits = glob.glob(os.path.join(glob.escape(mods[module]), pat), recursive=True)
+                hits = [h for h in hits if ".ipynb_checkpoints" not in h and h not in
+                        {s["path"] for s in sources}]
+                sources += [{"path": h} for h in sorted(hits, key=natural_key)]
+            if not sources:
+                print(f"! no notebooks matched in {module}", file=sys.stderr)
+                continue
+        else:
+            sources = entry.get("sources") or [{"path": entry["source"]}]
+            for s in sources:
+                s["path"] = os.path.join(mods[module], s["path"])
         missing = [s["path"] for s in sources if not os.path.exists(s["path"])]
         if missing:
             print(f"! note not found: {missing}", file=sys.stderr)
             continue
         src = sources[0]["path"]
         meta = dict(cat["categories"][entry["category"]])
-        meta.update({k: v for k, v in entry.items() if k not in ("module", "source", "sources")})
+        meta.update({k: v for k, v in entry.items() if k not in ("module", "source", "sources", "notebooks")})
         meta["sources"] = sources
         meta["category"] = cat["categories"][entry["category"]]["label"]
         meta["category_key"] = entry["category"]
@@ -90,9 +102,17 @@ def load_catalog() -> list[dict]:
         meta["src"] = src
         meta["module"] = module
         meta["module_dir"] = mods[module]
-        meta["out_dir"] = os.path.join(mods[module] if len(sources) > 1 else os.path.dirname(src), "pdf")
+        meta["out_dir"] = os.path.join(mods[module] if len(sources) > 1 or "notebooks" in entry
+                                       else os.path.dirname(src), "pdf")
+        meta["notebook_doc"] = any(s["path"].endswith(".ipynb") for s in sources)
+        meta.setdefault("math", meta["notebook_doc"])
         jobs.append(meta)
     return jobs
+
+
+def natural_key(path: str) -> list:
+    """'2.ipynb' before '10.ipynb', folder by folder."""
+    return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", path)]
 
 
 def split_volumes(blocks: list[Block], size_of) -> list[list[Block]]:
@@ -188,11 +208,20 @@ def build(meta: dict, work: str, img_cache: str) -> list[str]:
     src = meta["src"]
     blocks = []
     for s in meta["sources"]:
-        if s.get("title"):
-            blocks.append(Block("heading", text=s["title"], hkind="part"))
-        blocks.extend(parse(s["path"]))
+        path, title = s["path"], s.get("title")
+        if path.endswith(".ipynb"):
+            try:
+                path, nb_title = notebook.convert(path, os.path.join(work, "notebooks"))
+            except (ValueError, KeyError, OSError) as e:
+                print(f"  ! notebook skipped {os.path.relpath(s['path'], ROOT)}: {e}", file=sys.stderr)
+                continue
+            title = title or nb_title
+        if title:
+            blocks.append(Block("heading", text=title, hkind="part"))
+        blocks.extend(parse(path))
     blocks = tidy_headings(blocks)
-    transcript = is_transcript_doc(blocks)
+    # notebook figures are plots placed where they were produced, never screenshot runs
+    transcript = not meta.get("notebook_doc") and is_transcript_doc(blocks)
     meta["transcript"] = transcript
     if transcript:
         ocr.warm([b.src for b in blocks if b.kind == "img" and b.src])

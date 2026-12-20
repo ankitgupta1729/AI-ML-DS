@@ -3,8 +3,11 @@ from __future__ import annotations
 
 import datetime as _dt
 import html
+import json
 import os
 import re
+import subprocess
+import sys
 
 from markdown_it import MarkdownIt
 from mdit_py_plugins.tasklists import tasklists_plugin
@@ -18,6 +21,11 @@ from .titles import title_case
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(os.path.dirname(HERE), "fonts")
+NODE_MODULES = os.path.join(os.path.dirname(HERE), "node_modules")
+# TeX in notebook Markdown cells: $$display$$ (or \[...\]) and $inline$ ($5 prices are left alone)
+MATH = re.compile(r"\$\$(?P<d>.+?)\$\$|\\\[(?P<b>.+?)\\\]"
+                  r"|(?<![\\$\w])\$(?=\S)(?P<i>[^$\n]+?)(?<=\S)\$(?![\w$])", re.S)
+MATH_KEY = "\ue000MATH{}\ue001"
 FONT_FACES = [  # family, file, weight, style
     ("NP Sans", "Inter-Regular", 400, "normal"), ("NP Sans", "Inter-Medium", 500, "normal"),
     ("NP Sans", "Inter-SemiBold", 600, "normal"), ("NP Sans", "Inter-Bold", 700, "normal"),
@@ -87,6 +95,7 @@ class Renderer:
         self.sec_fig = 0
         self.n_figures = 0
         self._ids = 0
+        self.math: list[tuple[str, bool]] | None = [] if meta.get("math") else None
 
     # ----- heading levels -------------------------------------------------
     def plan_levels(self, blocks: list[Block]) -> dict[str, int]:
@@ -205,7 +214,35 @@ class Renderer:
             return "".join(self._md_block(c) for c in chunks)
         return self._md_block(text, b.extra.get("base"))
 
+    def _protect_math(self, text: str) -> str:
+        """Swap TeX for placeholders so Markdown leaves it alone; KaTeX renders it in ``body``."""
+        if self.math is None or "$" not in text and "\\[" not in text:
+            return text
+
+        def keep(m):
+            tex, display = (m.group("d"), True) if m.group("d") is not None else \
+                ((m.group("b"), True) if m.group("b") is not None else (m.group("i"), False))
+            self.math.append((tex.strip(), display))
+            key = MATH_KEY.format(len(self.math) - 1)
+            return f"\n\n{key}\n\n" if display else key
+        return MATH.sub(keep, text)
+
+    def _render_math(self, out: str) -> str:
+        if not self.math:
+            return out
+        res = subprocess.run(["node", os.path.join(os.path.dirname(HERE), "katex_render.js")],
+                             input=json.dumps(self.math), capture_output=True, text=True,
+                             cwd=os.path.dirname(HERE))
+        if res.returncode:  # KaTeX missing: show the TeX as written rather than fail the build
+            sys.stderr.write("  ! KaTeX unavailable (npm install in tools/notes-to-pdf); maths left as TeX\n")
+            htmls = [html.escape(f"$${t}$$" if d else f"${t}$") for t, d in self.math]
+        else:
+            htmls = json.loads(res.stdout)
+        out = re.sub(r"<p>\s*\ue000MATH(\d+)\ue001\s*</p>", lambda m: f'<div class="math">{htmls[int(m.group(1))]}</div>', out)
+        return re.sub(r"\ue000MATH(\d+)\ue001", lambda m: htmls[int(m.group(1))], out)
+
     def _md_block(self, text: str, base: str | None = None) -> str:
+        text = self._protect_math(text)
         # images embedded inside prose (hand-placed) keep their position
         def sub(m):
             src = resolve_path(base or self.base, m.group("src"))
@@ -241,7 +278,7 @@ class Renderer:
                 parts.append(self.paragraph(b))
             else:
                 parts.append(self._md_block(b.text, b.extra.get("base")))
-        return "\n".join(p for p in parts if p)
+        return self._render_math("\n".join(p for p in parts if p))
 
     def toc_html(self, page_of: dict[str, int] | None) -> str:
         top = min((lv for lv, *_ in self.toc), default=1)
@@ -300,6 +337,11 @@ class Renderer:
     def document(self, body: str, page_of=None, pages=None) -> str:
         css = open(os.path.join(HERE, "style.css"), encoding="utf-8").read()
         pyg = HtmlFormatter(style="friendly").get_style_defs(".highlight, pre code")
+        kcss = os.path.join(NODE_MODULES, "katex", "dist", "katex.min.css")
+        if self.meta.get("math") and os.path.exists(kcss):
+            fonts = "file://" + os.path.join(os.path.realpath(os.path.dirname(kcss)), "fonts/")
+            pyg += "\n" + open(kcss, encoding="utf-8").read().replace("url(fonts/", f"url({fonts}")
+            pyg += "\n.katex{font-size:1.04em}.math{margin:2mm 0 3mm;overflow:hidden}"
         accent = self.meta.get("accent", "#4f46e5")
         css_str = lambda t: t.replace("\\", "\\\\").replace('"', '\\"')  # inside <style>: no HTML escaping
         short = css_str(self.meta.get("short", self.meta["title"]))
