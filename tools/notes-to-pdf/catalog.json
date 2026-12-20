@@ -288,7 +288,7 @@
      "file": "Generative-Deep-Learning-Notes", "title": "Generative Deep Learning",
      "short": "Generative Deep Learning", "provider": "Book · David Foster",
      "subtitle": "Autoencoders, VAEs, GANs and WGANs, CycleGAN, LSTMs for text and music, MuseGAN and positional encoding in Keras"},
-    {"module": "86.Python-for-Microscopists-DigitalSreeni", "notebooks": ["python_for_microscopists-master/*.ipynb", "*.ipynb"], "category": "cv",
+    {"module": "86.Python-for-Microscopists-DigitalSreeni", "notebooks": ["python_for_microscopists-master/*.ipynb"], "category": "cv",
      "file": "Python-for-Microscopists-Notes", "title": "Python for Microscopists",
      "short": "Python for Microscopists", "provider": "YouTube · DigitalSreeni",
      "subtitle": "Image segmentation with U-Net and StarDist, particle tracking, denoising, optimisation algorithms and YOLO for microscopy images"},

@@ -238,7 +238,8 @@ class Renderer:
             htmls = [html.escape(f"$${t}$$" if d else f"${t}$") for t, d in self.math]
         else:
             htmls = json.loads(res.stdout)
-        out = re.sub(r"<p>\s*\ue000MATH(\d+)\ue001\s*</p>", lambda m: f'<div class="math">{htmls[int(m.group(1))]}</div>', out)
+        out = re.sub(r"<p>\s*\ue000MATH(\d+)\ue001\s*</p>",
+                     lambda m: f'<div class="math">{htmls[int(m.group(1))]}</div>', out)
         return re.sub(r"\ue000MATH(\d+)\ue001", lambda m: htmls[int(m.group(1))], out)
 
     def _md_block(self, text: str, base: str | None = None) -> str:

@@ -50,6 +50,24 @@ def exists(path: str, known: set[str]) -> bool:
     return rel in known or os.path.exists(path)
 
 
+def glob_regex(pat: str) -> str:
+    """A glob as build.py expands it ('**/' = any folders, '*' and '?' within one name, [..] sets)."""
+    out, i = "", 0
+    while i < len(pat):
+        if pat.startswith("**/", i):
+            out, i = out + "(?:.*/)?", i + 3
+        elif pat[i] == "*":
+            out, i = out + "[^/]*", i + 1
+        elif pat[i] == "?":
+            out, i = out + "[^/]", i + 1
+        elif pat[i] == "[" and "]" in pat[i + 1:]:
+            j = pat.index("]", i + 1)
+            out, i = out + pat[i:j + 1], j + 1
+        else:
+            out, i = out + re.escape(pat[i]), i + 1
+    return out
+
+
 def check_catalog(known: set[str]) -> int:
     with open(os.path.join(ROOT, "tools", "notes-to-pdf", "catalog.json"), encoding="utf-8") as f:
         cat = json.load(f)
@@ -69,7 +87,17 @@ def check_catalog(known: set[str]) -> int:
             print(f"catalog: module not found -> {e['module']}")
             bad += 1
             continue
-        for s in e.get("sources") or [{"path": e["source"]}]:
+        if "notebooks" in e:  # glob patterns: each must match at least one tracked notebook
+            base = modules[e["module"]] + "/"
+            for pat in e["notebooks"]:
+                rx = re.compile("^" + re.escape(base) + glob_regex(pat) + "$")
+                if not any(rx.match(k) for k in known if k.endswith(".ipynb")):
+                    print(f"catalog: no notebook matches -> {e['module']}/{pat}")
+                    bad += 1
+            sources = []
+        else:
+            sources = e.get("sources") or [{"path": e["source"]}]
+        for s in sources:
             if f"{modules[e['module']]}/{s['path']}" not in known:
                 print(f"catalog: note not found -> {e['module']}/{s['path']}")
                 bad += 1
