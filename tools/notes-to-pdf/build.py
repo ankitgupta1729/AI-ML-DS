@@ -34,6 +34,8 @@ from notes_pdf.titles import annotate, tidy_headings  # noqa: E402
 
 # image bytes per volume; PDFs come out ~15% larger, i.e. comfortably under GitHub's 50 MB warning
 MAX_VOLUME_BYTES = 38 * 1000 * 1000
+# notebook courses carry many small plots and long highlighted code, which cost more PDF per image byte
+NOTEBOOK_VOLUME_BYTES = 26 * 1000 * 1000
 MODULE_DIR = re.compile(r"^\d{2}\.")
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "AI-ML-DS", "__pycache__", "50.Andrew-Ng-Course-Material"}
 
@@ -115,7 +117,7 @@ def natural_key(path: str) -> list:
     return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", path)]
 
 
-def split_volumes(blocks: list[Block], size_of) -> list[list[Block]]:
+def split_volumes(blocks: list[Block], size_of, budget: int = MAX_VOLUME_BYTES) -> list[list[Block]]:
     """Cut at top-level sections so each volume's images stay under the size budget."""
     levels = Renderer({"title": ""}, ROOT, lambda p: None).plan_levels(blocks)
     top = next((k for k, lv in levels.items() if lv == 1), None)
@@ -130,7 +132,7 @@ def split_volumes(blocks: list[Block], size_of) -> list[list[Block]]:
     vols, vol, size = [], [], 0
     for sec in sections:
         s = sum(size_of(b) for b in sec)
-        if vol and size + s > MAX_VOLUME_BYTES:
+        if vol and size + s > budget:
             vols.append(vol)
             vol, size = [], 0
         vol.extend(sec)
@@ -251,7 +253,7 @@ def build(meta: dict, work: str, img_cache: str) -> list[str]:
         i = info(b.src) if b.kind == "img" and b.src else None
         return i["bytes"] if i else len(b.text)
 
-    vols = split_volumes(blocks, size_of)
+    vols = split_volumes(blocks, size_of, NOTEBOOK_VOLUME_BYTES if meta.get("notebook_doc") else MAX_VOLUME_BYTES)
     os.makedirs(meta["out_dir"], exist_ok=True)
     stem = meta["file"]
     outputs = []
