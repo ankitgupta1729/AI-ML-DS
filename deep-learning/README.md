@@ -13,6 +13,6 @@ Neural networks, CNNs and GANs with TensorFlow and PyTorch. Courses centred on c
 | [`57.Convolutional-Neural-Networks-with-Pytorch`](57.Convolutional-Neural-Networks-with-Pytorch) | [Note.md](57.Convolutional-Neural-Networks-with-Pytorch/Note.md) | [PDF](57.Convolutional-Neural-Networks-with-Pytorch/pdf/CNNs-with-PyTorch-Notes.pdf) |
 | [`58.Udemy-PyTorch-Tutorial-Neural-Networks-&-Deep-Learning-in-Python`](58.Udemy-PyTorch-Tutorial-Neural-Networks-%26-Deep-Learning-in-Python) | [Note.md](58.Udemy-PyTorch-Tutorial-Neural-Networks-%26-Deep-Learning-in-Python/Note.md) | [PDF](58.Udemy-PyTorch-Tutorial-Neural-Networks-%26-Deep-Learning-in-Python/pdf/PyTorch-Neural-Networks-and-Deep-Learning-Notes.pdf) |
 | [`59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch`](59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch) | [Note.md](59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch/Note.md) | [PDF](59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch/pdf/Modern-Deep-CNNs-with-PyTorch-Notes.pdf) |
-| [`85.Generative-Deep-Learning`](85.Generative-Deep-Learning) | [SOURCE.md](85.Generative-Deep-Learning/SOURCE.md) · notebooks | — |
+| [`85.Generative-Deep-Learning`](85.Generative-Deep-Learning) | [SOURCE.md](85.Generative-Deep-Learning/SOURCE.md) · notebooks | [PDF](85.Generative-Deep-Learning/pdf/Generative-Deep-Learning-Notes.pdf) |
 
 [← Back to the repository overview](../README.md)

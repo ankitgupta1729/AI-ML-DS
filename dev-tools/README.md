@@ -12,6 +12,6 @@ Git, Docker, debugging, uv, pipenv and everyday tools.
 | [`21.pipenv-course`](21.pipenv-course) | [notes.md](21.pipenv-course/notes.md) | [PDF](21.pipenv-course/pdf/Pipenv-Notes.pdf) |
 | [`37.Youtube-UV-A-Faster-All-in-One-Package-Manager-to-Replace-Pip-and-Venv`](37.Youtube-UV-A-Faster-All-in-One-Package-Manager-to-Replace-Pip-and-Venv) | [Note.md](37.Youtube-UV-A-Faster-All-in-One-Package-Manager-to-Replace-Pip-and-Venv/Note.md) | [PDF](37.Youtube-UV-A-Faster-All-in-One-Package-Manager-to-Replace-Pip-and-Venv/pdf/UV-Package-Manager-Notes.pdf) |
 | [`38.Stop-Using-Pip-This-New-Tool-is-100x-Faster-(UV-Tutorial)`](38.Stop-Using-Pip-This-New-Tool-is-100x-Faster-%28UV-Tutorial%29) | [Note.md](38.Stop-Using-Pip-This-New-Tool-is-100x-Faster-%28UV-Tutorial%29/Note.md) | [PDF](38.Stop-Using-Pip-This-New-Tool-is-100x-Faster-%28UV-Tutorial%29/pdf/UV-Tutorial-Notes.pdf) |
-| [`94.GPU-Setup-TensorFlow-and-PyTorch`](94.GPU-Setup-TensorFlow-and-PyTorch) | [SOURCE.md](94.GPU-Setup-TensorFlow-and-PyTorch/SOURCE.md) · notebooks | — |
+| [`94.GPU-Setup-TensorFlow-and-PyTorch`](94.GPU-Setup-TensorFlow-and-PyTorch) | [SOURCE.md](94.GPU-Setup-TensorFlow-and-PyTorch/SOURCE.md) · notebooks | [PDF](94.GPU-Setup-TensorFlow-and-PyTorch/pdf/GPU-Setup-Notes.pdf) |
 
 [← Back to the repository overview](../README.md)
