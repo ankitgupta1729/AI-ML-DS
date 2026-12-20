@@ -15,11 +15,13 @@ import hashlib
 import json
 import os
 import re
+import unicodedata
 
 MAX_OUT_LINES = 30          # text output kept per cell
 MAX_OUT_CHARS = 4000
 MAX_CODE_LINES = 150        # very long cells (pasted data, generated code) are cut
-ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+# terminal escapes (colours, cursor moves, OSC titles) and other control characters
+ANSI = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\)|[@-Z\\-_])|[\x00-\x08\x0b-\x1f\x7f]")
 # reprs that stand in for something the notebook did not save (interactive plots, widgets)
 PLACEHOLDER = re.compile(r"^\s*(<IPython\.core\.display\.\w+ object>|<Figure size [^>]*>|"
                          r"<matplotlib\.\w+(\.\w+)* (object )?at 0x[0-9a-f]+>|<Axes: ?>)\s*$")
@@ -151,8 +153,21 @@ def convert(nb_path: str, cache_dir: str) -> tuple[str, str]:
     key = hashlib.sha1(os.path.abspath(nb_path).encode()).hexdigest()[:12]
     md = os.path.join(cache_dir, f"{key}-{re.sub(r'[^A-Za-z0-9]+', '-', tidy_name(nb_path))[:60]}.md")
     with open(md, "w", encoding="utf-8") as f:
-        f.write("\n\n".join(parts) + "\n")
+        f.write(plain_letters("\n\n".join(parts)) + "\n")
     return md, title
+
+
+# 𝑡, 𝛼, 𝐵 … (Mathematical Alphanumeric Symbols, pasted from web pages) are in none of the bundled fonts
+MATH_ALNUM = re.compile("[\U0001D400-\U0001D7FF]")
+
+
+# C0/C1 control characters (stray escapes, mis-decoded bytes) print as boxes from a fallback font
+CONTROL = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
+
+
+def plain_letters(text: str) -> str:
+    text = CONTROL.sub("", text)
+    return MATH_ALNUM.sub(lambda m: unicodedata.normalize("NFKC", m.group(0)), text)
 
 
 TEXT_SPECIAL = re.compile(r"([\\`*_\[\]<>#|~])")
@@ -163,7 +178,7 @@ def text_to_markdown(txt_path: str, cache_dir: str) -> str:
     os.makedirs(cache_dir, exist_ok=True)
     with open(txt_path, encoding="utf-8", errors="replace") as f:
         lines = f.read().replace("\r\n", "\n").split("\n")
-    out = [TEXT_SPECIAL.sub(r"\\\1", line) for line in lines]
+    out = [TEXT_SPECIAL.sub(r"\\\1", plain_letters(ANSI.sub("", line))) for line in lines]
     key = hashlib.sha1(os.path.abspath(txt_path).encode()).hexdigest()[:12]
     md = os.path.join(cache_dir, f"{key}-{re.sub(r'[^A-Za-z0-9]+', '-', tidy_name(txt_path))[:60]}.md")
     with open(md, "w", encoding="utf-8") as f:
