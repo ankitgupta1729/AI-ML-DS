@@ -155,7 +155,7 @@ code { font: 500 8.6pt var(--mono); background: #f1f5f9; padding: .3mm 1.2mm; bo
 pre {
   font: 400 8.1pt/1.5 var(--mono); background: #f8fafc; border: 1px solid var(--hair);
   border-left: 3px solid var(--accent); border-radius: 2mm; padding: 3.5mm 4.5mm;
-  white-space: pre-wrap; word-break: break-word; margin: 0 0 4mm; color: #0f172a;
+  white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; margin: 0 0 4mm; color: #0f172a;
 }
 pre code { background: none; padding: 0; font: inherit; }
 /* IPython syntax (obj?, %magic, !shell) is not Python: don't box it as a syntax error */
@@ -166,6 +166,10 @@ pre:has(> code.language-output) {
   color: #334155; font-size: 7.7pt; margin-top: -2mm;
 }
 
+/* a token longer than the line (######…, a URL, code without spaces) wraps instead of widening
+   the page, which would make Chromium shrink the whole PDF */
+main p, main li, main td, main th, main blockquote, main dd, main dt, main h2, main h3, main h4 { overflow-wrap: anywhere; }
+
 /* ---------- tables ---------- */
 table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font: 8.8pt/1.45 var(--sans); break-inside: auto; }
 thead th { background: var(--soft); color: var(--ink); font-weight: 600; text-align: left; border-bottom: 2px solid var(--accent); }
@@ -173,7 +177,8 @@ th, td { padding: 1.8mm 2.5mm; border-bottom: 1px solid var(--hair); vertical-al
 tr { break-inside: avoid; }
 /* pandas DataFrames from notebooks: compact, numbers aligned, header shaded */
 table.df { width: auto; max-width: 100%; font: 7.6pt/1.35 var(--mono); margin: -1mm 0 4mm; }
-table.df th, table.df td { padding: .9mm 2.2mm; white-space: nowrap; text-align: right; }
+/* cells wrap only when the frame is wider than the page (keeps the page at full size in print) */
+table.df th, table.df td { padding: .9mm 2.2mm; white-space: normal; overflow-wrap: anywhere; text-align: right; }
 table.df thead th { text-align: right; border-bottom: 1.5px solid var(--accent); }
 table.df tbody th { text-align: left; color: #475569; font-weight: 600; background: #f8fafc; }
 table.df tbody tr:nth-child(even) td { background: #fbfcfe; }

@@ -42,6 +42,8 @@ def _fence(body: str, lang: str = "") -> str:
 
 
 # ipython-sql status lines ("* sqlite:///practice.db", "Done.", "3 rows affected.") say nothing in print
+# progress bars (tqdm, Keras, downloads): "config.json: 100%|██████| 570/570 [00:00<00:00, 1.2MB/s]"
+PROGRESS = re.compile(r"\d{1,3}%\|[^|]*\||\d+/\d+ \[[\d:<]+|\[=*>?\.*\] - |\d+(?:\.\d+)?\s?[kMG]?B/s\]")
 SQL_STATUS = re.compile(r"^\s*(?:\*\s+\S+://\S*|Done\.|\d+ rows? affected\.)\s*$")
 
 
@@ -50,7 +52,9 @@ def _trim(text: str, max_lines: int, max_chars: int) -> str:
     text = text[:max_chars * 4].replace("\r\n", "\n")
     # progress bars redraw with \r: keep each line's last state
     lines = [ANSI.sub("", line.rsplit("\r", 1)[-1]) for line in text.rstrip("\n").split("\n")]
-    lines = [ln for ln in lines if not SQL_STATUS.match(ln)]
+    # progress bars go, but a Keras line that reports loss/accuracy is a result worth keeping
+    lines = [ln for ln in lines if not SQL_STATUS.match(ln)
+             and not (PROGRESS.search(ln) and not re.search(r"loss|acc|val_|mae|mse|auc", ln))]
     if not any(ln.strip() for ln in lines):
         return ""
     cut = False
@@ -77,6 +81,10 @@ TRAILING = re.compile(r"^(.+?)[ _-]+(tutorial|task|lesson|lecture|part|chapter|w
 NUMBERED = re.compile(r"^([0-9]+(?:[._][0-9]+)*[a-z]?)[ _.-]+(.*)$", re.I)
 
 
+GENERIC_TITLE = re.compile(r"^(chapter|chater|section|part|lesson|lecture|module|week|unit|notebook|tutorial)"
+                           r"\s*[:.\-]?\s*[0-9ivx]+\s*[:.]?\s*$", re.I)
+
+
 def name_parts(path: str) -> tuple[str, str, str]:
     """(kicker, number, title) from a notebook's file name; kicker is "" when the name has no number."""
     stem = os.path.splitext(os.path.basename(path))[0].strip()
@@ -88,8 +96,9 @@ def name_parts(path: str) -> tuple[str, str, str]:
         return m.group(2).capitalize(), m.group(3), tidy_name(m.group(1))
     if m:
         word = {"chater": "Chapter"}.get(m.group(1).lower(), m.group(1).capitalize())
+        rest = re.sub(r"^section[ _.-]+", "", m.group(3) or "", flags=re.I)  # "Chapter1_Section_Debugging…"
         return word, m.group(2).upper() if len(m.group(2)) == 1 and m.group(2).isalpha() else m.group(2), \
-            tidy_name(m.group(3) or stem)
+            tidy_name(rest or stem)
     m = NUMBERED.match(stem)
     if m:
         num = re.sub(r"_", ".", m.group(1)).lstrip("0") or "0"
@@ -227,6 +236,14 @@ def convert(nb_path: str, cache_dir: str) -> tuple[str, str, str, str]:
         elif kind == "raw" and src.strip():
             parts.append(_fence(src, "output"))
     kicker, num, name_title = name_parts(nb_path)
+    if not kicker:  # "Chapter04/Bias_and_variance_diagnosis.ipynb": the chapter is the folder
+        fm = re.match(r"^(chapter|chater|part|module|week|lesson|unit|section)[ _.-]*0*(\d+)$",
+                      os.path.basename(os.path.dirname(nb_path)), re.I)
+        if fm:
+            kicker, num = {"chater": "Chapter"}.get(fm.group(1).lower(), fm.group(1).capitalize()), fm.group(2)
+    # "# Chapter 1" / "# Chapter: 4" says less than the file name ("Chapter1_Logging")
+    if title and GENERIC_TITLE.match(title):
+        title = ""
     title = title or name_title
     key = hashlib.sha1(os.path.abspath(nb_path).encode()).hexdigest()[:12]
     md = os.path.join(cache_dir, f"{key}-{re.sub(r'[^A-Za-z0-9]+', '-', tidy_name(nb_path))[:60]}.md")
