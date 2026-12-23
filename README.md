@@ -173,6 +173,7 @@ Classic image processing, detection and recognition, face swapping and deepfakes
 | [`74.Udemy-Computer-Vision-Python-Face-Swap-…`](computer-vision/74.Udemy-Computer-Vision-Python-Face-Swap-%26-Quick-Deepfake-in-Colab) | Landmark-based face swap on images, webcam and video; deepfake animation with the First Order Motion Model in Colab |
 | [`75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake`](computer-vision/75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake) | PyTorch background, Faiss image search, modern augmentation, self-supervised representation learning (Jigsaw, NPID, PIRL, SimCLR, SupCon) |
 | [`76.Udemy-Learn-OpenCV-for-Computer-Vision`](computer-vision/76.Udemy-Learn-OpenCV-for-Computer-Vision) | OpenCV from the ground up — image manipulation and arithmetic, edges, morphology, thresholding, segmentation, features, motion detection, a cartoonify project |
+| [`77.Udemy-Deep-Learning-Advanced-Computer-Vision`](computer-vision/77.Udemy-Deep-Learning-Advanced-Computer-Vision) | VGG and transfer learning, ResNet and Inception, SSD object detection, neural style transfer, class activation maps |
 | [`110.Python-for-Microscopists-DigitalSreeni`](computer-vision/110.Python-for-Microscopists-DigitalSreeni) | DigitalSreeni's tutorials — U-Net and StarDist segmentation, tracking, denoising, YOLO for microscopy (third-party code) |
 
 </details>

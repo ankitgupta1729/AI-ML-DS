@@ -9,7 +9,7 @@ Material is grouped into domain folders; each holds numbered, self-contained mod
 - **`data-engineering/`**: `02.PySpark`, `14.Databricks`, `116` (ETL pipelines with Python), `117` (PySpark tutorial)
 - **`machine-learning/`**: `33.AI-Nano-Degree`, `47`–`49` (Andrew Ng ML Specialization), `50.Andrew-Ng-Course-Material` (third-party repos), `68`–`70` (time series forecasting), `104`–`108` (Raschka's Python ML, ISLP, debugging ML models, algorithms from scratch, time series practice)
 - **`deep-learning/`**: `51`–`59` (TensorFlow, PyTorch, CNNs, GANs), `109` (Generative Deep Learning)
-- **`computer-vision/`**: `71`–`76` (OpenCV, SSD and GANs, Octave image processing, face detection and recognition, speech recognition, face swap and deepfakes, self-supervised representation learning, OpenCV fundamentals), `110` (Python for Microscopists, third-party)
+- **`computer-vision/`**: `71`–`77` (OpenCV, SSD and GANs, Octave image processing, face detection and recognition, speech recognition, face swap and deepfakes, self-supervised representation learning, OpenCV fundamentals, advanced CV with VGG, ResNet, SSD and style transfer), `110` (Python for Microscopists, third-party)
 - **`nlp/`**: `60`–`67` (classic NLP, deep learning for NLP, transformers, summarization, the NLP Specialization), `111`–`113` (NLP with PyTorch, NLTK, Hugging Face)
 - **`generative-ai/`**: `05.Code`, `17.OpenCode`, `20.LlamaIndex`, `22`–`30`, `32`, `40`, `46` (LLMs, RAG, LangChain, LangGraph, agents, `25.Claude-Code-Deep-Dive`), `114`–`115` (Cohere LLM University, LangChain)
 - **`mlops/`**: `31`, `34`–`36`, `39`, `43`, `44` (ML in production, MLflow, CI/CD, GCP)
@@ -27,7 +27,8 @@ Inside a course module: `Note.md` (source notes), `images/` (screenshots), `pdf/
 ### Python Environment (one for the whole repo)
 - **Single venv**: the root `.venv/`, defined by `pyproject.toml` and pinned by `uv.lock`. Python version is in `.python-version` (3.12).
 - **Install / update**: `uv sync` at the repo root. **Add a package**: `uv add <pkg>` at the root.
-- **Jupyter kernel**: `ai-ml-ds` (→ `.venv/bin/python`). Every notebook's `metadata.kernelspec.name` must be `ai-ml-ds`, including new ones.
+- **Jupyter kernel**: `ai-ml-ds` (→ `.venv/bin/python`). This is the `[project] name` in `pyproject.toml`, and the one name used everywhere: the venv prompt, the kernel's id, its label in the kernel picker, and `name` + `display_name` in every notebook's `metadata.kernelspec`, including new ones.
+  - Register it (new machine, or after renaming): `.venv/bin/python -m ipykernel install --user --name ai-ml-ds --display-name ai-ml-ds`.
   - VS Code may save notebooks with `"name": "python3"`, which on this machine is the **Anaconda** kernel. Jupyter, nbconvert and other tools then run them in the wrong environment.
   - Check: `.venv/bin/python projects/18.Utilities/fix_kernelspec.py --check`.
   - Fix: `.venv/bin/python projects/18.Utilities/fix_kernelspec.py` (whole repo, or pass specific files). It rewrites only the kernelspec block and keeps CRLF line endings.
@@ -35,7 +36,7 @@ Inside a course module: `Note.md` (source notes), `images/` (screenshots), `pdf/
   - **Auto-selecting the kernel in VS Code.** The Jupyter extension only remembers a kernel per notebook after it was picked once by hand, so a new notebook asks for one on "Run All".
     - The local extension in `projects/18.Utilities/vscode-default-kernel` fixes this. It selects the `ai-ml-ds` kernelspec (id in `.vscode/settings.json` → `workspaceDefaultKernel.kernelId`) whenever a notebook in this repo opens.
     - Install or update: `.venv/bin/python projects/18.Utilities/vscode-default-kernel/build_vsix.py --install`, then run "Developer: Reload Window".
-    - In the picker, choose "Jupyter Kernel… → AI-ML-DS", not the ".venv" Python-environment entry. That entry writes `"name": "python3"` into the notebook (the drift above).
+    - In the picker, choose `ai-ml-ds` (under "Jupyter Kernel…"). The ".venv" Python-environment entry of the same name is hidden by `jupyter.kernels.excludePythonEnvironments`. That entry writes `"name": "python3"` into the notebook (the drift above).
 - **Do not** create per-folder venvs, Pipfiles or requirements files for running code. The `Pipfile` / `requirements.txt` / `pyproject.toml` files inside course folders (e.g. `dev-tools/15.uv_demo`, `dev-tools/21.pipenv-course`, `generative-ai/24.LangChain2`) are course material only.
 - Some course notebooks use CRLF line endings, so keep them unchanged when editing notebook JSON.
 

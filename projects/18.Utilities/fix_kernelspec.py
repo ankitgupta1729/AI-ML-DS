@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Make every notebook in this repo use the single "ai-ml-ds" Jupyter kernel.
 
+The kernel name is not written down here: it is the project name in pyproject.toml. The same
+name is used for the kernel's id and for the label shown in the kernel picker.
+
 The repo has ONE environment: the root .venv built from pyproject.toml / uv.lock,
 registered as the Jupyter kernel "ai-ml-ds". VS Code sometimes saves notebooks with
 kernelspec name "python3", and on this machine "python3" is the Anaconda kernel, so
@@ -23,7 +26,19 @@ import subprocess
 import sys
 from pathlib import Path
 
-KERNEL_NAME = "ai-ml-ds"
+# the repo root is the nearest folder above this script that holds pyproject.toml
+PYPROJECT = next(p / "pyproject.toml" for p in Path(__file__).resolve().parents if (p / "pyproject.toml").is_file())
+
+
+def project_name() -> str:
+    # [project] name. A regex, because the git hook may run on a Python without tomllib.
+    m = re.search(r'^\[project\][^\[]*?^name\s*=\s*"([^"]+)"', PYPROJECT.read_text(encoding="utf-8"), re.M | re.S)
+    if not m:
+        raise SystemExit(f"No [project] name found in {PYPROJECT}")
+    return m.group(1)
+
+
+KERNEL_NAME = project_name()
 KERNELSPEC = {"display_name": KERNEL_NAME, "language": "python", "name": KERNEL_NAME}
 
 # a flat "kernelspec": { ... } object (kernelspecs never contain nested objects)
@@ -69,7 +84,7 @@ def fix_file(path: Path, check_only: bool = False) -> str:
         return "skipped: not a notebook"
 
     ks = nb.get("metadata", {}).get("kernelspec") or {}
-    if ks.get("name") == KERNEL_NAME:
+    if ks.get("name") == KERNEL_NAME and ks.get("display_name") == KERNEL_NAME:
         return "ok"
     if check_only:
         return "wrong"
@@ -89,6 +104,21 @@ def fix_file(path: Path, check_only: bool = False) -> str:
     return "fixed"
 
 
+def installed_kernel_problem() -> str:
+    # The registered kernel must have the project's name and run this repo's .venv
+    fix = (f"run: .venv/bin/python -m ipykernel install --user --name {KERNEL_NAME} --display-name {KERNEL_NAME}")
+    bases = [Path.home() / "Library/Jupyter", Path.home() / ".local/share/jupyter"]
+    spec = next((p for b in bases if (p := b / "kernels" / KERNEL_NAME / "kernel.json").exists()), None)
+    if spec is None:
+        return f"kernel {KERNEL_NAME} is not registered; {fix}"
+    kernel = json.loads(spec.read_text(encoding="utf-8"))
+    if kernel["display_name"] != KERNEL_NAME:
+        return f"the kernel is shown as {kernel['display_name']!r} instead of {KERNEL_NAME!r}; {fix}"
+    if Path(kernel["argv"][0]).parent != PYPROJECT.parent / ".venv" / "bin":
+        return f"the kernel runs {kernel['argv'][0]}, not this repo's .venv; {fix}"
+    return ""
+
+
 def main(argv: list[str]) -> int:
     check_only = "--check" in argv
     files = [Path(a) for a in argv if not a.startswith("--")]
@@ -105,7 +135,10 @@ def main(argv: list[str]) -> int:
         if status != "ok":
             print(f"{status:40s} {p.relative_to(root) if p.is_relative_to(root) else p}")
     print("summary:", ", ".join(f"{k}={v}" for k, v in sorted(counts.items())) or "no notebooks")
-    return 1 if check_only and counts.get("wrong") else 0
+    problem = "" if files else installed_kernel_problem()      # only for whole-repo runs
+    if problem:
+        print("kernel:", problem)
+    return 1 if check_only and (counts.get("wrong") or problem) else 0
 
 
 if __name__ == "__main__":

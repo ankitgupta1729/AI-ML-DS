@@ -21,7 +21,12 @@
           "/usr/bin/python3",
           "/usr/local/bin/python3",
           "/usr/local/bin/python3.10",
-          "/Users/ankit/Desktop/Madrigal/notebooks/local/.venv"
+          "/Users/ankit/Desktop/Madrigal/notebooks/local/.venv",
+          // Our own .venv too: it is already in the picker as the Jupyter kernel
+          // "ai-ml-ds". This only hides the duplicate Python-environment
+          // entry of the same name, which saves "python3" (= Anaconda) into notebooks.
+          "/Users/ankit/Workspace/Projects/ankit-github/AI-ML-DS/.venv",
+          "/Users/ankit/Workspace/Projects/ankit-github/AI-ML-DS/.venv/bin/python"
      ],
      // Auto-select the "ai-ml-ds" kernel for every notebook in this repo, including
      // brand-new ones, so "Run All" works without picking a kernel first. Needs the
