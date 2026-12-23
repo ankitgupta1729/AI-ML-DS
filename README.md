@@ -299,7 +299,7 @@ screenshot placed **right next to the sentence it illustrates**.
 | --- | --- | --- | ---: |
 | Python Decorators | Python deep dive | [PDF](foundations/13.Decorators/pdf/Python-Decorators-Notes.pdf) | 6 |
 | Python for Everybody | Coursera · University of Michigan · Dr. Charles Severance | [PDF](foundations/45.Python-for-Everybody-University-of-Michigan-Charles-Severance-PhD/pdf/Python-for-Everybody-Notes.pdf) | 2 |
-| Python for Data Analysis | Book · Wes McKinney | [PDF](foundations/101.Python-for-Data-Analysis/pdf/Python-for-Data-Analysis-Notes.pdf) | 358 |
+| Python for Data Analysis | Book · Wes McKinney | [PDF](foundations/101.Python-for-Data-Analysis/pdf/Python-for-Data-Analysis-Notes.pdf) | 463 |
 | Advanced Python | Book · Fluent Python | [PDF](foundations/102.Advanced-Python/pdf/Advanced-Python-Notes.pdf) | 6 |
 | Python 3 Object-Oriented Programming | Book · Dusty Phillips | [PDF](foundations/103.Python-3-Object-Oriented-Programming/pdf/Python-3-OOP-Notes.pdf) | 102 |
 | Python Practice | Practice notebooks | [PDF](foundations/01.Python/pdf/Python-Practice-Notes.pdf) | 200 |
@@ -313,7 +313,7 @@ screenshot placed **right next to the sentence it illustrates**.
 | PySpark — Part 2 | YouTube · Intellipaat | [PDF](data-engineering/02.PySpark/pdf/PySpark-Notes-Part-2.pdf) | 24 |
 | Databricks Lakehouse Fundamentals | Databricks Academy | [PDF](data-engineering/14.Databricks/pdf/Databricks-Fundamentals-Notes.pdf) | 11 |
 | Building ETL Pipelines with Python | Book · Packt | [PDF](data-engineering/116.Building-ETL-Pipelines-with-Python/pdf/Building-ETL-Pipelines-Notes.pdf) | 27 |
-| PySpark Tutorial | Tutorial notebooks | [PDF](data-engineering/117.PySpark-Tutorial/pdf/PySpark-Tutorial-Notes.pdf) | 21 |
+| PySpark Tutorial | Tutorial notebooks | [PDF](data-engineering/117.PySpark-Tutorial/pdf/PySpark-Tutorial-Notes.pdf) | 20 |
 
 #### Machine Learning
 
@@ -327,10 +327,10 @@ screenshot placed **right next to the sentence it illustrates**.
 | Time Series Analysis: Real-World Use Cases in Python | Udemy | [PDF](machine-learning/69.Udemy-Time-Series-Analysis-Real-world-use-cases-in-python/pdf/Time-Series-Analysis-Use-Cases-Notes.pdf) | 98 |
 | Python for Time Series Data Analysis and Forecasting | Udemy | [PDF](machine-learning/70.Udemy-Python-for-Time-Series-Data-Analysis-and-Forecasting/pdf/Python-for-Time-Series-Notes.pdf) | 106 |
 | Python Machine Learning | Book · Sebastian Raschka | [PDF](machine-learning/104.Python-Machine-Learning-Sebastian-Raschka/pdf/Python-Machine-Learning-Raschka-Notes.pdf) | 181 |
-| An Introduction to Statistical Learning with Python | Book · James, Witten, Hastie, Tibshirani & Taylor | [PDF](machine-learning/105.ISLP-Introduction-to-Statistical-Learning-with-Python/pdf/ISLP-Notes.pdf) | 236 |
-| Debugging Machine Learning Models with Python | Book · Ali Madani | [PDF](machine-learning/106.Debugging-Machine-Learning-Models-with-Python/pdf/Debugging-ML-Models-Notes.pdf) | 134 |
+| An Introduction to Statistical Learning with Python | Book · James, Witten, Hastie, Tibshirani & Taylor | [PDF](machine-learning/105.ISLP-Introduction-to-Statistical-Learning-with-Python/pdf/ISLP-Notes.pdf) | 245 |
+| Debugging Machine Learning Models with Python | Book · Ali Madani | [PDF](machine-learning/106.Debugging-Machine-Learning-Models-with-Python/pdf/Debugging-ML-Models-Notes.pdf) | 130 |
 | Machine Learning Algorithms from Scratch | Course assignments | [PDF](machine-learning/107.Machine-Learning-Algorithms-from-Scratch/pdf/ML-Algorithms-from-Scratch-Notes.pdf) | 91 |
-| Time Series Analysis Practice | Practice notebooks | [PDF](machine-learning/108.Time-Series-Analysis-Practice/pdf/Time-Series-Analysis-Practice-Notes.pdf) | 27 |
+| Time Series Analysis Practice | Practice notebooks | [PDF](machine-learning/108.Time-Series-Analysis-Practice/pdf/Time-Series-Analysis-Practice-Notes.pdf) | 39 |
 
 #### Deep Learning
 
@@ -340,12 +340,12 @@ screenshot placed **right next to the sentence it illustrates**.
 | TensorFlow Deep Learning Solutions for Images | Packt · Will Ballard | [PDF](deep-learning/52.Packt-Tensorflow-Deep-Learning-Solutions-for-Images-Will-Ballard/pdf/TensorFlow-Deep-Learning-Solutions-for-Images-Notes.pdf) | 8 |
 | Convolutional Neural Networks with TensorFlow in Python | Udemy | [Vol. 1](deep-learning/53.Convolutional-Neural-Networks-with-TensorFlow-in-Python/pdf/CNNs-with-TensorFlow-Notes-Vol1.pdf) · [Vol. 2](deep-learning/53.Convolutional-Neural-Networks-with-TensorFlow-in-Python/pdf/CNNs-with-TensorFlow-Notes-Vol2.pdf) | 571 |
 | Deep Learning for Computer Vision with TensorFlow 2 | Udemy | [Vol. 1](deep-learning/54.Deep-Learning-for-Computer-Vision-with-TensorFlow-2/pdf/Deep-Learning-for-Computer-Vision-TF2-Notes-Vol1.pdf) · [Vol. 2](deep-learning/54.Deep-Learning-for-Computer-Vision-with-TensorFlow-2/pdf/Deep-Learning-for-Computer-Vision-TF2-Notes-Vol2.pdf) | 492 |
-| PyTorch: Deep Learning and Artificial Intelligence | Udemy · The Lazy Programmer | [Vol. 1](deep-learning/55.Udemy-PyTorch-Deep-Learning-and-Artificial-Intelligence-by-The-Lazy-Programmer/pdf/PyTorch-Deep-Learning-and-AI-Notes-Vol1.pdf) · [Vol. 2](deep-learning/55.Udemy-PyTorch-Deep-Learning-and-Artificial-Intelligence-by-The-Lazy-Programmer/pdf/PyTorch-Deep-Learning-and-AI-Notes-Vol2.pdf) · [Vol. 3](deep-learning/55.Udemy-PyTorch-Deep-Learning-and-Artificial-Intelligence-by-The-Lazy-Programmer/pdf/PyTorch-Deep-Learning-and-AI-Notes-Vol3.pdf) | 1274 |
+| PyTorch: Deep Learning and Artificial Intelligence | Udemy · The Lazy Programmer | [Vol. 1](deep-learning/55.Udemy-PyTorch-Deep-Learning-and-Artificial-Intelligence-by-The-Lazy-Programmer/pdf/PyTorch-Deep-Learning-and-AI-Notes-Vol1.pdf) · [Vol. 2](deep-learning/55.Udemy-PyTorch-Deep-Learning-and-Artificial-Intelligence-by-The-Lazy-Programmer/pdf/PyTorch-Deep-Learning-and-AI-Notes-Vol2.pdf) · [Vol. 3](deep-learning/55.Udemy-PyTorch-Deep-Learning-and-Artificial-Intelligence-by-The-Lazy-Programmer/pdf/PyTorch-Deep-Learning-and-AI-Notes-Vol3.pdf) | 1336 |
 | Introduction to Generative Adversarial Networks with PyTorch | Udemy | [PDF](deep-learning/56.Udemy-Introduction-to-Generative-Adversarial-Networks-with-PyTorch/pdf/GANs-with-PyTorch-Notes.pdf) | 323 |
 | Convolutional Neural Networks with PyTorch | Udemy | [PDF](deep-learning/57.Convolutional-Neural-Networks-with-Pytorch/pdf/CNNs-with-PyTorch-Notes.pdf) | 129 |
 | PyTorch: Neural Networks & Deep Learning in Python | Udemy | [PDF](deep-learning/58.Udemy-PyTorch-Tutorial-Neural-Networks-%26-Deep-Learning-in-Python/pdf/PyTorch-Neural-Networks-and-Deep-Learning-Notes.pdf) | 274 |
 | Modern Deep Convolutional Neural Networks with PyTorch | Udemy | [PDF](deep-learning/59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch/pdf/Modern-Deep-CNNs-with-PyTorch-Notes.pdf) | 154 |
-| Generative Deep Learning | Book · David Foster | [PDF](deep-learning/109.Generative-Deep-Learning/pdf/Generative-Deep-Learning-Notes.pdf) | 120 |
+| Generative Deep Learning | Book · David Foster | [PDF](deep-learning/109.Generative-Deep-Learning/pdf/Generative-Deep-Learning-Notes.pdf) | 119 |
 
 #### Computer Vision
 
@@ -358,7 +358,7 @@ screenshot placed **right next to the sentence it illustrates**.
 | Advanced Computer Vision: Representation Learning, VAEs, GANs and Deepfakes | Udemy | [PDF](computer-vision/75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake/pdf/Advanced-Computer-Vision-Representation-Learning-Notes.pdf) | 313 |
 | Learn OpenCV for Computer Vision | Udemy | [Vol. 1](computer-vision/76.Udemy-Learn-OpenCV-for-Computer-Vision/pdf/Learn-OpenCV-for-Computer-Vision-Notes-Vol1.pdf) · [Vol. 2](computer-vision/76.Udemy-Learn-OpenCV-for-Computer-Vision/pdf/Learn-OpenCV-for-Computer-Vision-Notes-Vol2.pdf) | 337 |
 | Deep Learning: Advanced Computer Vision | Udemy · The Lazy Programmer | [PDF](computer-vision/77.Udemy-Deep-Learning-Advanced-Computer-Vision/pdf/Deep-Learning-Advanced-Computer-Vision-Notes.pdf) | 403 |
-| Python for Microscopists | YouTube · DigitalSreeni | [PDF](computer-vision/110.Python-for-Microscopists-DigitalSreeni/pdf/Python-for-Microscopists-Notes.pdf) | 313 |
+| Python for Microscopists | YouTube · DigitalSreeni | [PDF](computer-vision/110.Python-for-Microscopists-DigitalSreeni/pdf/Python-for-Microscopists-Notes.pdf) | 478 |
 
 #### Natural Language Processing
 
@@ -374,7 +374,7 @@ screenshot placed **right next to the sentence it illustrates**.
 | TensorFlow: Working with NLP | LinkedIn Learning | [PDF](nlp/67.Linkedin-TensorFlow-Working-with-NLP/pdf/TensorFlow-Working-with-NLP-Notes.pdf) | 116 |
 | Natural Language Processing with PyTorch | Book · O'Reilly | [PDF](nlp/111.NLP-with-PyTorch-OReilly/pdf/NLP-with-PyTorch-Notes.pdf) | 21 |
 | Natural Language Processing with Python (NLTK) | Book · O'Reilly | [PDF](nlp/112.NLP-with-Python-NLTK-OReilly/pdf/NLP-with-Python-NLTK-Notes.pdf) | 39 |
-| Hugging Face Transformers | Hugging Face course | [PDF](nlp/113.Hugging-Face-Transformers/pdf/Hugging-Face-Transformers-Notes.pdf) | 8 |
+| Hugging Face Transformers | Hugging Face course | [PDF](nlp/113.Hugging-Face-Transformers/pdf/Hugging-Face-Transformers-Notes.pdf) | 6 |
 
 #### Generative AI & Agents
 
@@ -397,14 +397,14 @@ screenshot placed **right next to the sentence it illustrates**.
 | Generative AI for Everyone | Coursera · DeepLearning.AI · Andrew Ng | [PDF](generative-ai/32.Generative-AI-for-Everyone/pdf/Generative-AI-for-Everyone-Notes.pdf) | 4 |
 | Build a Language-Learning AI Agent | Course notes | [PDF](generative-ai/40.AI-Agent-Course-Build-a-Language%E2%80%91Learning-Agent-with-OpenAI-LangGraph-Ollama-MCP/pdf/Language-Learning-AI-Agent-Notes.pdf) | 16 |
 | RAG & Fine-Tuning for LLMs | Udemy | [PDF](generative-ai/46.Udemy-RAG-Fine_Tuning-LLM/pdf/RAG-and-Fine-Tuning-LLM-Notes.pdf) | 4 |
-| Generative AI: Cohere LLM University and LLM Courses | Cohere · DeepLearning.AI | [PDF](generative-ai/114.GenAI-Cohere-LLM-University-and-LLM-Courses/pdf/GenAI-Cohere-LLM-University-Notes.pdf) | 79 |
+| Generative AI: Cohere LLM University and LLM Courses | Cohere · DeepLearning.AI | [PDF](generative-ai/114.GenAI-Cohere-LLM-University-and-LLM-Courses/pdf/GenAI-Cohere-LLM-University-Notes.pdf) | 106 |
 | LLMs with LangChain and Hugging Face | Practice notebooks | [PDF](generative-ai/115.LLMs-with-LangChain-and-Hugging-Face/pdf/LLMs-with-LangChain-Notes.pdf) | 10 |
 
 #### MLOps & Cloud
 
 | Course | Source | PDF | Pages |
 | --- | --- | --- | ---: |
-| CI/CD Pipelines for Data & ML | Course notes | [PDF](mlops/31.CICD-Pipeline/pdf/CICD-Pipeline-Notes.pdf) | 7 |
+| CI/CD Pipelines for Data & ML | Course notes | [PDF](mlops/31.CICD-Pipeline/pdf/CICD-Pipeline-Notes.pdf) | 8 |
 | Fundamentals of Google Cloud | Udemy | [PDF](mlops/34.Fundamentals-of-Google-Cloud-Udemy/pdf/Google-Cloud-Fundamentals-Notes.pdf) | 61 |
 | Deploying Machine Learning Models in Production | Coursera · DeepLearning.AI | [PDF](mlops/35.Deploying-Machine-Learning-Models-in-Production/pdf/Deploying-ML-Models-in-Production-Notes.pdf) | 123 |
 | Introduction to Machine Learning in Production | Coursera · DeepLearning.AI · Andrew Ng | [PDF](mlops/36.Introduction-to-Machine-Learning-in-Production-DeepLearningAI/pdf/Introduction-to-ML-in-Production-Notes.pdf) | 235 |
@@ -430,7 +430,7 @@ screenshot placed **right next to the sentence it illustrates**.
 
 | Course | Source | PDF | Pages |
 | --- | --- | --- | ---: |
-| Data Science Revision Summaries | Personal notes | [PDF](career/120.Data-Science-Revision-and-Interview-Questions/pdf/Data-Science-Revision-Summaries.pdf) | 332 |
+| Data Science Revision Summaries | Personal notes | [PDF](career/120.Data-Science-Revision-and-Interview-Questions/pdf/Data-Science-Revision-Summaries.pdf) | 546 |
 | Blog Notes | KDnuggets · Analytics Vidhya | [PDF](career/07.Blogs/pdf/Blog-Notes.pdf) | 15 |
 | Interview Feedback and Improvements | Personal notes | [PDF](career/16.Improvements/pdf/Interview-Feedback-Notes.pdf) | 4 |
 <!-- pdf-index:end -->
