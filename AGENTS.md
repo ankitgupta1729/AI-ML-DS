@@ -49,6 +49,7 @@ Inside a course module: `Note.md` (source notes), `images/` (screenshots), `pdf/
 - **Verify**: `python tools/notes-to-pdf/build.py --verify` checks every generated PDF.
 - **Register a new course**: add an entry to `tools/notes-to-pdf/catalog.json`.
 - **Notebook courses** (modules `101`–`119`, imported from other repositories of the same account; see each `SOURCE.md`): the catalog entry lists `"notebooks"` glob patterns instead of a note, and the PDF is built from the notebooks' Markdown, code, outputs and figures, with maths typeset by KaTeX (`npm install` in `tools/notes-to-pdf`).
+- **Plain-text notes** (`.txt` or extension-less `notes` files, e.g. modules `03`, `07`, `10`, `12`, `120`) print verbatim: runs of shell, Dockerfile, SQL or Python lines and space-aligned tables become code blocks, and `(N)` point numbers are set in bold. Give a source `"format": "markdown"` when the file is really Markdown (as in `16.Improvements`).
 - **Docs checks**: `python tools/check_links.py` and `ruff check --config tools/ruff.toml tools/` (both run in CI).
 - **Spelling**: fixes to course notes go into `tools/spelling/corrections.tsv` (reviewed, scoped per module) and are applied with `python tools/spelling/apply.py`.
 - Never edit files in `pdf/` by hand, and never rewrite course `.md` notes to suit the PDF builder — the builder reads them as they are.

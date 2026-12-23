@@ -92,6 +92,16 @@ code cells as highlighted Python, text output in a lighter *output* block (long 
 and figures from cell outputs and attachments as images. Screenshot realignment is skipped for
 notebooks, and TeX in Markdown cells (`$…$`, `$$…$$`, `\[…\]`) is typeset with KaTeX; without
 `npm install` the maths is printed as TeX instead.
+
+### Plain-text notes
+
+A source ending in `.txt`, or a bare `notes` file, is treated as plain text and printed as
+written (`__init__`, `*args` and `#` survive). The builder adds just enough structure to make
+it readable: runs of lines that read as code — shell commands, Dockerfile instructions, SQL,
+Python — and space-aligned tables become code blocks, a ```` ``` ```` block the author wrote
+stays one, numbered lines stay list items, and `(N)` point numbers are set in bold. Prose is
+never rewritten. If a text file is really Markdown, mark the source `"format": "markdown"`.
+Text and notebooks can be mixed in one `notebooks` list (see `03.SQL`).
 Repository docs use `"path"` (relative to the repo root) and `"out_dir"`
 instead of `module`/`source` — that is how `docs/AGENTS.pdf` is built.
 

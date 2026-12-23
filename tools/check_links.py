@@ -87,11 +87,11 @@ def check_catalog(known: set[str]) -> int:
             print(f"catalog: module not found -> {e['module']}")
             bad += 1
             continue
-        if "notebooks" in e:  # glob patterns: each must match at least one tracked notebook
+        if "notebooks" in e:  # glob patterns: each must match at least one tracked file
             base = modules[e["module"]] + "/"
             for pat in e["notebooks"]:
                 rx = re.compile("^" + re.escape(base) + glob_regex(pat) + "$")
-                if not any(rx.match(k) for k in known if k.endswith(".ipynb")):
+                if not any(rx.match(k) for k in known):
                     print(f"catalog: no notebook matches -> {e['module']}/{pat}")
                     bad += 1
             sources = []

@@ -41,11 +41,18 @@ def _fence(body: str, lang: str = "") -> str:
     return f"{ticks}{lang}\n{body.rstrip()}\n{ticks}"
 
 
+# ipython-sql status lines ("* sqlite:///practice.db", "Done.", "3 rows affected.") say nothing in print
+SQL_STATUS = re.compile(r"^\s*(?:\*\s+\S+://\S*|Done\.|\d+ rows? affected\.)\s*$")
+
+
 def _trim(text: str, max_lines: int, max_chars: int) -> str:
     # huge outputs (dumped arrays, logs): look only at what could be shown
     text = text[:max_chars * 4].replace("\r\n", "\n")
     # progress bars redraw with \r: keep each line's last state
     lines = [ANSI.sub("", line.rsplit("\r", 1)[-1]) for line in text.rstrip("\n").split("\n")]
+    lines = [ln for ln in lines if not SQL_STATUS.match(ln)]
+    if not any(ln.strip() for ln in lines):
+        return ""
     cut = False
     if len(lines) > max_lines:
         lines = lines[:max_lines]
@@ -242,16 +249,118 @@ def plain_letters(text: str) -> str:
 
 
 TEXT_SPECIAL = re.compile(r"([\\`*_\[\]<>#|~])")
+# a line of code in a plain-text note: shell commands, Dockerfile instructions, SQL, Python
+CODE_LINE = re.compile(
+    r"^\s*(?:\$\s+\S|>>>\s"
+    r"|(?:sudo|git|mkdir|cd|code|ls|pip3?|python3?|uv|conda|docker|docker-compose|curl|wget|npm|npx|apt(?:-get)?|"
+    r"brew|export|source|touch|cat|echo|kubectl|gcloud|az|aws|mlflow|jupyter|streamlit|uvicorn|go|cargo|chmod|"
+    r"chown|cp|mv|rm|tar|unzip|ssh|scp|crontab|systemctl|airflow|spark-submit|hdfs|psql|mysql|sqlite3)\b(?:\s|$)"
+    r"|(?:FROM|RUN|COPY|WORKDIR|CMD|ENTRYPOINT|ENV|EXPOSE|ARG|ADD|LABEL|USER|VOLUME)\s+\S"
+    r"|(?:SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|WITH|FROM|WHERE|GROUP\s+BY|ORDER\s+BY|HAVING|JOIN|"
+    r"LEFT\s+JOIN|INNER\s+JOIN|UNION|VALUES|SET|LIMIT|BEGIN|COMMIT|USE|TRUNCATE|EXEC|DECLARE)\b(?!\s+(?:is|are|the|a|an)\b)"
+    r"|import\s+\w|from\s+[\w.]+\s+import\s|def\s+\w+\(|class\s+\w+[(:]|return\b|print\(|"
+    r"for\s+\w+(?:\s*,\s*\w+)*\s+in\s.+:$|if\s.+:$|elif\s.+:$|else:$|try:$|except\b.*:$|with\s.+:$|while\s.+:$|"
+    r"@\w+|[\w.\[\]'\"]+\s*(?:[+\-*/]?=)(?![=>])\s*[\w\[('\"{-]|\w+(?:\.\w+)*\(.*\)\s*;?$|[{}\])]+;?$|#\s?\w)"
+)
+# columns lined up with runs of spaces or tabs (a table or DataFrame typed into the note)
+TABLE_LINE = re.compile(r"\S(?: {2,}|\t+)\S")
+PROSE = re.compile(r"[a-z][a-z,;'’]+ (?:[a-z,;'’]+ ){5,}[a-z]+")  # six or more plain words in a row
+
+
+def _sentence(line: str) -> bool:
+    """Reads as a sentence: many words, ending like one ("… Python invokes __add__.")."""
+    words = re.findall(r"[A-Za-z]{2,}", line)
+    return len(words) >= 7 and line.rstrip().endswith((".", "?", "!", ":", ","))
+
+
+def _code_like(line: str) -> bool:
+    if PROSE.search(line.split("#")[0]):
+        return False
+    if CODE_LINE.match(line):
+        code = line.split(" #")[0]  # a trailing comment may well read like a sentence
+        return not _sentence(code) or code.rstrip().endswith((";", ")", ":")) and "(" in code
+    return bool(TABLE_LINE.search(line) and len(line) < 140 and not _sentence(line))
+
+
+def _is_code(chunk: list[str]) -> bool:
+    lines = [ln for ln in chunk if ln.strip()]
+    if not lines:
+        return False
+    # continuation of a statement: indented, ends open ("[", ",", "("), or closes one ("])")
+    cont = re.compile(r"^\s+\S|[,(\[{\\]\s*$|^\s*[\])}]")
+    code = sum(1 for ln in lines if _code_like(ln) or (cont.search(ln) and not _sentence(ln)))
+    return code / len(lines) >= 0.6 and not any(_sentence(ln) and len(ln) > 160 for ln in lines)
+
+
+def _keep_bold(line: str) -> str:
+    # **bold** written in a plain note is meant as emphasis: keep it after escaping
+    return re.sub(r"\\\*\\\*(\S(?:.*?\S)?)\\\*\\\*", r"**\1**", line)
 
 
 def text_to_markdown(txt_path: str, cache_dir: str) -> str:
-    """A plain-text note as Markdown that prints exactly as written (``__init__``, ``*args``, ``#`` …)."""
+    """A plain-text note as Markdown that prints as written (``__init__``, ``*args``, ``#`` …).
+
+    Runs of lines that read as code (shell, Dockerfile, SQL, Python) become code blocks; a
+    ``` block the author wrote stays one; a numbered line stays a list item rather than
+    turning into a section heading.
+    """
     os.makedirs(cache_dir, exist_ok=True)
     with open(txt_path, encoding="utf-8", errors="replace") as f:
-        lines = f.read().replace("\r\n", "\n").split("\n")
-    out = [TEXT_SPECIAL.sub(r"\\\1", plain_letters(ANSI.sub("", line))) for line in lines]
+        lines = [plain_letters(ANSI.sub("", ln)).rstrip() for ln in f.read().replace("\r\n", "\n").split("\n")]
+    # blank-line separated chunks; an author's ``` block is one chunk whatever it contains
+    chunks, cur, fence = [], [], None
+    for ln in lines:
+        m = re.match(r"^\s*(`{3,}|~{3,})", ln)
+        if fence:
+            cur.append(ln)
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
+                chunks.append(("fenced", cur))
+                cur, fence = [], None
+            continue
+        if m:
+            if cur:
+                chunks.append(("text", cur))
+            cur, fence = [ln], m.group(1)
+        elif ln.strip():
+            cur.append(ln)
+        elif cur:
+            chunks.append(("text", cur))
+            cur = []
+    if cur:
+        chunks.append(("fenced" if fence else "text", cur + ([fence] if fence else [])))
+    out: list = []  # Markdown strings, or lists of code lines still open for merging
+    for kind, chunk in chunks:
+        if kind == "fenced":
+            ind = min(len(ln) - len(ln.lstrip()) for ln in chunk if ln.strip())
+            out.append("\n".join(ln[ind:] for ln in chunk))
+            continue
+        # split a chunk where it switches between prose and code ("Commands:" then the commands)
+        groups: list[tuple[bool, list[str]]] = []
+        for ln in chunk:
+            is_code = _code_like(ln)
+            if groups and (groups[-1][0] == is_code or (not is_code and groups[-1][0] and ln.startswith((" ", "\t")))):
+                groups[-1][1].append(ln)
+            else:
+                groups.append((is_code, [ln]))
+        for is_code, grp in groups:
+            if is_code and _is_code(grp):
+                ind = min(len(ln) - len(ln.lstrip()) for ln in grp)
+                body = "\n".join(ln[ind:] for ln in grp)
+                if out and isinstance(out[-1], list):  # code split only by blank lines is one block
+                    out[-1].append("")
+                    out[-1].extend(body.split("\n"))
+                else:
+                    out.append(body.split("\n"))
+            else:
+                text = [_keep_bold(TEXT_SPECIAL.sub(r"\\\1", ln)) for ln in grp]
+                # "(113) Operator Overloading": the point's number in bold, so points stand out
+                text = [re.sub(r"^\((\d{1,4})\)(\s|$)", r"**(\1)**\2", ln) for ln in text]
+                # "2. Commands to initialise a repo:" alone would become a section heading
+                if len(text) == 1 and re.match(r"^\s*\d{1,3}\.\s+\S", text[0]):
+                    text.append("<!-- -->")
+                out.append("\n".join(text))
     key = hashlib.sha1(os.path.abspath(txt_path).encode()).hexdigest()[:12]
     md = os.path.join(cache_dir, f"{key}-{re.sub(r'[^A-Za-z0-9]+', '-', tidy_name(txt_path))[:60]}.md")
     with open(md, "w", encoding="utf-8") as f:
-        f.write("\n".join(out))
+        f.write("\n\n".join(_fence("\n".join(x)) if isinstance(x, list) else x for x in out) + "\n")
     return md

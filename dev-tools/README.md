@@ -5,9 +5,9 @@ Git, Docker, debugging, uv, pipenv and everyday tools.
 | Module | Notes | Revision PDF |
 | --- | --- | --- |
 | [`09.Tools`](09.Tools) | — | — |
-| [`10.Git`](10.Git) | — | — |
+| [`10.Git`](10.Git) | [notes.txt](10.Git/notes.txt) | [PDF](10.Git/pdf/Git-Notes.pdf) |
 | [`11.Docker`](11.Docker) | — | — |
-| [`12.Debugger`](12.Debugger) | — | — |
+| [`12.Debugger`](12.Debugger) | [Notes.txt](12.Debugger/Notes.txt) | [PDF](12.Debugger/pdf/Debugger-Notes.pdf) |
 | [`15.uv_demo`](15.uv_demo) | — | — |
 | [`21.pipenv-course`](21.pipenv-course) | [notes.md](21.pipenv-course/notes.md) | [PDF](21.pipenv-course/pdf/Pipenv-Notes.pdf) |
 | [`37.Youtube-UV-A-Faster-All-in-One-Package-Manager-to-Replace-Pip-and-Venv`](37.Youtube-UV-A-Faster-All-in-One-Package-Manager-to-Replace-Pip-and-Venv) | [Note.md](37.Youtube-UV-A-Faster-All-in-One-Package-Manager-to-Replace-Pip-and-Venv/Note.md) | [PDF](37.Youtube-UV-A-Faster-All-in-One-Package-Manager-to-Replace-Pip-and-Venv/pdf/UV-Package-Manager-Notes.pdf) |

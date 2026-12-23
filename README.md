@@ -299,9 +299,11 @@ screenshot placed **right next to the sentence it illustrates**.
 | --- | --- | --- | ---: |
 | Python Decorators | Python deep dive | [PDF](foundations/13.Decorators/pdf/Python-Decorators-Notes.pdf) | 6 |
 | Python for Everybody | Coursera · University of Michigan · Dr. Charles Severance | [PDF](foundations/45.Python-for-Everybody-University-of-Michigan-Charles-Severance-PhD/pdf/Python-for-Everybody-Notes.pdf) | 2 |
-| Python for Data Analysis | Book · Wes McKinney | [PDF](foundations/101.Python-for-Data-Analysis/pdf/Python-for-Data-Analysis-Notes.pdf) | 455 |
+| Python for Data Analysis | Book · Wes McKinney | [PDF](foundations/101.Python-for-Data-Analysis/pdf/Python-for-Data-Analysis-Notes.pdf) | 358 |
 | Advanced Python | Book · Fluent Python | [PDF](foundations/102.Advanced-Python/pdf/Advanced-Python-Notes.pdf) | 6 |
 | Python 3 Object-Oriented Programming | Book · Dusty Phillips | [PDF](foundations/103.Python-3-Object-Oriented-Programming/pdf/Python-3-OOP-Notes.pdf) | 102 |
+| Python Practice | Practice notebooks | [PDF](foundations/01.Python/pdf/Python-Practice-Notes.pdf) | 200 |
+| SQL | Personal notes | [PDF](foundations/03.SQL/pdf/SQL-Notes.pdf) | 67 |
 
 #### Data Engineering
 
@@ -325,10 +327,10 @@ screenshot placed **right next to the sentence it illustrates**.
 | Time Series Analysis: Real-World Use Cases in Python | Udemy | [PDF](machine-learning/69.Udemy-Time-Series-Analysis-Real-world-use-cases-in-python/pdf/Time-Series-Analysis-Use-Cases-Notes.pdf) | 98 |
 | Python for Time Series Data Analysis and Forecasting | Udemy | [PDF](machine-learning/70.Udemy-Python-for-Time-Series-Data-Analysis-and-Forecasting/pdf/Python-for-Time-Series-Notes.pdf) | 106 |
 | Python Machine Learning | Book · Sebastian Raschka | [PDF](machine-learning/104.Python-Machine-Learning-Sebastian-Raschka/pdf/Python-Machine-Learning-Raschka-Notes.pdf) | 181 |
-| An Introduction to Statistical Learning with Python | Book · James, Witten, Hastie, Tibshirani & Taylor | [PDF](machine-learning/105.ISLP-Introduction-to-Statistical-Learning-with-Python/pdf/ISLP-Notes.pdf) | 245 |
-| Debugging Machine Learning Models with Python | Book · Ali Madani | [PDF](machine-learning/106.Debugging-Machine-Learning-Models-with-Python/pdf/Debugging-ML-Models-Notes.pdf) | 135 |
+| An Introduction to Statistical Learning with Python | Book · James, Witten, Hastie, Tibshirani & Taylor | [PDF](machine-learning/105.ISLP-Introduction-to-Statistical-Learning-with-Python/pdf/ISLP-Notes.pdf) | 236 |
+| Debugging Machine Learning Models with Python | Book · Ali Madani | [PDF](machine-learning/106.Debugging-Machine-Learning-Models-with-Python/pdf/Debugging-ML-Models-Notes.pdf) | 134 |
 | Machine Learning Algorithms from Scratch | Course assignments | [PDF](machine-learning/107.Machine-Learning-Algorithms-from-Scratch/pdf/ML-Algorithms-from-Scratch-Notes.pdf) | 91 |
-| Time Series Analysis Practice | Practice notebooks | [PDF](machine-learning/108.Time-Series-Analysis-Practice/pdf/Time-Series-Analysis-Practice-Notes.pdf) | 38 |
+| Time Series Analysis Practice | Practice notebooks | [PDF](machine-learning/108.Time-Series-Analysis-Practice/pdf/Time-Series-Analysis-Practice-Notes.pdf) | 27 |
 
 #### Deep Learning
 
@@ -355,7 +357,8 @@ screenshot placed **right next to the sentence it illustrates**.
 | Computer Vision: Python Face Swap & Quick Deepfake in Colab | Udemy | [PDF](computer-vision/74.Udemy-Computer-Vision-Python-Face-Swap-%26-Quick-Deepfake-in-Colab/pdf/Face-Swap-and-Quick-Deepfake-Notes.pdf) | 131 |
 | Advanced Computer Vision: Representation Learning, VAEs, GANs and Deepfakes | Udemy | [PDF](computer-vision/75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake/pdf/Advanced-Computer-Vision-Representation-Learning-Notes.pdf) | 313 |
 | Learn OpenCV for Computer Vision | Udemy | [Vol. 1](computer-vision/76.Udemy-Learn-OpenCV-for-Computer-Vision/pdf/Learn-OpenCV-for-Computer-Vision-Notes-Vol1.pdf) · [Vol. 2](computer-vision/76.Udemy-Learn-OpenCV-for-Computer-Vision/pdf/Learn-OpenCV-for-Computer-Vision-Notes-Vol2.pdf) | 337 |
-| Python for Microscopists | YouTube · DigitalSreeni | [PDF](computer-vision/110.Python-for-Microscopists-DigitalSreeni/pdf/Python-for-Microscopists-Notes.pdf) | 427 |
+| Deep Learning: Advanced Computer Vision | Udemy · The Lazy Programmer | [PDF](computer-vision/77.Udemy-Deep-Learning-Advanced-Computer-Vision/pdf/Deep-Learning-Advanced-Computer-Vision-Notes.pdf) | 403 |
+| Python for Microscopists | YouTube · DigitalSreeni | [PDF](computer-vision/110.Python-for-Microscopists-DigitalSreeni/pdf/Python-for-Microscopists-Notes.pdf) | 313 |
 
 #### Natural Language Processing
 
@@ -370,8 +373,8 @@ screenshot placed **right next to the sentence it illustrates**.
 | Natural Language Processing Specialization | Coursera · DeepLearning.AI | [PDF](nlp/66.Coursera-Natural-Language-Processing-Specialization/pdf/NLP-Specialization-Notes.pdf) | 263 |
 | TensorFlow: Working with NLP | LinkedIn Learning | [PDF](nlp/67.Linkedin-TensorFlow-Working-with-NLP/pdf/TensorFlow-Working-with-NLP-Notes.pdf) | 116 |
 | Natural Language Processing with PyTorch | Book · O'Reilly | [PDF](nlp/111.NLP-with-PyTorch-OReilly/pdf/NLP-with-PyTorch-Notes.pdf) | 21 |
-| Natural Language Processing with Python (NLTK) | Book · O'Reilly | [PDF](nlp/112.NLP-with-Python-NLTK-OReilly/pdf/NLP-with-Python-NLTK-Notes.pdf) | 40 |
-| Hugging Face Transformers | Hugging Face course | [PDF](nlp/113.Hugging-Face-Transformers/pdf/Hugging-Face-Transformers-Notes.pdf) | 9 |
+| Natural Language Processing with Python (NLTK) | Book · O'Reilly | [PDF](nlp/112.NLP-with-Python-NLTK-OReilly/pdf/NLP-with-Python-NLTK-Notes.pdf) | 39 |
+| Hugging Face Transformers | Hugging Face course | [PDF](nlp/113.Hugging-Face-Transformers/pdf/Hugging-Face-Transformers-Notes.pdf) | 8 |
 
 #### Generative AI & Agents
 
@@ -394,8 +397,8 @@ screenshot placed **right next to the sentence it illustrates**.
 | Generative AI for Everyone | Coursera · DeepLearning.AI · Andrew Ng | [PDF](generative-ai/32.Generative-AI-for-Everyone/pdf/Generative-AI-for-Everyone-Notes.pdf) | 4 |
 | Build a Language-Learning AI Agent | Course notes | [PDF](generative-ai/40.AI-Agent-Course-Build-a-Language%E2%80%91Learning-Agent-with-OpenAI-LangGraph-Ollama-MCP/pdf/Language-Learning-AI-Agent-Notes.pdf) | 16 |
 | RAG & Fine-Tuning for LLMs | Udemy | [PDF](generative-ai/46.Udemy-RAG-Fine_Tuning-LLM/pdf/RAG-and-Fine-Tuning-LLM-Notes.pdf) | 4 |
-| Generative AI: Cohere LLM University and LLM Courses | Cohere · DeepLearning.AI | [PDF](generative-ai/114.GenAI-Cohere-LLM-University-and-LLM-Courses/pdf/GenAI-Cohere-LLM-University-Notes.pdf) | 112 |
-| LLMs with LangChain and Hugging Face | Practice notebooks | [PDF](generative-ai/115.LLMs-with-LangChain-and-Hugging-Face/pdf/LLMs-with-LangChain-Notes.pdf) | 12 |
+| Generative AI: Cohere LLM University and LLM Courses | Cohere · DeepLearning.AI | [PDF](generative-ai/114.GenAI-Cohere-LLM-University-and-LLM-Courses/pdf/GenAI-Cohere-LLM-University-Notes.pdf) | 79 |
+| LLMs with LangChain and Hugging Face | Practice notebooks | [PDF](generative-ai/115.LLMs-with-LangChain-and-Hugging-Face/pdf/LLMs-with-LangChain-Notes.pdf) | 10 |
 
 #### MLOps & Cloud
 
@@ -420,12 +423,16 @@ screenshot placed **right next to the sentence it illustrates**.
 | Go Programming — Full Course | YouTube · Tech With Tim | [PDF](programming-languages/41.YouTube-Go-Programming-Full-Course-Tech-with-Tim/pdf/Go-Programming-Full-Course-Notes.pdf) | 5 |
 | GPU Setup for TensorFlow and PyTorch | Practice notebooks | [PDF](dev-tools/118.GPU-Setup-TensorFlow-and-PyTorch/pdf/GPU-Setup-Notes.pdf) | 7 |
 | Prolog Practice | Book · Ivan Bratko | [PDF](programming-languages/119.Prolog-Practice/pdf/Prolog-Practice-Notes.pdf) | 3 |
+| Git with VS Code | YouTube · personal notes | [PDF](dev-tools/10.Git/pdf/Git-Notes.pdf) | 6 |
+| Debugging Python in VS Code | Personal notes | [PDF](dev-tools/12.Debugger/pdf/Debugger-Notes.pdf) | 4 |
 
 #### Career & Revision
 
 | Course | Source | PDF | Pages |
 | --- | --- | --- | ---: |
-| Data Science Revision Summaries | Personal notes | [PDF](career/120.Data-Science-Revision-and-Interview-Questions/pdf/Data-Science-Revision-Summaries.pdf) | 329 |
+| Data Science Revision Summaries | Personal notes | [PDF](career/120.Data-Science-Revision-and-Interview-Questions/pdf/Data-Science-Revision-Summaries.pdf) | 332 |
+| Blog Notes | KDnuggets · Analytics Vidhya | [PDF](career/07.Blogs/pdf/Blog-Notes.pdf) | 15 |
+| Interview Feedback and Improvements | Personal notes | [PDF](career/16.Improvements/pdf/Interview-Feedback-Notes.pdf) | 4 |
 <!-- pdf-index:end -->
 
 #### Handwritten Notebook (digital and clean-scan editions)

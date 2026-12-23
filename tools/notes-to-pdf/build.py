@@ -222,7 +222,9 @@ def build(meta: dict, work: str, img_cache: str) -> list[str]:
                 blocks.append(Block("heading", text=title, hkind="part", extra={"kicker": kicker, "num": num}))
                 blocks.extend(parse(path))
                 continue
-        elif path.endswith(".txt"):  # plain text: keep every character as written
+        elif s.get("format") != "markdown" and (path.endswith(".txt") or "." not in os.path.basename(path)):
+            # plain text (".txt" or a bare "notes" file): keep every character as written
+            title = title or (notebook.tidy_name(path) if len(meta["sources"]) > 1 else None)
             path = notebook.text_to_markdown(path, os.path.join(work, "notebooks"))
         if title:
             blocks.append(Block("heading", text=title, hkind="part"))
