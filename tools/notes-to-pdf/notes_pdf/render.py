@@ -305,7 +305,8 @@ class Renderer:
             elif b.kind == "img":
                 parts.append(self.figure(b))
             elif b.kind == "code":
-                parts.append(self.md.render(b.text))
+                # trailing spaces in pre-wrap text hang past the margin and make Chromium shrink the page
+                parts.append(self.md.render("\n".join(ln.rstrip() for ln in b.text.split("\n"))))
             elif b.kind == "para":
                 parts.append(self.paragraph(b))
             else:

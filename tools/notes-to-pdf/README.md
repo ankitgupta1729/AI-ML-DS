@@ -86,9 +86,13 @@ For a course that lives in Jupyter notebooks rather than a `Note.md`, list glob 
 
 Patterns are expanded in the order given, and the files each one matches in natural order
 (`2.ipynb` before `10.ipynb`); `.ipynb_checkpoints` are ignored. Each notebook becomes a part of
-the PDF, titled by its first `#` heading (else its file name). `notes_pdf/notebook.py` reads the
+the PDF, titled by its first `#` heading — unless that heading is only "Chapter 1" and the
+like — else by its file name ("Chapter_2_Python_Basics" → "Chapter 2 · Python Basics"; a notebook
+in a `Chapter04/` folder takes its chapter from the folder). A source can also set `"title"`
+itself (see `117.PySpark-Tutorial`). `notes_pdf/notebook.py` reads the
 notebook (never writes it) and produces Markdown in the build cache: Markdown cells as written,
-code cells as highlighted Python, text output in a lighter *output* block (long output trimmed),
+code cells as highlighted Python, text output in a lighter *output* block (long output trimmed;
+progress bars, `pip install` chatter and placeholder reprs left out), pandas DataFrames as tables,
 and figures from cell outputs and attachments as images. Screenshot realignment is skipped for
 notebooks, and TeX in Markdown cells (`$…$`, `$$…$$`, `\[…\]`) is typeset with KaTeX; without
 `npm install` the maths is printed as TeX instead.

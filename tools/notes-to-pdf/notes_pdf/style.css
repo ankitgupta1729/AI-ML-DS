@@ -168,7 +168,11 @@ pre:has(> code.language-output) {
 
 /* a token longer than the line (######…, a URL, code without spaces) wraps instead of widening
    the page, which would make Chromium shrink the whole PDF */
-main p, main li, main td, main th, main blockquote, main dd, main dt, main h2, main h3, main h4 { overflow-wrap: anywhere; }
+/* safety net: an overhang that still slips through is clipped rather than widening the page */
+main { overflow-x: clip; }
+main p, main li, main blockquote, main dd, main dt, main h2, main h3, main h4 { overflow-wrap: anywhere; }
+/* in ordinary tables only a word that cannot fit is broken ("anywhere" would also narrow the columns) */
+main td, main th { overflow-wrap: break-word; }
 
 /* ---------- tables ---------- */
 table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font: 8.8pt/1.45 var(--sans); break-inside: auto; }

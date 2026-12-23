@@ -35,6 +35,7 @@ def _text(v) -> str:
 
 
 def _fence(body: str, lang: str = "") -> str:
+    body = "\n".join(ln.rstrip() for ln in body.split("\n"))
     ticks = "```"
     while ticks in body:
         ticks += "`"
@@ -43,7 +44,8 @@ def _fence(body: str, lang: str = "") -> str:
 
 # ipython-sql status lines ("* sqlite:///practice.db", "Done.", "3 rows affected.") say nothing in print
 # progress bars (tqdm, Keras, downloads): "config.json: 100%|██████| 570/570 [00:00<00:00, 1.2MB/s]"
-PROGRESS = re.compile(r"\d{1,3}%\|[^|]*\||\d+/\d+ \[[\d:<]+|\[=*>?\.*\] - |\d+(?:\.\d+)?\s?[kMG]?B/s\]")
+PROGRESS = re.compile(r"\d{1,3}%\|[^|]*\||\d+/\d+ \[[\d:<]+|\[=*>?\.*\] - |\d+(?:\.\d+)?\s?[kMG]?B/s\]"
+                      r"|[━─]{8,}|\beta \d+:\d\d:\d\d")
 SQL_STATUS = re.compile(r"^\s*(?:\*\s+\S+://\S*|Done\.|\d+ rows? affected\.)\s*$")
 
 
@@ -290,9 +292,18 @@ def _sentence(line: str) -> bool:
     return len(words) >= 7 and line.rstrip().endswith((".", "?", "!", ":", ","))
 
 
+def _data_line(line: str) -> bool:
+    """Printed data rather than words: "[[ 2, 10],", "-- array([1, 2])", "0.25  0.5" …"""
+    t = line.strip()
+    letters = sum(c.isalpha() for c in t)
+    return len(t) >= 3 and letters / len(t) < 0.3 and any(c.isdigit() or c in "[](){}" for c in t)
+
+
 def _code_like(line: str) -> bool:
     if PROSE.search(line.split("#")[0]):
         return False
+    if _data_line(line):
+        return True
     if CODE_LINE.match(line):
         code = line.split(" #")[0]  # a trailing comment may well read like a sentence
         return not _sentence(code) or code.rstrip().endswith((";", ")", ":")) and "(" in code
@@ -381,7 +392,8 @@ def text_to_markdown(txt_path: str, cache_dir: str) -> str:
                 else:
                     out.append(body.split("\n"))
             else:
-                text = [_escape_text(ln) for ln in grp]
+                # four leading spaces would turn a prose line into an indented code block
+                text = [_escape_text(re.sub(r"^( {4,}|\t+)", "   ", ln)) for ln in grp]
                 # "(113) Operator Overloading": the point's number in bold, so points stand out
                 text = [re.sub(r"^\((\d{1,4})\)(\s|$)", r"**(\1)**\2", ln) for ln in text]
                 # "2. Commands to initialise a repo:" alone would become a section heading
