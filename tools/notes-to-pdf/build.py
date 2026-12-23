@@ -107,7 +107,9 @@ def load_catalog() -> list[dict]:
         meta["out_dir"] = os.path.join(mods[module] if len(sources) > 1 or "notebooks" in entry
                                        else os.path.dirname(src), "pdf")
         meta["notebook_doc"] = any(s["path"].endswith(".ipynb") for s in sources)
-        meta.setdefault("math", meta["notebook_doc"])
+        # notebooks: all TeX; plain-text notes: only $$…$$ ($x$ there is often a shell or SQL variable)
+        text_doc = any(s["path"].endswith(".txt") or "." not in os.path.basename(s["path"]) for s in sources)
+        meta.setdefault("math", True if meta["notebook_doc"] else ("display" if text_doc else False))
         jobs.append(meta)
     return jobs
 

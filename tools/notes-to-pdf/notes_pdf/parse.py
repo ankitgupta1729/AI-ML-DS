@@ -146,9 +146,18 @@ def parse(md_path: str) -> list[Block]:
                     i += 1
                     break
                 i += 1
+            # a fence indented under a list item: drop that indent, or four spaces would turn the
+            # whole block (``` markers included) into an indented code block
+            ind = len(line) - len(line.lstrip())
+            body = [b[ind:] if b[:ind].strip() == "" else b.lstrip() for b in body]
             code = "\n".join(body)
-            # an empty ``` ``` pair is noise, not content
-            if any(line.strip() for line in body[1:-1]):
+            inner = [b for b in body[1:-1] if b.strip()]
+            if inner and all(IMG_LINE.match(b) for b in inner):  # screenshots fenced by mistake
+                for b in inner:
+                    m = IMG_LINE.match(b)
+                    blocks.append(Block("img", src=resolve_path(base, m.group("src")) or "", alt=m.group("alt"),
+                                        extra={"ref": m.group("src")}))
+            elif inner:  # an empty ``` ``` pair is noise, not content
                 blocks.append(Block("code", text=code))
             continue
         im = IMG_LINE.match(line)

@@ -35,7 +35,7 @@
     {"module": "04.Theory", "source": "2.GenAI/Databricks/Notes-2/GenAI_Databricks_Notes-2.md", "category": "genai",
      "file": "GenAI-Databricks-Notes-2", "title": "Generative AI & LLMs — Part 2", "short": "GenAI · Databricks · Part 2",
      "provider": "Databricks Academy", "subtitle": "Retrieval-augmented generation, vector search and building LLM applications"},
-    {"module": "04.Theory", "source": "2.GenAI/Databricks/Notes-3/GenAI_Databricks_Notes-3.md", "category": "genai",
+    {"module": "04.Theory", "source": "2.GenAI/Databricks/Notes-3/GenAI_Databricks_Notes-3.md", "category": "genai", "math": true,
      "file": "GenAI-Databricks-Notes-3", "title": "Generative AI & LLMs — Part 3", "short": "GenAI · Databricks · Part 3",
      "provider": "Databricks Academy", "subtitle": "Agents, evaluation, governance and deploying GenAI solutions"},
 

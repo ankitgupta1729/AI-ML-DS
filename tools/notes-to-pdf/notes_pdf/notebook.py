@@ -173,7 +173,7 @@ def convert(nb_path: str, cache_dir: str) -> tuple[str, str, str, str]:
             if not title:
                 m = next((H1.match(line) for line in src.split("\n") if H1.match(line)), None)
                 if m:
-                    title = re.sub(r"[*_`]", "", m.group(1)).strip()
+                    title = re.sub(r"<[^>]+>|[*_`]", "", m.group(1)).strip()
                     src = src.replace(m.group(0), "", 1)
             # pasted images live in the cell's attachments
             for name, mimes in (cell.get("attachments") or {}).items():
@@ -240,7 +240,7 @@ MATH_ALNUM = re.compile("[\U0001D400-\U0001D7FF]")
 
 
 # C0/C1 control characters (stray escapes, mis-decoded bytes) print as boxes from a fallback font
-CONTROL = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
+CONTROL = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\ufffd]")
 
 
 def plain_letters(text: str) -> str:
@@ -295,6 +295,18 @@ def _is_code(chunk: list[str]) -> bool:
 def _keep_bold(line: str) -> str:
     # **bold** written in a plain note is meant as emphasis: keep it after escaping
     return re.sub(r"\\\*\\\*(\S(?:.*?\S)?)\\\*\\\*", r"**\1**", line)
+
+
+def _esc(m: re.Match) -> str:
+    # brackets as character references: "\\[" would read as the start of TeX display maths
+    return {"[": "&#91;", "]": "&#93;"}.get(m.group(1), "\\" + m.group(1))
+
+
+def _escape_text(line: str) -> str:
+    """Escape Markdown in a prose line, leaving $$…$$ TeX alone so it can be typeset."""
+    parts = re.split(r"(\$\$.+?\$\$)", line)
+    return "".join(p if p.startswith("$$") and p.endswith("$$") and len(p) > 4
+                   else _keep_bold(TEXT_SPECIAL.sub(_esc, p)) for p in parts)
 
 
 def text_to_markdown(txt_path: str, cache_dir: str) -> str:
@@ -352,7 +364,7 @@ def text_to_markdown(txt_path: str, cache_dir: str) -> str:
                 else:
                     out.append(body.split("\n"))
             else:
-                text = [_keep_bold(TEXT_SPECIAL.sub(r"\\\1", ln)) for ln in grp]
+                text = [_escape_text(ln) for ln in grp]
                 # "(113) Operator Overloading": the point's number in bold, so points stand out
                 text = [re.sub(r"^\((\d{1,4})\)(\s|$)", r"**(\1)**\2", ln) for ln in text]
                 # "2. Commands to initialise a repo:" alone would become a section heading

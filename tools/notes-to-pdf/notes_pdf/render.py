@@ -84,6 +84,31 @@ def _md(breaks: bool) -> MarkdownIt:
     return md
 
 
+TABLE_ROW = re.compile(r"^\s*\|.*\|\s*$")
+TABLE_RULE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
+
+
+def _complete_tables(text: str) -> str:
+    """A pipe table written without its |---| row is printed as text by Markdown; add the row."""
+    lines, out, i = text.split("\n"), [], 0
+    while i < len(lines):
+        j = i
+        while j < len(lines) and TABLE_ROW.match(lines[j]):
+            j += 1
+        run = lines[i:j]
+        if len(run) >= 2 and not any(TABLE_RULE.match(r) for r in run):
+            cols = run[0].strip().strip("|").count("|") + 1
+            out += [run[0], "|" + " --- |" * cols] + run[1:]
+            i = j
+        elif run:
+            out += run
+            i = j
+        else:
+            out.append(lines[i])
+            i += 1
+    return "\n".join(out)
+
+
 class Renderer:
     def __init__(self, meta: dict, base_dir: str, image_info):
         self.meta = meta
@@ -224,6 +249,8 @@ class Renderer:
             return text
 
         def keep(m):
+            if m.group("i") is not None and self.meta.get("math") == "display":
+                return m.group(0)  # inline $…$ is not maths in plain-text notes
             tex, display = (m.group("d"), True) if m.group("d") is not None else \
                 ((m.group("b"), True) if m.group("b") is not None else (m.group("i"), False))
             self.math.append((tex.strip(), display))
@@ -247,7 +274,7 @@ class Renderer:
         return re.sub(r"\ue000MATH(\d+)\ue001", lambda m: htmls[int(m.group(1))], out)
 
     def _md_block(self, text: str, base: str | None = None) -> str:
-        text = self._protect_math(text)
+        text = self._protect_math(_complete_tables(text))
         # images embedded inside prose (hand-placed) keep their position
         def sub(m):
             src = resolve_path(base or self.base, m.group("src"))

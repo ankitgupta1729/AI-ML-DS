@@ -384,7 +384,7 @@ screenshot placed **right next to the sentence it illustrates**.
 | Generative AI & LLMs — Part 1 | Databricks Academy | [PDF](foundations/04.Theory/2.GenAI/Databricks/Notes-1/pdf/GenAI-Databricks-Notes-1.pdf) | 42 |
 | Generative AI & LLMs — Part 2 | Databricks Academy | [PDF](foundations/04.Theory/2.GenAI/Databricks/Notes-2/pdf/GenAI-Databricks-Notes-2.pdf) | 33 |
 | Generative AI & LLMs — Part 3 | Databricks Academy | [PDF](foundations/04.Theory/2.GenAI/Databricks/Notes-3/pdf/GenAI-Databricks-Notes-3.pdf) | 39 |
-| LlamaIndex & Retrieval-Augmented Generation | Udemy | [PDF](generative-ai/20.LlamaIndex/pdf/LlamaIndex-Notes.pdf) | 15 |
+| LlamaIndex & Retrieval-Augmented Generation | Udemy | [PDF](generative-ai/20.LlamaIndex/pdf/LlamaIndex-Notes.pdf) | 18 |
 | LLM Fine-Tuning | Pierian Training | [PDF](generative-ai/22.LLM_Fine_Tuning/pdf/LLM-Fine-Tuning-Notes.pdf) | 7 |
 | LangChain | Course notes | [PDF](generative-ai/23.LangChain/pdf/LangChain-Notes.pdf) | 12 |
 | Level Up LLM Applications with LangChain | LinkedIn Learning | [PDF](generative-ai/24.LangChain2/pdf/LangChain-LLM-Applications-Notes.pdf) | 23 |
