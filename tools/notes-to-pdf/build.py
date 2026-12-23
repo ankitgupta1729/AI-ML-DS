@@ -213,11 +213,15 @@ def build(meta: dict, work: str, img_cache: str) -> list[str]:
         path, title = s["path"], s.get("title")
         if path.endswith(".ipynb"):
             try:
-                path, nb_title = notebook.convert(path, os.path.join(work, "notebooks"))
+                path, nb_title, kicker, num = notebook.convert(path, os.path.join(work, "notebooks"))
             except (ValueError, KeyError, OSError) as e:
                 print(f"  ! notebook skipped {os.path.relpath(s['path'], ROOT)}: {e}", file=sys.stderr)
                 continue
             title = title or nb_title
+            if kicker and not s.get("title"):
+                blocks.append(Block("heading", text=title, hkind="part", extra={"kicker": kicker, "num": num}))
+                blocks.extend(parse(path))
+                continue
         elif path.endswith(".txt"):  # plain text: keep every character as written
             path = notebook.text_to_markdown(path, os.path.join(work, "notebooks"))
         if title:

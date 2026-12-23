@@ -63,6 +63,68 @@ def tidy_name(path: str) -> str:
     return stem[:1].upper() + stem[1:] if stem else os.path.basename(path)
 
 
+# "Chapter_2_Python_Basics", "APPENDIX_A _Advanced_NumPy", "Task_2.2.a_…", "1.1_What_Is…", "02_01_vae…"
+NAMED = re.compile(r"^(chapter|chater|appendix|lesson|lecture|module|part|task|week|unit|tutorial)[ _.-]*"
+                   r"([0-9]+(?:\.[0-9]+)*(?:\.?[a-z])?|[a-z])(?![a-z])[ _.-]*(.*)$", re.I)
+TRAILING = re.compile(r"^(.+?)[ _-]+(tutorial|task|lesson|lecture|part|chapter|week)[ _-]*([0-9]+)$", re.I)
+NUMBERED = re.compile(r"^([0-9]+(?:[._][0-9]+)*[a-z]?)[ _.-]+(.*)$", re.I)
+
+
+def name_parts(path: str) -> tuple[str, str, str]:
+    """(kicker, number, title) from a notebook's file name; kicker is "" when the name has no number."""
+    stem = os.path.splitext(os.path.basename(path))[0].strip()
+    m = NAMED.match(stem)
+    if m and not m.group(3).strip(" _.-"):  # "Chapter_2": no title beyond the number
+        return "", "", tidy_name(stem)
+    m = m or TRAILING.match(stem)
+    if m and m.re is TRAILING:  # "pyspark_tutorial_1" -> Tutorial 1 · Pyspark
+        return m.group(2).capitalize(), m.group(3), tidy_name(m.group(1))
+    if m:
+        word = {"chater": "Chapter"}.get(m.group(1).lower(), m.group(1).capitalize())
+        return word, m.group(2).upper() if len(m.group(2)) == 1 and m.group(2).isalpha() else m.group(2), \
+            tidy_name(m.group(3) or stem)
+    m = NUMBERED.match(stem)
+    if m:
+        num = re.sub(r"_", ".", m.group(1)).lstrip("0") or "0"
+        num = ".".join(p.lstrip("0") or "0" for p in num.split(".")) if "." in num else num
+        return "Notebook", num, tidy_name(m.group(2))
+    return "", "", tidy_name(stem)
+
+
+# notebook cells that only install or download things: their output is progress noise
+SETUP_CELL = re.compile(r"^\s*[!%]\s*(pip3?|conda|mamba|uv|apt(-get)?|brew|wget|curl|git|unzip|tar|gdown|nvidia-smi)\b")
+
+
+MAX_TABLE_ROWS = 15
+MAX_TABLE_COLS = 9
+TABLE = re.compile(r"<table\b.*?</table>", re.S | re.I)
+
+
+def dataframe_table(html_text: str) -> str:
+    """A pandas DataFrame's HTML as a plain, print-sized table, or "" when it would not fit a page."""
+    m = TABLE.search(html_text or "")
+    if not m or "dataframe" not in m.group(0):
+        return ""
+    t = m.group(0)
+    t = re.sub(r"<(/?)(table|thead|tbody|tr|th|td)\b[^>]*>", lambda mm: f"<{mm.group(1)}{mm.group(2)}>", t, flags=re.I)
+    t = re.sub(r"<(?!/?(table|thead|tbody|tr|th|td)\b)[^>]+>", "", t, flags=re.I)  # no styles, links or scripts
+    rows = re.findall(r"<tr>.*?</tr>", t, re.S)
+    if not rows:
+        return ""
+    ncols = max(len(re.findall(r"<t[hd]>", r)) for r in rows)
+    if ncols > MAX_TABLE_COLS:
+        return ""
+    head = re.search(r"<thead>.*?</thead>", t, re.S)
+    body = re.search(r"<tbody>(.*?)</tbody>", t, re.S)
+    body_rows = re.findall(r"<tr>.*?</tr>", body.group(1), re.S) if body else rows
+    more = len(body_rows) - MAX_TABLE_ROWS
+    if more > 0:
+        body_rows = body_rows[:MAX_TABLE_ROWS] + [f'<tr><td colspan="{ncols}">… {more} more rows</td></tr>']
+    html_out = ('<table class="df">' + (head.group(0) if head else "") + "<tbody>" + "".join(body_rows)
+                + "</tbody></table>")
+    return re.sub(r"\s*\n\s*", " ", html_out)  # one line, so Markdown keeps it as a single HTML block
+
+
 def _save(data: bytes, ext: str, out_dir: str) -> str:
     key = hashlib.sha1(data).hexdigest()
     p = os.path.join(out_dir, f"{key}.{ext}")
@@ -72,8 +134,12 @@ def _save(data: bytes, ext: str, out_dir: str) -> str:
     return p
 
 
-def convert(nb_path: str, cache_dir: str) -> tuple[str, str]:
-    """Write the Markdown version of ``nb_path`` into ``cache_dir``; return (md path, title)."""
+def convert(nb_path: str, cache_dir: str) -> tuple[str, str, str, str]:
+    """Write the Markdown version of ``nb_path`` into ``cache_dir``.
+
+    Returns (md path, title, kicker, number): the title is the notebook's first ``#`` heading, else
+    the tidied file name; kicker and number ("Chapter", "2") come from the file name, if it has one.
+    """
     img_dir = os.path.join(cache_dir, "nb-images")
     os.makedirs(img_dir, exist_ok=True)
     with open(nb_path, encoding="utf-8") as f:
@@ -125,7 +191,9 @@ def convert(nb_path: str, cache_dir: str) -> tuple[str, str]:
                 if len(lines) > MAX_CODE_LINES:
                     lines = lines[:MAX_CODE_LINES] + [f"# … ({len(src.splitlines()) - MAX_CODE_LINES} more lines)"]
                 parts.append(_fence("\n".join(lines), lang))
-            for out in cell.get("outputs") or []:
+            code_lines = [line for line in src.split("\n") if line.strip()]
+            setup_only = bool(code_lines) and all(SETUP_CELL.match(line) for line in code_lines)
+            for out in [] if setup_only else (cell.get("outputs") or []):
                 ot = out.get("output_type")
                 if ot == "stream":
                     t = _trim(_text(out.get("text")), MAX_OUT_LINES, MAX_OUT_CHARS)
@@ -138,6 +206,8 @@ def convert(nb_path: str, cache_dir: str) -> tuple[str, str]:
                         raw = base64.b64decode(_text(data[img]))
                         p = _save(raw, "png" if "png" in img else "jpg", img_dir)
                         parts.append(f"![]({p})")
+                    elif dataframe_table(_text(data.get("text/html"))):
+                        parts.append(dataframe_table(_text(data["text/html"])))
                     elif "text/markdown" in data:
                         parts.append(_text(data["text/markdown"]).strip())
                     elif "text/plain" in data or "text" in data:
@@ -149,12 +219,13 @@ def convert(nb_path: str, cache_dir: str) -> tuple[str, str]:
                     parts.append(_fence(f"{ename}: {evalue}"[:600], "output"))
         elif kind == "raw" and src.strip():
             parts.append(_fence(src, "output"))
-    title = title or tidy_name(nb_path)
+    kicker, num, name_title = name_parts(nb_path)
+    title = title or name_title
     key = hashlib.sha1(os.path.abspath(nb_path).encode()).hexdigest()[:12]
     md = os.path.join(cache_dir, f"{key}-{re.sub(r'[^A-Za-z0-9]+', '-', tidy_name(nb_path))[:60]}.md")
     with open(md, "w", encoding="utf-8") as f:
         f.write(plain_letters("\n\n".join(parts)) + "\n")
-    return md, title
+    return md, title, kicker, num
 
 
 # 𝑡, 𝛼, 𝐵 … (Mathematical Alphanumeric Symbols, pasted from web pages) are in none of the bundled fonts

@@ -275,7 +275,7 @@ def tidy_headings(blocks: list[Block]) -> list[Block]:
     for i, b in enumerate(out):
         if b.kind != "heading" or not b.hkind.startswith(("atx", "setext")):
             continue
-        m = re.match(r"^\s*(\d{1,3})[.)]\s*(.*?)\s*:?\s*$", b.text)
+        m = re.match(r"^\s*(\d{1,3})[.)](?!\d)\s*(.*?)\s*:?\s*$", b.text)  # not "2.2 Title"
         if m:
             b.extra["num"] = m.group(1)
             b.extra["bare"] = m.group(2)

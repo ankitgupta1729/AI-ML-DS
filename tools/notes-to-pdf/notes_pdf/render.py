@@ -136,6 +136,8 @@ class Renderer:
             label, title = f"{'Lecture' if transcript or level > 1 else 'Section'} {b.num}", b.extra.get("title", "")
         elif b.hkind == "numtitle":
             label, title = f"{b.num}", clean_heading(b.text)
+        elif b.extra.get("kicker"):  # notebook part: "Chapter 2", "Appendix A"
+            label, title = f'{b.extra["kicker"]} {b.extra["num"]}', clean_heading(b.text)
         elif "num" in b.extra:  # "## 16. Spark Web UI" (see titles.tidy_headings)
             label, title = b.extra["num"], clean_heading(b.extra["bare"])
         else:
@@ -161,8 +163,9 @@ class Renderer:
             if m:  # "02 Installing Anaconda" -> kicker 02, title "Installing Anaconda"
                 num, title = m.group(1), m.group(2)
                 self.toc[-1] = (level, hid, label or f"Section {num}", title)
-            kicker = {"numtitle": "Topic", "part": "Part",
-                      "marker": "Lecture" if transcript else "Section"}.get(b.hkind, "Section")
+            default = {"numtitle": "Topic", "part": "Part",
+                       "marker": "Lecture" if transcript else "Section"}.get(b.hkind, "Section")
+            kicker = b.extra.get("kicker") or default
             inner = f'<span class="kicker">{kicker} <b>{html.escape(num)}</b></span> '
             if b.hkind == "marker":
                 shown = html.escape(title) if title else "&#8203;"
