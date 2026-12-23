@@ -79,7 +79,7 @@ For a course that lives in Jupyter notebooks rather than a `Note.md`, list glob 
 (relative to the module, `**` allowed) under `notebooks` instead of `source`:
 
 ```json
-{"module": "81.ISLP-Introduction-to-Statistical-Learning-with-Python", "notebooks": ["Chapter_*.ipynb"],
+{"module": "105.ISLP-Introduction-to-Statistical-Learning-with-Python", "notebooks": ["Chapter_*.ipynb"],
  "category": "ml", "file": "ISLP-Notes", "title": "An Introduction to Statistical Learning with Python",
  "short": "ISLP", "provider": "Book · …", "subtitle": "…"}
 ```

@@ -12,8 +12,8 @@ Classic NLP and transformers.
 | [`65.The-Ultimate-Beginners-Guide-to-Natural-Language-Processing`](65.The-Ultimate-Beginners-Guide-to-Natural-Language-Processing) | [note.md](65.The-Ultimate-Beginners-Guide-to-Natural-Language-Processing/note.md) | [PDF](65.The-Ultimate-Beginners-Guide-to-Natural-Language-Processing/pdf/Beginners-Guide-to-NLP-Notes.pdf) |
 | [`66.Coursera-Natural-Language-Processing-Specialization`](66.Coursera-Natural-Language-Processing-Specialization) | [note.md](66.Coursera-Natural-Language-Processing-Specialization/note.md) | [PDF](66.Coursera-Natural-Language-Processing-Specialization/pdf/NLP-Specialization-Notes.pdf) |
 | [`67.Linkedin-TensorFlow-Working-with-NLP`](67.Linkedin-TensorFlow-Working-with-NLP) | [Note.md](67.Linkedin-TensorFlow-Working-with-NLP/Note.md) | [PDF](67.Linkedin-TensorFlow-Working-with-NLP/pdf/TensorFlow-Working-with-NLP-Notes.pdf) |
-| [`87.NLP-with-PyTorch-OReilly`](87.NLP-with-PyTorch-OReilly) | [SOURCE.md](87.NLP-with-PyTorch-OReilly/SOURCE.md) · notebooks | [PDF](87.NLP-with-PyTorch-OReilly/pdf/NLP-with-PyTorch-Notes.pdf) |
-| [`88.NLP-with-Python-NLTK-OReilly`](88.NLP-with-Python-NLTK-OReilly) | [SOURCE.md](88.NLP-with-Python-NLTK-OReilly/SOURCE.md) · notebooks | [PDF](88.NLP-with-Python-NLTK-OReilly/pdf/NLP-with-Python-NLTK-Notes.pdf) |
-| [`89.Hugging-Face-Transformers`](89.Hugging-Face-Transformers) | [SOURCE.md](89.Hugging-Face-Transformers/SOURCE.md) · notebooks | [PDF](89.Hugging-Face-Transformers/pdf/Hugging-Face-Transformers-Notes.pdf) |
+| [`111.NLP-with-PyTorch-OReilly`](111.NLP-with-PyTorch-OReilly) | [SOURCE.md](111.NLP-with-PyTorch-OReilly/SOURCE.md) · notebooks | [PDF](111.NLP-with-PyTorch-OReilly/pdf/NLP-with-PyTorch-Notes.pdf) |
+| [`112.NLP-with-Python-NLTK-OReilly`](112.NLP-with-Python-NLTK-OReilly) | [SOURCE.md](112.NLP-with-Python-NLTK-OReilly/SOURCE.md) · notebooks | [PDF](112.NLP-with-Python-NLTK-OReilly/pdf/NLP-with-Python-NLTK-Notes.pdf) |
+| [`113.Hugging-Face-Transformers`](113.Hugging-Face-Transformers) | [SOURCE.md](113.Hugging-Face-Transformers/SOURCE.md) · notebooks | [PDF](113.Hugging-Face-Transformers/pdf/Hugging-Face-Transformers-Notes.pdf) |
 
 [← Back to the repository overview](../README.md)

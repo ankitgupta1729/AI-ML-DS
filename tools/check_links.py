@@ -74,7 +74,7 @@ def check_catalog(known: set[str]) -> int:
     modules = {}
     for p in known:
         name = os.path.basename(p)
-        if re.match(r"^\d{2}\.", name) and p.count("/") == 1:
+        if re.match(r"^\d{2,3}\.", name) and p.count("/") == 1:
             modules[name] = p
     bad = 0
     for e in cat["notes"]:

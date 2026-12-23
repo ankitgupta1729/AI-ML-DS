@@ -8,6 +8,6 @@ Interview preparation, revision summaries, blogs, talks and retrospectives.
 | [`07.Blogs`](07.Blogs) | — | — |
 | [`08.YouTube`](08.YouTube) | — | — |
 | [`16.Improvements`](16.Improvements) | — | — |
-| [`96.Data-Science-Revision-and-Interview-Questions`](96.Data-Science-Revision-and-Interview-Questions) | [SOURCE.md](96.Data-Science-Revision-and-Interview-Questions/SOURCE.md) · text summaries | [PDF](96.Data-Science-Revision-and-Interview-Questions/pdf/Data-Science-Revision-Summaries.pdf) |
+| [`120.Data-Science-Revision-and-Interview-Questions`](120.Data-Science-Revision-and-Interview-Questions) | [SOURCE.md](120.Data-Science-Revision-and-Interview-Questions/SOURCE.md) · text summaries | [PDF](120.Data-Science-Revision-and-Interview-Questions/pdf/Data-Science-Revision-Summaries.pdf) |
 
 [← Back to the repository overview](../README.md)

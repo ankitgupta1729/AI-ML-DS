@@ -36,7 +36,7 @@ from notes_pdf.titles import annotate, tidy_headings  # noqa: E402
 MAX_VOLUME_BYTES = 38 * 1000 * 1000
 # notebook courses carry many small plots and long highlighted code, which cost more PDF per image byte
 NOTEBOOK_VOLUME_BYTES = 26 * 1000 * 1000
-MODULE_DIR = re.compile(r"^\d{2}\.")
+MODULE_DIR = re.compile(r"^\d{2,3}\.")
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "AI-ML-DS", "__pycache__", "50.Andrew-Ng-Course-Material"}
 
 

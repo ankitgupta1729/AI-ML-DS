@@ -91,9 +91,9 @@ Every course module follows the same shape:
 | [`04.Theory`](foundations/04.Theory) | ML, GenAI and Data Engineering theory notes |
 | [`13.Decorators`](foundations/13.Decorators) | A deep dive into Python decorators |
 | [`45.Python-for-Everybody-…`](foundations/45.Python-for-Everybody-University-of-Michigan-Charles-Severance-PhD) | Coursework — Python for Everybody (Univ. of Michigan) |
-| [`77.Python-for-Data-Analysis`](foundations/77.Python-for-Data-Analysis) | Wes McKinney's book chapter by chapter — NumPy, pandas, cleaning, wrangling, plotting, group-by, time series |
-| [`78.Advanced-Python`](foundations/78.Advanced-Python) | Fluent Python — the data model, special methods and sequences |
-| [`79.Python-3-Object-Oriented-Programming`](foundations/79.Python-3-Object-Oriented-Programming) | Dusty Phillips' book — classes, inheritance, exceptions, when to use OOP |
+| [`101.Python-for-Data-Analysis`](foundations/101.Python-for-Data-Analysis) | Wes McKinney's book chapter by chapter — NumPy, pandas, cleaning, wrangling, plotting, group-by, time series |
+| [`102.Advanced-Python`](foundations/102.Advanced-Python) | Fluent Python — the data model, special methods and sequences |
+| [`103.Python-3-Object-Oriented-Programming`](foundations/103.Python-3-Object-Oriented-Programming) | Dusty Phillips' book — classes, inheritance, exceptions, when to use OOP |
 
 </details>
 
@@ -104,8 +104,8 @@ Every course module follows the same shape:
 | --- | --- |
 | [`02.PySpark`](data-engineering/02.PySpark) | Distributed data processing with Apache Spark |
 | [`14.Databricks`](data-engineering/14.Databricks) | Lakehouse fundamentals and Databricks workflows |
-| [`92.Building-ETL-Pipelines-with-Python`](data-engineering/92.Building-ETL-Pipelines-with-Python) | Packt book — extraction, transformation, loading, pipelines, testing and logging |
-| [`93.PySpark-Tutorial`](data-engineering/93.PySpark-Tutorial) | PySpark DataFrames, missing values, filters, group-by and MLlib |
+| [`116.Building-ETL-Pipelines-with-Python`](data-engineering/116.Building-ETL-Pipelines-with-Python) | Packt book — extraction, transformation, loading, pipelines, testing and logging |
+| [`117.PySpark-Tutorial`](data-engineering/117.PySpark-Tutorial) | PySpark DataFrames, missing values, filters, group-by and MLlib |
 
 </details>
 
@@ -124,11 +124,11 @@ Full lecture notes with figures for all three courses of the DeepLearning.AI / S
 | [`68.Mastering-Time-Series-Forecasting-using-Python-in-3-Weeks`](machine-learning/68.Mastering-Time-Series-Forecasting-using-Python-in-3-Weeks) | Time series forecasting — components, regression, decomposition, autoregression, smoothing, ARIMA/SARIMA |
 | [`69.Udemy-Time-Series-Analysis-Real-world-use-cases-in-python`](machine-learning/69.Udemy-Time-Series-Analysis-Real-world-use-cases-in-python) | Time series projects — Bitcoin prices, births and the S&P 500 |
 | [`70.Udemy-Python-for-Time-Series-Data-Analysis-and-Forecasting`](machine-learning/70.Udemy-Python-for-Time-Series-Data-Analysis-and-Forecasting) | Statistics and pandas refreshers, stationarity and seasonality, ARIMA, gold-price forecasting |
-| [`80.Python-Machine-Learning-Sebastian-Raschka`](machine-learning/80.Python-Machine-Learning-Sebastian-Raschka) | Sebastian Raschka's book — scikit-learn, preprocessing, evaluation, ensembles, clustering, neural nets in TensorFlow |
-| [`81.ISLP-Introduction-to-Statistical-Learning-with-Python`](machine-learning/81.ISLP-Introduction-to-Statistical-Learning-with-Python) | ISLP labs — regression, classification, resampling, regularisation, trees, SVMs, deep learning |
-| [`82.Debugging-Machine-Learning-Models-with-Python`](machine-learning/82.Debugging-Machine-Learning-Models-with-Python) | Debugging and testing ML code, bias/variance, explainability, fairness, model assertions |
-| [`83.Machine-Learning-Algorithms-from-Scratch`](machine-learning/83.Machine-Learning-Algorithms-from-Scratch) | Linear regression, perceptrons, an MLP and a CNN implemented from scratch with NumPy |
-| [`84.Time-Series-Analysis-Practice`](machine-learning/84.Time-Series-Analysis-Practice) | EDA, moving averages, AR with ACF/PACF and ARIMA on real series |
+| [`104.Python-Machine-Learning-Sebastian-Raschka`](machine-learning/104.Python-Machine-Learning-Sebastian-Raschka) | Sebastian Raschka's book — scikit-learn, preprocessing, evaluation, ensembles, clustering, neural nets in TensorFlow |
+| [`105.ISLP-Introduction-to-Statistical-Learning-with-Python`](machine-learning/105.ISLP-Introduction-to-Statistical-Learning-with-Python) | ISLP labs — regression, classification, resampling, regularisation, trees, SVMs, deep learning |
+| [`106.Debugging-Machine-Learning-Models-with-Python`](machine-learning/106.Debugging-Machine-Learning-Models-with-Python) | Debugging and testing ML code, bias/variance, explainability, fairness, model assertions |
+| [`107.Machine-Learning-Algorithms-from-Scratch`](machine-learning/107.Machine-Learning-Algorithms-from-Scratch) | Linear regression, perceptrons, an MLP and a CNN implemented from scratch with NumPy |
+| [`108.Time-Series-Analysis-Practice`](machine-learning/108.Time-Series-Analysis-Practice) | EDA, moving averages, AR with ACF/PACF and ARIMA on real series |
 
 </details>
 
@@ -148,7 +148,7 @@ Convolutional architectures, transfer learning, GANs, and the TensorBoard workfl
 | [`57.Convolutional-Neural-Networks-with-Pytorch`](deep-learning/57.Convolutional-Neural-Networks-with-Pytorch) | Deep-learning fundamentals and CNNs in PyTorch |
 | [`58.Udemy-PyTorch-Tutorial-…`](deep-learning/58.Udemy-PyTorch-Tutorial-Neural-Networks-&-Deep-Learning-in-Python) | The Python data stack, tensors, ANNs, CNNs and transfer learning |
 | [`59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch`](deep-learning/59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch) | Modern CNN architectures, detection and segmentation |
-| [`85.Generative-Deep-Learning`](deep-learning/85.Generative-Deep-Learning) | David Foster's book — autoencoders, VAEs, GANs, CycleGAN, LSTMs for text and music |
+| [`109.Generative-Deep-Learning`](deep-learning/109.Generative-Deep-Learning) | David Foster's book — autoencoders, VAEs, GANs, CycleGAN, LSTMs for text and music |
 
 > [!TIP]
 > Modules 51 and 53 ship their TensorBoard run logs. Point TensorBoard at them to replay the
@@ -173,7 +173,7 @@ Classic image processing, detection and recognition, face swapping and deepfakes
 | [`74.Udemy-Computer-Vision-Python-Face-Swap-…`](computer-vision/74.Udemy-Computer-Vision-Python-Face-Swap-%26-Quick-Deepfake-in-Colab) | Landmark-based face swap on images, webcam and video; deepfake animation with the First Order Motion Model in Colab |
 | [`75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake`](computer-vision/75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake) | PyTorch background, Faiss image search, modern augmentation, self-supervised representation learning (Jigsaw, NPID, PIRL, SimCLR, SupCon) |
 | [`76.Udemy-Learn-OpenCV-for-Computer-Vision`](computer-vision/76.Udemy-Learn-OpenCV-for-Computer-Vision) | OpenCV from the ground up — image manipulation and arithmetic, edges, morphology, thresholding, segmentation, features, motion detection, a cartoonify project |
-| [`86.Python-for-Microscopists-DigitalSreeni`](computer-vision/86.Python-for-Microscopists-DigitalSreeni) | DigitalSreeni's tutorials — U-Net and StarDist segmentation, tracking, denoising, YOLO for microscopy (third-party code) |
+| [`110.Python-for-Microscopists-DigitalSreeni`](computer-vision/110.Python-for-Microscopists-DigitalSreeni) | DigitalSreeni's tutorials — U-Net and StarDist segmentation, tracking, denoising, YOLO for microscopy (third-party code) |
 
 </details>
 
@@ -190,9 +190,9 @@ Classic image processing, detection and recognition, face swapping and deepfakes
 | [`65.Ultimate-Beginners-Guide-to-NLP`](nlp/65.The-Ultimate-Beginners-Guide-to-Natural-Language-Processing) | POS tagging, lemmatization, stemming, NER, sentiment classification |
 | [`66.Coursera-NLP-Specialization`](nlp/66.Coursera-Natural-Language-Processing-Specialization) | DeepLearning.AI specialization — vector spaces, probabilistic, sequence and attention models |
 | [`67.Linkedin-TensorFlow-Working-with-NLP`](nlp/67.Linkedin-TensorFlow-Working-with-NLP) | Transformers and BERT for NLP with TensorFlow |
-| [`87.NLP-with-PyTorch-OReilly`](nlp/87.NLP-with-PyTorch-OReilly) | O'Reilly — text representations and traditional NLP |
-| [`88.NLP-with-Python-NLTK-OReilly`](nlp/88.NLP-with-Python-NLTK-OReilly) | O'Reilly (NLTK book) — language processing, corpora and lexical resources |
-| [`89.Hugging-Face-Transformers`](nlp/89.Hugging-Face-Transformers) | Hugging Face course — what transformers can do with pipelines |
+| [`111.NLP-with-PyTorch-OReilly`](nlp/111.NLP-with-PyTorch-OReilly) | O'Reilly — text representations and traditional NLP |
+| [`112.NLP-with-Python-NLTK-OReilly`](nlp/112.NLP-with-Python-NLTK-OReilly) | O'Reilly (NLTK book) — language processing, corpora and lexical resources |
+| [`113.Hugging-Face-Transformers`](nlp/113.Hugging-Face-Transformers) | Hugging Face course — what transformers can do with pipelines |
 
 </details>
 
@@ -215,8 +215,8 @@ Classic image processing, detection and recognition, face swapping and deepfakes
 | [`40.AI-Agent-Course-…-MCP`](generative-ai/40.AI-Agent-Course-Build-a-Language‑Learning-Agent-with-OpenAI-LangGraph-Ollama-MCP) | Language-learning agent: OpenAI + LangGraph + Ollama + MCP |
 | [`46.Udemy-RAG-Fine_Tuning-LLM`](generative-ai/46.Udemy-RAG-Fine_Tuning-LLM) | RAG versus fine-tuning |
 | [`17.OpenCode`](generative-ai/17.OpenCode) | Open-source coding agent experiments |
-| [`90.GenAI-Cohere-LLM-University-and-LLM-Courses`](generative-ai/90.GenAI-Cohere-LLM-University-and-LLM-Courses) | Cohere LLM University — embeddings, classification, chatbots, prompts, semantic search; LLM dialogue summarisation |
-| [`91.LLMs-with-LangChain-and-Hugging-Face`](generative-ai/91.LLMs-with-LangChain-and-Hugging-Face) | Hugging Face and OpenAI models through LangChain |
+| [`114.GenAI-Cohere-LLM-University-and-LLM-Courses`](generative-ai/114.GenAI-Cohere-LLM-University-and-LLM-Courses) | Cohere LLM University — embeddings, classification, chatbots, prompts, semantic search; LLM dialogue summarisation |
+| [`115.LLMs-with-LangChain-and-Hugging-Face`](generative-ai/115.LLMs-with-LangChain-and-Hugging-Face) | Hugging Face and OpenAI models through LangChain |
 
 </details>
 
@@ -247,8 +247,8 @@ Classic image processing, detection and recognition, face swapping and deepfakes
 | [`15.uv_demo`](dev-tools/15.uv_demo) · [`37`](dev-tools/37.Youtube-UV-A-Faster-All-in-One-Package-Manager-to-Replace-Pip-and-Venv) · [`38`](dev-tools/38.Stop-Using-Pip-This-New-Tool-is-100x-Faster-%28UV-Tutorial%29) | `uv` — the fast Python package manager |
 | [`21.pipenv-course`](dev-tools/21.pipenv-course) | Environment management with Pipenv |
 | [`19.Go`](programming-languages/19.Go) · [`41`](programming-languages/41.YouTube-Go-Programming-Full-Course-Tech-with-Tim) · [`42`](programming-languages/42.Learn-Go-With-This-ONE-Project-Tech-with-Tim) | Go programming — course + project work |
-| [`94.GPU-Setup-TensorFlow-and-PyTorch`](dev-tools/94.GPU-Setup-TensorFlow-and-PyTorch) | Checking CUDA/GPU access from TensorFlow and PyTorch |
-| [`95.Prolog-Practice`](programming-languages/95.Prolog-Practice) | Prolog from Bratko's book — facts, rules, recursion |
+| [`118.GPU-Setup-TensorFlow-and-PyTorch`](dev-tools/118.GPU-Setup-TensorFlow-and-PyTorch) | Checking CUDA/GPU access from TensorFlow and PyTorch |
+| [`119.Prolog-Practice`](programming-languages/119.Prolog-Practice) | Prolog from Bratko's book — facts, rules, recursion |
 
 </details>
 
@@ -261,7 +261,7 @@ Classic image processing, detection and recognition, face swapping and deepfakes
 | [`career/07.Blogs`](career/07.Blogs) | Blog drafts and write-ups |
 | [`career/08.YouTube`](career/08.YouTube) | Notes and code from video tutorials |
 | [`career/16.Improvements`](career/16.Improvements) | Retrospectives and feedback notes |
-| [`career/96.Data-Science-Revision-and-Interview-Questions`](career/96.Data-Science-Revision-and-Interview-Questions) | Personal revision summaries across Python, SQL, ML, NLP, time series, PySpark, ETL, MLOps and GenAI |
+| [`career/120.Data-Science-Revision-and-Interview-Questions`](career/120.Data-Science-Revision-and-Interview-Questions) | Personal revision summaries across Python, SQL, ML, NLP, time series, PySpark, ETL, MLOps and GenAI |
 | [`projects/18.Utilities`](projects/18.Utilities) | Standalone scripts — images→PDF, PDF splitter, mailer, chatbots, website, notebook-kernel fixer and a VS Code default-kernel extension |
 | [`resources/`](resources) | Curated PDFs, books and reference links |
 | [`docs/`](docs) | [Jupyter kernels & venvs](docs/JUPYTER-KERNELS.md), [GPU setup guide](docs/guides/GPU-Setup-Guide-macOS-Linux-Windows.pdf) |
@@ -286,7 +286,7 @@ screenshot placed **right next to the sentence it illustrates**.
 > [`tools/notes-to-pdf`](tools/notes-to-pdf) for the details and to rebuild.
 
 > [!NOTE]
-> **Notebook courses.** Modules `77`–`95` came from other repositories on this account and live in
+> **Notebook courses.** Modules `101`–`119` (and the text summaries in `120`) came from other repositories on this account and live in
 > Jupyter notebooks. Their PDFs are built straight from the notebooks — explanations, code, outputs,
 > plots and typeset maths, in chapter order. Each of these modules has a `SOURCE.md` naming the
 > original repository and commit, and anything left out (datasets, large files, credentials).
@@ -298,9 +298,9 @@ screenshot placed **right next to the sentence it illustrates**.
 | --- | --- | --- | ---: |
 | Python Decorators | Python deep dive | [PDF](foundations/13.Decorators/pdf/Python-Decorators-Notes.pdf) | 6 |
 | Python for Everybody | Coursera · University of Michigan · Dr. Charles Severance | [PDF](foundations/45.Python-for-Everybody-University-of-Michigan-Charles-Severance-PhD/pdf/Python-for-Everybody-Notes.pdf) | 2 |
-| Python for Data Analysis | Book · Wes McKinney | [PDF](foundations/77.Python-for-Data-Analysis/pdf/Python-for-Data-Analysis-Notes.pdf) | 455 |
-| Advanced Python | Book · Fluent Python | [PDF](foundations/78.Advanced-Python/pdf/Advanced-Python-Notes.pdf) | 6 |
-| Python 3 Object-Oriented Programming | Book · Dusty Phillips | [PDF](foundations/79.Python-3-Object-Oriented-Programming/pdf/Python-3-OOP-Notes.pdf) | 102 |
+| Python for Data Analysis | Book · Wes McKinney | [PDF](foundations/101.Python-for-Data-Analysis/pdf/Python-for-Data-Analysis-Notes.pdf) | 455 |
+| Advanced Python | Book · Fluent Python | [PDF](foundations/102.Advanced-Python/pdf/Advanced-Python-Notes.pdf) | 6 |
+| Python 3 Object-Oriented Programming | Book · Dusty Phillips | [PDF](foundations/103.Python-3-Object-Oriented-Programming/pdf/Python-3-OOP-Notes.pdf) | 102 |
 
 #### Data Engineering
 
@@ -309,8 +309,8 @@ screenshot placed **right next to the sentence it illustrates**.
 | PySpark — Part 1 | YouTube | [PDF](data-engineering/02.PySpark/pdf/PySpark-Notes-Part-1.pdf) | 25 |
 | PySpark — Part 2 | YouTube · Intellipaat | [PDF](data-engineering/02.PySpark/pdf/PySpark-Notes-Part-2.pdf) | 24 |
 | Databricks Lakehouse Fundamentals | Databricks Academy | [PDF](data-engineering/14.Databricks/pdf/Databricks-Fundamentals-Notes.pdf) | 11 |
-| Building ETL Pipelines with Python | Book · Packt | [PDF](data-engineering/92.Building-ETL-Pipelines-with-Python/pdf/Building-ETL-Pipelines-Notes.pdf) | 27 |
-| PySpark Tutorial | Tutorial notebooks | [PDF](data-engineering/93.PySpark-Tutorial/pdf/PySpark-Tutorial-Notes.pdf) | 21 |
+| Building ETL Pipelines with Python | Book · Packt | [PDF](data-engineering/116.Building-ETL-Pipelines-with-Python/pdf/Building-ETL-Pipelines-Notes.pdf) | 27 |
+| PySpark Tutorial | Tutorial notebooks | [PDF](data-engineering/117.PySpark-Tutorial/pdf/PySpark-Tutorial-Notes.pdf) | 21 |
 
 #### Machine Learning
 
@@ -323,11 +323,11 @@ screenshot placed **right next to the sentence it illustrates**.
 | Mastering Time Series Forecasting using Python | Udemy · Data Science Anywhere | [PDF](machine-learning/68.Mastering-Time-Series-Forecasting-using-Python-in-3-Weeks/pdf/Time-Series-Forecasting-Notes.pdf) | 263 |
 | Time Series Analysis: Real-World Use Cases in Python | Udemy | [PDF](machine-learning/69.Udemy-Time-Series-Analysis-Real-world-use-cases-in-python/pdf/Time-Series-Analysis-Use-Cases-Notes.pdf) | 98 |
 | Python for Time Series Data Analysis and Forecasting | Udemy | [PDF](machine-learning/70.Udemy-Python-for-Time-Series-Data-Analysis-and-Forecasting/pdf/Python-for-Time-Series-Notes.pdf) | 106 |
-| Python Machine Learning | Book · Sebastian Raschka | [PDF](machine-learning/80.Python-Machine-Learning-Sebastian-Raschka/pdf/Python-Machine-Learning-Raschka-Notes.pdf) | 181 |
-| An Introduction to Statistical Learning with Python | Book · James, Witten, Hastie, Tibshirani & Taylor | [PDF](machine-learning/81.ISLP-Introduction-to-Statistical-Learning-with-Python/pdf/ISLP-Notes.pdf) | 245 |
-| Debugging Machine Learning Models with Python | Book · Ali Madani | [PDF](machine-learning/82.Debugging-Machine-Learning-Models-with-Python/pdf/Debugging-ML-Models-Notes.pdf) | 135 |
-| Machine Learning Algorithms from Scratch | Course assignments | [PDF](machine-learning/83.Machine-Learning-Algorithms-from-Scratch/pdf/ML-Algorithms-from-Scratch-Notes.pdf) | 91 |
-| Time Series Analysis Practice | Practice notebooks | [PDF](machine-learning/84.Time-Series-Analysis-Practice/pdf/Time-Series-Analysis-Practice-Notes.pdf) | 38 |
+| Python Machine Learning | Book · Sebastian Raschka | [PDF](machine-learning/104.Python-Machine-Learning-Sebastian-Raschka/pdf/Python-Machine-Learning-Raschka-Notes.pdf) | 181 |
+| An Introduction to Statistical Learning with Python | Book · James, Witten, Hastie, Tibshirani & Taylor | [PDF](machine-learning/105.ISLP-Introduction-to-Statistical-Learning-with-Python/pdf/ISLP-Notes.pdf) | 245 |
+| Debugging Machine Learning Models with Python | Book · Ali Madani | [PDF](machine-learning/106.Debugging-Machine-Learning-Models-with-Python/pdf/Debugging-ML-Models-Notes.pdf) | 135 |
+| Machine Learning Algorithms from Scratch | Course assignments | [PDF](machine-learning/107.Machine-Learning-Algorithms-from-Scratch/pdf/ML-Algorithms-from-Scratch-Notes.pdf) | 91 |
+| Time Series Analysis Practice | Practice notebooks | [PDF](machine-learning/108.Time-Series-Analysis-Practice/pdf/Time-Series-Analysis-Practice-Notes.pdf) | 38 |
 
 #### Deep Learning
 
@@ -342,7 +342,7 @@ screenshot placed **right next to the sentence it illustrates**.
 | Convolutional Neural Networks with PyTorch | Udemy | [PDF](deep-learning/57.Convolutional-Neural-Networks-with-Pytorch/pdf/CNNs-with-PyTorch-Notes.pdf) | 129 |
 | PyTorch: Neural Networks & Deep Learning in Python | Udemy | [PDF](deep-learning/58.Udemy-PyTorch-Tutorial-Neural-Networks-%26-Deep-Learning-in-Python/pdf/PyTorch-Neural-Networks-and-Deep-Learning-Notes.pdf) | 274 |
 | Modern Deep Convolutional Neural Networks with PyTorch | Udemy | [PDF](deep-learning/59.Modern-Deep-Convolutional-Neural-Networks-with-PyTorch/pdf/Modern-Deep-CNNs-with-PyTorch-Notes.pdf) | 154 |
-| Generative Deep Learning | Book · David Foster | [PDF](deep-learning/85.Generative-Deep-Learning/pdf/Generative-Deep-Learning-Notes.pdf) | 120 |
+| Generative Deep Learning | Book · David Foster | [PDF](deep-learning/109.Generative-Deep-Learning/pdf/Generative-Deep-Learning-Notes.pdf) | 120 |
 
 #### Computer Vision
 
@@ -354,7 +354,7 @@ screenshot placed **right next to the sentence it illustrates**.
 | Computer Vision: Python Face Swap & Quick Deepfake in Colab | Udemy | [PDF](computer-vision/74.Udemy-Computer-Vision-Python-Face-Swap-%26-Quick-Deepfake-in-Colab/pdf/Face-Swap-and-Quick-Deepfake-Notes.pdf) | 131 |
 | Advanced Computer Vision: Representation Learning, VAEs, GANs and Deepfakes | Udemy | [PDF](computer-vision/75.Udemy-Advanced-Computer-Vision-Replearning-Vae-Gan-Deepfake/pdf/Advanced-Computer-Vision-Representation-Learning-Notes.pdf) | 313 |
 | Learn OpenCV for Computer Vision | Udemy | [Vol. 1](computer-vision/76.Udemy-Learn-OpenCV-for-Computer-Vision/pdf/Learn-OpenCV-for-Computer-Vision-Notes-Vol1.pdf) · [Vol. 2](computer-vision/76.Udemy-Learn-OpenCV-for-Computer-Vision/pdf/Learn-OpenCV-for-Computer-Vision-Notes-Vol2.pdf) | 337 |
-| Python for Microscopists | YouTube · DigitalSreeni | [PDF](computer-vision/86.Python-for-Microscopists-DigitalSreeni/pdf/Python-for-Microscopists-Notes.pdf) | 427 |
+| Python for Microscopists | YouTube · DigitalSreeni | [PDF](computer-vision/110.Python-for-Microscopists-DigitalSreeni/pdf/Python-for-Microscopists-Notes.pdf) | 427 |
 
 #### Natural Language Processing
 
@@ -368,9 +368,9 @@ screenshot placed **right next to the sentence it illustrates**.
 | The Ultimate Beginner's Guide to Natural Language Processing | Udemy · Jones Granatyr | [PDF](nlp/65.The-Ultimate-Beginners-Guide-to-Natural-Language-Processing/pdf/Beginners-Guide-to-NLP-Notes.pdf) | 79 |
 | Natural Language Processing Specialization | Coursera · DeepLearning.AI | [PDF](nlp/66.Coursera-Natural-Language-Processing-Specialization/pdf/NLP-Specialization-Notes.pdf) | 263 |
 | TensorFlow: Working with NLP | LinkedIn Learning | [PDF](nlp/67.Linkedin-TensorFlow-Working-with-NLP/pdf/TensorFlow-Working-with-NLP-Notes.pdf) | 116 |
-| Natural Language Processing with PyTorch | Book · O'Reilly | [PDF](nlp/87.NLP-with-PyTorch-OReilly/pdf/NLP-with-PyTorch-Notes.pdf) | 21 |
-| Natural Language Processing with Python (NLTK) | Book · O'Reilly | [PDF](nlp/88.NLP-with-Python-NLTK-OReilly/pdf/NLP-with-Python-NLTK-Notes.pdf) | 40 |
-| Hugging Face Transformers | Hugging Face course | [PDF](nlp/89.Hugging-Face-Transformers/pdf/Hugging-Face-Transformers-Notes.pdf) | 9 |
+| Natural Language Processing with PyTorch | Book · O'Reilly | [PDF](nlp/111.NLP-with-PyTorch-OReilly/pdf/NLP-with-PyTorch-Notes.pdf) | 21 |
+| Natural Language Processing with Python (NLTK) | Book · O'Reilly | [PDF](nlp/112.NLP-with-Python-NLTK-OReilly/pdf/NLP-with-Python-NLTK-Notes.pdf) | 40 |
+| Hugging Face Transformers | Hugging Face course | [PDF](nlp/113.Hugging-Face-Transformers/pdf/Hugging-Face-Transformers-Notes.pdf) | 9 |
 
 #### Generative AI & Agents
 
@@ -393,8 +393,8 @@ screenshot placed **right next to the sentence it illustrates**.
 | Generative AI for Everyone | Coursera · DeepLearning.AI · Andrew Ng | [PDF](generative-ai/32.Generative-AI-for-Everyone/pdf/Generative-AI-for-Everyone-Notes.pdf) | 4 |
 | Build a Language-Learning AI Agent | Course notes | [PDF](generative-ai/40.AI-Agent-Course-Build-a-Language%E2%80%91Learning-Agent-with-OpenAI-LangGraph-Ollama-MCP/pdf/Language-Learning-AI-Agent-Notes.pdf) | 16 |
 | RAG & Fine-Tuning for LLMs | Udemy | [PDF](generative-ai/46.Udemy-RAG-Fine_Tuning-LLM/pdf/RAG-and-Fine-Tuning-LLM-Notes.pdf) | 4 |
-| Generative AI: Cohere LLM University and LLM Courses | Cohere · DeepLearning.AI | [PDF](generative-ai/90.GenAI-Cohere-LLM-University-and-LLM-Courses/pdf/GenAI-Cohere-LLM-University-Notes.pdf) | 112 |
-| LLMs with LangChain and Hugging Face | Practice notebooks | [PDF](generative-ai/91.LLMs-with-LangChain-and-Hugging-Face/pdf/LLMs-with-LangChain-Notes.pdf) | 12 |
+| Generative AI: Cohere LLM University and LLM Courses | Cohere · DeepLearning.AI | [PDF](generative-ai/114.GenAI-Cohere-LLM-University-and-LLM-Courses/pdf/GenAI-Cohere-LLM-University-Notes.pdf) | 112 |
+| LLMs with LangChain and Hugging Face | Practice notebooks | [PDF](generative-ai/115.LLMs-with-LangChain-and-Hugging-Face/pdf/LLMs-with-LangChain-Notes.pdf) | 12 |
 
 #### MLOps & Cloud
 
@@ -417,14 +417,14 @@ screenshot placed **right next to the sentence it illustrates**.
 | uv — A Faster All-in-One Package Manager | YouTube | [PDF](dev-tools/37.Youtube-UV-A-Faster-All-in-One-Package-Manager-to-Replace-Pip-and-Venv/pdf/UV-Package-Manager-Notes.pdf) | 3 |
 | Stop Using Pip — The uv Tutorial | YouTube | [PDF](dev-tools/38.Stop-Using-Pip-This-New-Tool-is-100x-Faster-%28UV-Tutorial%29/pdf/UV-Tutorial-Notes.pdf) | 2 |
 | Go Programming — Full Course | YouTube · Tech With Tim | [PDF](programming-languages/41.YouTube-Go-Programming-Full-Course-Tech-with-Tim/pdf/Go-Programming-Full-Course-Notes.pdf) | 5 |
-| GPU Setup for TensorFlow and PyTorch | Practice notebooks | [PDF](dev-tools/94.GPU-Setup-TensorFlow-and-PyTorch/pdf/GPU-Setup-Notes.pdf) | 7 |
-| Prolog Practice | Book · Ivan Bratko | [PDF](programming-languages/95.Prolog-Practice/pdf/Prolog-Practice-Notes.pdf) | 3 |
+| GPU Setup for TensorFlow and PyTorch | Practice notebooks | [PDF](dev-tools/118.GPU-Setup-TensorFlow-and-PyTorch/pdf/GPU-Setup-Notes.pdf) | 7 |
+| Prolog Practice | Book · Ivan Bratko | [PDF](programming-languages/119.Prolog-Practice/pdf/Prolog-Practice-Notes.pdf) | 3 |
 
 #### Career & Revision
 
 | Course | Source | PDF | Pages |
 | --- | --- | --- | ---: |
-| Data Science Revision Summaries | Personal notes | [PDF](career/96.Data-Science-Revision-and-Interview-Questions/pdf/Data-Science-Revision-Summaries.pdf) | 329 |
+| Data Science Revision Summaries | Personal notes | [PDF](career/120.Data-Science-Revision-and-Interview-Questions/pdf/Data-Science-Revision-Summaries.pdf) | 329 |
 <!-- pdf-index:end -->
 
 #### Handwritten Notebook (digital and clean-scan editions)
