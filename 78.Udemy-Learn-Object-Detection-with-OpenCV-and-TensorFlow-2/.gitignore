@@ -1,0 +1,5 @@
+# Downloaded by the notebooks (29 MB and 134 MB), too large for git
+models/
+
+# Result videos, webcam pictures and database, created by the notebooks
+output/

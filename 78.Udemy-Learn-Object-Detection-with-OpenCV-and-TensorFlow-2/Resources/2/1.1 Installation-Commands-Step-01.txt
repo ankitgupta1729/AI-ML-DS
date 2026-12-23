@@ -1,0 +1,15 @@
+Step-01
+# Anaconda3 
+https://www.anaconda.com/distribution/
+
+# Using Terminal 
+conda create -n tf_cpu pip python=3.6
+
+# Environment
+activate tf_cpu
+
+# Installation command 
+pip install --ignore-installed --upgrade tensorflow==1.9
+
+# Installation of the dependencies
+conda install pillow, lxml, jupyter, matplotlib, opencv-python/-c menpo opencv

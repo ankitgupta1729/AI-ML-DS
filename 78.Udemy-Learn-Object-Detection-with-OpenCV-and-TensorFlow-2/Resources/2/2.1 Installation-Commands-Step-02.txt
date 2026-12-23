@@ -1,0 +1,29 @@
+
+Step-02
+
+# TensorFlow
+
+# Tensorflow Models
+https://github.com/tensorflow/models
+ 
+#TensorFlow Models in TensorFlow/models/research/
+
+# Download the protobuf; for mac protoc-3.7.1-osx-x86_64.zip
+https://github.com/protocolbuffers/protobuf/releases
+
+# unzip and put into TensorFlow/models/research/Object_Detection/
+
+
+# Move to TensorFlow/models/research/ and run 
+protoc object_detection/protos/*.proto --python_out=.
+
+$ ./bin/protoc object_detection/protos/*.proto --python_out=.
+
+$ export PYTHONPATH=$PYTHONPATH:`pwd`:`pwd`/slim
+
+$ export PYTHONPATH=$PYTHONPATH:pwd:pwd/slim
+
+
+
+# Move to TensorFlow/models/research/Object_Detection and run 
+jupyter notebook
