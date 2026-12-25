@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f7f9;
+  --surface: #ffffff;
+  --foreground: #1b1f24;
+  --muted: #59626e;
+  --line: #d9dee5;
+  --accent: #1f5fd1;
+  --accent-text: #ffffff;
+  --high: #b42318;
+  --medium: #8a5300;
+  --low: #3f5b75;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #111418;
+    --surface: #1a1e24;
+    --foreground: #e8ebef;
+    --muted: #a0a9b5;
+    --line: #323943;
+    --accent: #7eaaff;
+    --accent-text: #0d1420;
+    --high: #ff9a8f;
+    --medium: #f0bd6a;
+    --low: #a9c3dc;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-high: var(--high);
+  --color-medium: var(--medium);
+  --color-low: var(--low);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-line bg-surface p-4;
+  }
+
+  .field {
+    @apply rounded-md border border-line bg-background px-3 py-2 text-sm;
+  }
+
+  .button {
+    @apply cursor-pointer rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-text disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* The agent answers in Markdown. These style the HTML it turns into. */
+  .markdown {
+    @apply space-y-3 text-sm leading-relaxed;
+  }
+
+  .markdown :is(h1, h2, h3, h4) {
+    @apply font-semibold;
+  }
+
+  .markdown ul {
+    @apply list-disc space-y-1 pl-5;
+  }
+
+  .markdown ol {
+    @apply list-decimal space-y-1 pl-5;
+  }
+
+  .markdown code {
+    @apply font-mono text-[0.92em];
+  }
+
+  .markdown pre {
+    @apply overflow-x-auto rounded-md border border-line bg-background p-3;
+  }
+}

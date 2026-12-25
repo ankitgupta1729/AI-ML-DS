@@ -1,0 +1,36 @@
+{
+  "name": "code-review-agent",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "convex dev --start 'sh scripts/dev-next.sh'",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^4.0.144",
+    "@ai-sdk/provider": "^4.0.43",
+    "@ai-sdk/provider-utils": "^5.0.99",
+    "@convex-dev/agent": "^0.7.14",
+    "ai": "^7.1.20",
+    "convex": "^1.52.0",
+    "convex-helpers": "^0.1.140",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "^10.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
